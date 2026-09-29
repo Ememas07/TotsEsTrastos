@@ -23,5 +23,6 @@
 "java.project.sourcePaths": [
     "CODE INSITUT CFGS/PROGRAMACIO"
 ],
-"jdk.runConfig.vmOptions": "-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"
+"jdk.runConfig.vmOptions": "-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8",
+"java+.runConfig.arguments": "-m cs2"
 }
