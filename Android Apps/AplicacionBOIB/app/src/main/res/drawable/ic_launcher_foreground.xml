@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Vertical Cross Bar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,34 h12 a4,4 0 0,1 4,4 v32 a4,4 0 0,1 -4,4 h-12 a4,4 0 0,1 -4,-4 v-32 a4,4 0 0,1 4,-4 Z" />
+
+    <!-- Horizontal Cross Bar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,48 h40 a4,4 0 0,1 4,4 v12 a4,4 0 0,1 -4,4 h-40 a4,4 0 0,1 -4,-4 v-12 a4,4 0 0,1 4,-4 Z" />
+
+    <!-- Stethoscope Arch Tube -->
+    <path
+        android:strokeColor="#B2DFDB"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M42,28 C42,34 46,38 54,38 C62,38 66,34 66,28" />
+
+    <!-- Left Eartip -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,26 A2,2 0 1,0 42,30 A2,2 0 1,0 42,26 Z" />
+
+    <!-- Right Eartip -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M66,26 A2,2 0 1,0 66,30 A2,2 0 1,0 66,26 Z" />
+
+    <!-- Stethoscope Main Tube -->
+    <path
+        android:strokeColor="#E0F2F1"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M54,38 V48 C54,76 28,76 28,60 C28,48 36,48 36,54 C36,66 72,66 72,54" />
+
+    <!-- Stethoscope Chestpiece (Diaphragm) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#004D40"
+        android:strokeWidth="1.5"
+        android:pathData="M72,54 A6,6 0 1,0 72,54.01 Z" />
+
+    <path
+        android:fillColor="#00897B"
+        android:pathData="M72,54 A3.5,3.5 0 1,0 72,54.01 Z" />
+
+    <!-- Heartbeat Line in Center -->
+    <path
+        android:strokeColor="#004D40"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M38,54 L44,54 L47,46 L51,62 L55,50 L58,56 L61,54 L70,54" />
+</vector>

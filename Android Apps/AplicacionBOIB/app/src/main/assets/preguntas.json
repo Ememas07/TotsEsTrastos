@@ -1,0 +1,2607 @@
+{
+  "titulo": "Banco de 200 Preguntas de Examen - Oposición Urgencias de Atención Primaria (BOIB núm. 115 / 2025)",
+  "fuente": "BOIB núm. 115, 30 de agosto de 2025, Págs. 50232-50235 (Páginas 38 a 41 del documento)",
+  "total_preguntas": 200,
+  "preguntas": [
+    {
+      "id": 1,
+      "tema": "Tema 1: Constitución Española de 1978",
+      "pregunta": "¿En qué artículo de la Constitución Española de 1978 se reconoce expresamente el derecho a la protección de la salud?",
+      "opciones": {
+        "a": "Artículo 41.",
+        "b": "Artículo 43.",
+        "c": "Artículo 45.",
+        "d": "Artículo 51."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El artículo 43 de la Constitución Española reconoce el derecho a la protección de la salud e impone a los poderes públicos la tutela de la salud pública."
+    },
+    {
+      "id": 2,
+      "tema": "Tema 1: Constitución Española de 1978",
+      "pregunta": "Según el artículo 1.1 de la Constitución Española, ¿cuáles son los valores superiores de su ordenamiento jurídico?",
+      "opciones": {
+        "a": "La libertad, la justicia, la igualdad y el pluralismo político.",
+        "b": "La seguridad, la paz social, el trabajo y la democracia.",
+        "c": "La soberanía popular, el estado social, la monarquía y la legalidad.",
+        "d": "La dignidad, la legalidad, la eficiencia y el bienestar."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El artículo 1.1 de la CE establece que España propugna como valores superiores de su ordenamiento jurídico la libertad, la justicia, la igualdad y el pluralismo político."
+    },
+    {
+      "id": 3,
+      "tema": "Tema 1: Constitución Española de 1978",
+      "pregunta": "¿Qué artículo de la Constitución proclama el principio de igualdad ante la ley sin que pueda prevalecer discriminación alguna?",
+      "opciones": {
+        "a": "Artículo 9.2.",
+        "b": "Artículo 10.1.",
+        "c": "Artículo 14.",
+        "d": "Artículo 18."
+      },
+      "respuesta_correcta": "c",
+      "explicacion": "El artículo 14 proclama que los españoles son iguales ante la ley, sin discriminación por nacimiento, raza, sexo, religión u opinión."
+    },
+    {
+      "id": 4,
+      "tema": "Tema 2: Estatuto de Autonomía de las Islas Baleares",
+      "pregunta": "De acuerdo con el Estatuto de Autonomía de las Islas Baleares, ¿cuál es la lengua propia de la comunidad autónoma?",
+      "opciones": {
+        "a": "El castellano.",
+        "b": "El catalán.",
+        "c": "El balear.",
+        "d": "Tanto el catalán como el castellano en igual grado de lengua propia."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El Estatuto de Autonomía de las Islas Baleares establece que la lengua propia de las Islas Baleares es el catalán."
+    },
+    {
+      "id": 5,
+      "tema": "Tema 2: Estatuto de Autonomía de las Islas Baleares",
+      "pregunta": "¿Qué rango normativo tiene el Estatuto de Autonomía dentro del ordenamiento jurídico español?",
+      "opciones": {
+        "a": "Ley ordinaria del Estado.",
+        "b": "Ley orgánica del Estado.",
+        "c": "Decreto legislativo autonómico.",
+        "d": "Tratado institucional básico."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Los estatutos de autonomía se aprueban mediante Ley Orgánica de las Cortes Generales, constituyendo la norma institucional básica de la comunidad."
+    },
+    {
+      "id": 6,
+      "tema": "Tema 3: Ley 14/1986 General de Sanidad",
+      "pregunta": "Según la Ley 14/1986 General de Sanidad, ¿cuál es la célula básica o demarcación funcional del sistema sanitario público?",
+      "opciones": {
+        "a": "El Área de Salud.",
+        "b": "La Zona Básica de Salud.",
+        "c": "El Distrito de Urgencias.",
+        "d": "La Gerencia de Atención Primaria."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La Zona Básica de Salud es el marco territorial de la atención primaria, mientras que el Área de Salud es la unidad fundamental del SNS."
+    },
+    {
+      "id": 7,
+      "tema": "Tema 3: Ley 14/1986 General de Sanidad",
+      "pregunta": "¿Cuál es la demarcación organizativa y territorial fundamental del Sistema Nacional de Salud según la Ley 14/1986?",
+      "opciones": {
+        "a": "La Zona Básica de Salud.",
+        "b": "El Área de Salud.",
+        "c": "El Sector Sanitario.",
+        "d": "El Complejo Asistencial."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El Área de Salud es la demarcación o estructura fundamental del sistema sanitario español responsabilizada de la gestión integral de salud."
+    },
+    {
+      "id": 8,
+      "tema": "Tema 3: Ley 14/1986 General de Sanidad",
+      "pregunta": "Las Áreas de Salud deben delimitarse teniendo en cuenta factores como:",
+      "opciones": {
+        "a": "Factores geográficos, socioeconómicos, demográficos, epidemiológicos y de vías de comunicación.",
+        "b": "Únicamente el censo electoral y el presupuesto asignado.",
+        "c": "Exclusivamente el número de camas hospitalarias disponibles.",
+        "d": "Criterios de división exclusivamente municipal sin considerar la red de transportes."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La Ley 14/1986 estipula que las Áreas de Salud se delimitan por factores geográficos, demográficos, epidemiológicos, de vías de comunicación y dotación asistencial."
+    },
+    {
+      "id": 9,
+      "tema": "Tema 4: Ley 16/2003 de Cohesión y Calidad del SNS",
+      "pregunta": "La Tarjeta Sanitaria Individual (TSI) tiene como finalidad fundamental:",
+      "opciones": {
+        "a": "Servir como documento de identidad policial en recintos sanitarios.",
+        "b": "Permitir la identificación individualizada de los usuarios ante los servicios y centros del SNS.",
+        "c": "Acreditar el historial penal de los profesionales sanitarios.",
+        "d": "Reemplazar al Documento Nacional de Identidad en cualquier trámite civil."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La TSI es el documento administrativo individualizado que acredita y facilita el acceso de los usuarios a las prestaciones sanitarias públicas."
+    },
+    {
+      "id": 10,
+      "tema": "Tema 4: Ley 16/2003 de Cohesión y Calidad del SNS",
+      "pregunta": "¿Qué órgano permanente de coordinación, cooperación y enlace entre las comunidades autónomas y la Administración del Estado contempla la Ley 16/2003?",
+      "opciones": {
+        "a": "La Agencia de Calidad del SNS.",
+        "b": "El Consejo Interterritorial del Sistema Nacional de Salud (CISNS).",
+        "c": "La Conferencia de Directores de Servicios de Salud.",
+        "d": "El Tribunal Superior de Salud Pública."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El Consejo Interterritorial del SNS es el órgano colegiado permanente de coordinación, cooperación y comunicación del SNS."
+    },
+    {
+      "id": 11,
+      "tema": "Tema 5: Ley 41/2002 de Autonomía del Paciente",
+      "pregunta": "Como regla general, ¿cómo debe prestarse el consentimiento informado según la Ley 41/2002?",
+      "opciones": {
+        "a": "Siempre de forma escrita y ante notario.",
+        "b": "Verbal, excepto en intervenciones quirúrgicas, procedimientos invasivos o que conlleven riesgos relevantes para la salud.",
+        "c": "Exclusivamente mediante firma digital avanzada.",
+        "d": "Por escrito en todas y cada una de las consultas de atención primaria."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El consentimiento informado es verbal por regla general, pero debe prestarse por escrito en procedimientos invasivos, cirugías o con repercusión notable en la salud."
+    },
+    {
+      "id": 12,
+      "tema": "Tema 5: Ley 41/2002 de Autonomía del Paciente",
+      "pregunta": "¿A partir de qué edad se considera por regla general que un menor emancipado o con suficiente juicio puede prestar consentimiento en el ámbito sanitario según la Ley 41/2002?",
+      "opciones": {
+        "a": "A partir de los 12 años.",
+        "b": "A partir de los 14 años.",
+        "c": "A partir de los 16 años.",
+        "d": "A partir de los 18 años únicamente."
+      },
+      "respuesta_correcta": "c",
+      "explicacion": "El menor de 16 años capaz intelectualmente y el mayor de 16 años prestan válidamente su consentimiento de acuerdo con el art. 9 de la Ley 41/2002."
+    },
+    {
+      "id": 13,
+      "tema": "Tema 5: Ley 41/2002 de Autonomía del Paciente",
+      "pregunta": "¿Quién es el titular principal del derecho a la información asistencial según la Ley 41/2002?",
+      "opciones": {
+        "a": "El familiar de primer grado más cercano.",
+        "b": "El paciente, sin perjuicio de informar a allegados si éste lo autoriza expresa o tácitamente.",
+        "c": "El médico responsable del equipo de atención primaria en exclusiva.",
+        "d": "El director médico del centro asistencial."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El titular prioritario del derecho a la información es el propio paciente."
+    },
+    {
+      "id": 14,
+      "tema": "Tema 6: TREBEP (RD Legislativo 5/2015)",
+      "pregunta": "Según el TREBEP, ¿cuál de los siguientes es considerado un derecho individual ejercido colectivamente?",
+      "opciones": {
+        "a": "La inamovilidad en la condición de funcionario de carrera.",
+        "b": "El derecho a la huelga.",
+        "c": "La percepción puntual de las retribuciones.",
+        "d": "La formación profesional continua."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El artículo 15 del TREBEP cataloga la huelga, la negociación colectiva y el planteamiento de conflictos como derechos de ejercicio colectivo."
+    },
+    {
+      "id": 15,
+      "tema": "Tema 6: TREBEP (RD Legislativo 5/2015)",
+      "pregunta": "¿Cuál de las siguientes sanciones NO puede imponerse por una falta disciplinaria muy grave según el TREBEP?",
+      "opciones": {
+        "a": "Separación del servicio.",
+        "b": "Despido disciplinario del personal laboral.",
+        "c": "Suspensión firme de funciones.",
+        "d": "Amonestación verbal con anotación reservada en hoja de servicios."
+      },
+      "respuesta_correcta": "d",
+      "explicacion": "La amonestación es una sanción prevista para faltas leves, mientras que las muy graves acarrean separación del servicio, despido o traslados forzosos."
+    },
+    {
+      "id": 16,
+      "tema": "Tema 6: TREBEP (RD Legislativo 5/2015)",
+      "pregunta": "¿Cuál es el plazo improrrogable establecido por el artículo 70 del TREBEP para convocar las ofertas de empleo público?",
+      "opciones": {
+        "a": "Un año.",
+        "b": "Dos años.",
+        "c": "Tres años.",
+        "d": "Cinco años."
+      },
+      "respuesta_correcta": "c",
+      "explicacion": "El art. 70.1 fija la obligación de ejecutar la OEP en un plazo improrrogable de tres años."
+    },
+    {
+      "id": 17,
+      "tema": "Tema 7: Ley 55/2003 del Estatuto Marco",
+      "pregunta": "¿Cómo se clasifica el personal estatutario según la función que desarrolla en los servicios de salud?",
+      "opciones": {
+        "a": "Personal sanitario y personal de gestión y servicios.",
+        "b": "Personal directivo, personal de enfermería y personal de apoyo.",
+        "c": "Personal facultativo, técnico superior y personal administrativo.",
+        "d": "Personal interino, sustituto y eventual."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El Estatuto Marco divide al personal estatutario según su función en personal sanitario y de gestión y servicios."
+    },
+    {
+      "id": 18,
+      "tema": "Tema 7: Ley 55/2003 del Estatuto Marco",
+      "pregunta": "El nombramiento estatutario de sustitución se expide cuando:",
+      "opciones": {
+        "a": "Existe una plaza vacante que no ha podido cubrirse por concurso-oposición.",
+        "b": "Es necesario atender la cobertura de servicios extraordinarios de guardia.",
+        "c": "Se produce la ausencia de personal titular con reserva de plaza.",
+        "d": "Se desarrollan programas temporales asistenciales específicos."
+      },
+      "respuesta_correcta": "c",
+      "explicacion": "El personal sustituto se nombra para cubrir ausencias reglamentarias o permisos de personal fijo o temporal con derecho a reserva de puesto."
+    },
+    {
+      "id": 19,
+      "tema": "Tema 7: Ley 55/2003 del Estatuto Marco",
+      "pregunta": "¿Cuál es el sistema ordinario y general de provisión y selección de plazas para personal estatutario fijo según la Ley 55/2003?",
+      "opciones": {
+        "a": "La oposición libre.",
+        "b": "El concurso-oposición.",
+        "c": "El concurso de méritos puro.",
+        "d": "La libre designación."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El art. 31 de la Ley 55/2003 establece que el sistema de selección del personal estatutario fijo será, con carácter general, el concurso-oposición."
+    },
+    {
+      "id": 20,
+      "tema": "Tema 8: Ley 11/2016 y LO 1/2004 (Igualdad y Violencia de Género)",
+      "pregunta": "Según la Ley Orgánica 1/2004, las medidas de protección integral abarcan:",
+      "opciones": {
+        "a": "Únicamente el ámbito penal y procesal judicial.",
+        "b": "Ámbitos preventivos, educativos, sociales, asistenciales, sanitarios y judiciales.",
+        "c": "Exclusivamente el régimen de custodia de hijos comunes.",
+        "d": "Sanciones económicas a entidades públicas no paritarias."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La LO 1/2004 diseña un abordaje transversal que incluye sensibilización, educación, sanidad, asistencia social y tutela judicial penal."
+    },
+    {
+      "id": 21,
+      "tema": "Tema 8: Ley 11/2016 y LO 1/2004 (Igualdad y Violencia de Género)",
+      "pregunta": "El principio de presencia equilibrada entre mujeres y hombres en comisiones y tribunales implica que:",
+      "opciones": {
+        "a": "Ningún sexo tenga una representación inferior al 40% ni superior al 60%.",
+        "b": "Debe haber obligatoriamente un 50% exacto de cada sexo sin excepción.",
+        "c": "Siempre haya al menos dos mujeres presidiendo el órgano.",
+        "d": "La presencia femenina supere el 70% en profesiones sanitarias."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La composición equilibrada se define como la presencia de al menos un 40% de cualquiera de los dos sexos en los órganos colegiados."
+    },
+    {
+      "id": 22,
+      "tema": "Tema 9: Ley 31/1995 de Prevención de Riesgos Laborales",
+      "pregunta": "¿Cuál es el primer principio de la acción preventiva según el artículo 15 de la Ley 31/1995?",
+      "opciones": {
+        "a": "Evaluar los riesgos que no se puedan evitar.",
+        "b": "Evitar los riesgos.",
+        "c": "Combatir los riesgos en su origen.",
+        "d": "Adaptar el trabajo a la persona."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El artículo 15.1.a) establece que el primer principio es evitar los riesgos."
+    },
+    {
+      "id": 23,
+      "tema": "Tema 9: Ley 31/1995 de Prevención de Riesgos Laborales",
+      "pregunta": "En materia de medidas preventivas, ¿qué protección debe primar según la Ley 31/1995?",
+      "opciones": {
+        "a": "La protección individual frente a la colectiva.",
+        "b": "La protección colectiva frente a la individual.",
+        "c": "Únicamente los protocolos de vigilancia de la salud post-exposición.",
+        "d": "El uso de equipos de protección individual desechables en todo caso."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La Ley de Prevención consagra que las medidas de protección colectiva deben anteponerse a las de protección individual."
+    },
+    {
+      "id": 24,
+      "tema": "Tema 9: Ley 31/1995 de Prevención de Riesgos Laborales",
+      "pregunta": "¿A partir de qué número de trabajadores es preceptiva la constitución de un Comité de Seguridad y Salud en una empresa o centro de trabajo?",
+      "opciones": {
+        "a": "10 trabajadores.",
+        "b": "30 trabajadores.",
+        "c": "50 trabajadores.",
+        "d": "100 trabajadores."
+      },
+      "respuesta_correcta": "c",
+      "explicacion": "El art. 38 de la Ley 31/1995 establece que se constituirá un Comité de Seguridad y Salud en todas las empresas o centros que cuenten con 50 o más trabajadores."
+    },
+    {
+      "id": 25,
+      "tema": "Tema 10: Ley Orgánica 3/2018 (LOPDGDD) y RGPD",
+      "pregunta": "Según el RGPD y la LO 3/2018, los datos de salud se encuadran en la categoría de:",
+      "opciones": {
+        "a": "Datos de acceso público y sin reserva.",
+        "b": "Categorías especiales de datos (datos especialmente protegidos).",
+        "c": "Datos comerciales de interés sanitario.",
+        "d": "Datos de libre cesión interprofesional sin consentimiento ni justificación legal."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Los datos relativos a la salud, la genética y la vida sexual son categorías especiales sujetas a estrictas condiciones de licitud y confidencialidad."
+    },
+    {
+      "id": 26,
+      "tema": "Tema 10: Ley Orgánica 3/2018 (LOPDGDD) y RGPD",
+      "pregunta": "¿Cuál de los siguientes derechos NO forma parte de los tradicionales derechos ARSULOP (antiguos ARCO)?",
+      "opciones": {
+        "a": "Derecho de acceso.",
+        "b": "Derecho de rectificación.",
+        "c": "Derecho a la supresión (olvido).",
+        "d": "Derecho a la prescripción del historial clínico."
+      },
+      "respuesta_correcta": "d",
+      "explicacion": "Los derechos reconocidos son Acceso, Rectificación, Supresión, Limitación, Oposición y Portabilidad."
+    },
+    {
+      "id": 27,
+      "tema": "Tema 10: Ley Orgánica 3/2018 (LOPDGDD) y RGPD",
+      "pregunta": "¿Quién es el Delegado de Protección de Datos (DPD)?",
+      "opciones": {
+        "a": "El juez encargado de sancionar filtraciones informáticas.",
+        "b": "La figura encargada de supervisar, asesorar y garantizar el cumplimiento normativo en materia de protección de datos en la entidad.",
+        "c": "El técnico que repara los ordenadores del centro de salud.",
+        "d": "El directivo que asume las multas civiles en caso de reclamación."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El DPD asesora al responsable y supervisa el cumplimiento del RGPD y de la normativa de protección de datos."
+    },
+    {
+      "id": 28,
+      "tema": "Tema 1: Constitución Española de 1978",
+      "pregunta": "El derecho a la vida y a la integridad física y moral está consagrado en el artículo:",
+      "opciones": {
+        "a": "Artículo 15.",
+        "b": "Artículo 16.",
+        "c": "Artículo 17.",
+        "d": "Artículo 18."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El artículo 15 de la Constitución proclama que todos tienen derecho a la vida y a la integridad física y moral."
+    },
+    {
+      "id": 29,
+      "tema": "Tema 6: TREBEP (RD Legislativo 5/2015)",
+      "pregunta": "El personal funcionario o estatutario en excedencia por cuidado de familiares mantiene derecho a reserva del puesto de trabajo durante:",
+      "opciones": {
+        "a": "Seis meses exclusivamente.",
+        "b": "Al menos dos años, y transcurrido dicho periodo la reserva lo será a un puesto de la misma localidad e igual retribución.",
+        "c": "Cinco años continuados sin reincorporación.",
+        "d": "No tiene derecho a reserva de puesto en ningún caso."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El tiempo de permanencia en esta situación genera reserva del puesto durante los dos primeros años, prorrogable a tres en supuestos especiales."
+    },
+    {
+      "id": 30,
+      "tema": "Tema 7: Ley 55/2003 del Estatuto Marco",
+      "pregunta": "¿Cuál es el plazo mínimo de permanencia en el nuevo destino obtenido tras superar el concurso-oposición antes de poder concursar en traslados voluntarios?",
+      "opciones": {
+        "a": "Un año.",
+        "b": "Dos años.",
+        "c": "Tres años.",
+        "d": "Cinco años."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Las bases y el marco estatutario exigen un periodo mínimo de dos años en el destino adjudicado antes de participar en concursos de traslados."
+    },
+    {
+      "id": 31,
+      "tema": "Tema 11: Real Decreto 1093/2010",
+      "pregunta": "El Real Decreto 1093/2010 regula:",
+      "opciones": {
+        "a": "El baremo de méritos único del Sistema Nacional de Salud.",
+        "b": "El conjunto mínimo de datos de los informes clínicos en el Sistema Nacional de Salud (CMDIC).",
+        "c": "La ordenación territorial de las áreas insulares de salud.",
+        "d": "El catálogo de material quirúrgico fungible en emergencias."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El Real Decreto 1093/2010 establece los conjuntos mínimos de datos para los diferentes tipos de informes clínicos estandarizados en el SNS."
+    },
+    {
+      "id": 32,
+      "tema": "Tema 11: Ley 44/2003 de Ordenación de las Profesiones Sanitarias (LOPS)",
+      "pregunta": "Según la Ley 44/2003 (LOPS), ¿a qué nivel formativo corresponden los graduados/diplomados en Enfermería?",
+      "opciones": {
+        "a": "Profesión sanitaria del área sanitaria de formación profesional.",
+        "b": "Profesión sanitaria de nivel diplomado/graduado.",
+        "c": "Personal técnico auxiliar sanitario.",
+        "d": "Personal con habilitación provisional asistencial."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El artículo 2 de la LOPS encuadra a la Enfermería dentro de las profesiones sanitarias tituladas de nivel diplomado (actual grado universitario)."
+    },
+    {
+      "id": 33,
+      "tema": "Tema 12: Investigación en Ciencias de la Salud",
+      "pregunta": "En un diseño metodológico cuantitativo, ¿qué tipo de variable es la 'saturación de oxígeno por pulsioximetría' (0 a 100%)?",
+      "opciones": {
+        "a": "Cualitativa nominal.",
+        "b": "Cualitativa ordinal.",
+        "c": "Cuantitativa continua.",
+        "d": "Cualitativa dicotómica."
+      },
+      "respuesta_correcta": "c",
+      "explicacion": "La saturación de oxígeno medida en escala numérica porcentual es una variable cuantitativa continua."
+    },
+    {
+      "id": 34,
+      "tema": "Tema 12: Investigación en Ciencias de la Salud",
+      "pregunta": "¿Qué diseño epidemiológico analítico es especialmente idóneo y eficiente para investigar enfermedades de baja incidencia o raras?",
+      "opciones": {
+        "a": "Estudio de casos y controles.",
+        "b": "Ensayo clínico aleatorizado de fase IV.",
+        "c": "Estudio ecológico transversal.",
+        "d": "Cohorte prospectiva concurrente."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Los estudios de casos y controles parten de personas que ya presentan la patología y son ideales para investigar problemas poco frecuentes."
+    },
+    {
+      "id": 35,
+      "tema": "Tema 13: Práctica Clínica Basada en la Evidencia",
+      "pregunta": "En la jerarquía tradicional de la evidencia científica en intervenciones terapéuticas, ¿qué diseño ofrece el mayor nivel de evidencia primaria?",
+      "opciones": {
+        "a": "Serie de casos clínicos.",
+        "b": "Ensayo clínico controlado y aleatorizado.",
+        "c": "Estudio de corte transversal de prevalencia.",
+        "d": "Opinión consensuada de un comité de expertos."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El ensayo clínico aleatorizado (ECA) metodológicamente robusto constituye el estándar de oro en evidencia terapéutica primaria."
+    },
+    {
+      "id": 36,
+      "tema": "Tema 13: Práctica Clínica Basada en la Evidencia",
+      "pregunta": "¿Qué formulación estructurada se recomienda internacionalmente para la búsqueda de preguntas clínicas en EBE?",
+      "opciones": {
+        "a": "Estructura SOAP.",
+        "b": "Formato PICO (Paciente, Intervención, Comparación, Resultados).",
+        "c": "Diagrama de Pareto.",
+        "d": "Matriz DAFO asistencial."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El formato PICO permite desagregar los elementos esenciales de la pregunta clínica estructurada."
+    },
+    {
+      "id": 37,
+      "tema": "Tema 14: Bioética en Emergencias Extrahospitalarias",
+      "pregunta": "¿Cuáles son los cuatro principios bioéticos clásicos formulados por Beauchamp y Childress?",
+      "opciones": {
+        "a": "Legalidad, oportunidad, congruencia y veracidad.",
+        "b": "No maleficencia, beneficencia, autonomía y justicia.",
+        "c": "Celeridad, eficacia, proporcionalidad y confidencialidad.",
+        "d": "Imparcialidad, competencia, gratuidad y solidaridad."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Los cuatro pilares de la bioética principialista son la no maleficencia, la beneficencia, la autonomía del paciente y la justicia distributiva."
+    },
+    {
+      "id": 38,
+      "tema": "Tema 14: Bioética en Emergencias Extrahospitalarias",
+      "pregunta": "En una parada cardiorrespiratoria en vía pública, ¿cuándo está éticamente justificado NO iniciar maniobras de RCP?",
+      "opciones": {
+        "a": "Siempre que el paciente supere los 70 años de edad.",
+        "b": "Cuando existan signos indiscutibles de muerte biológica irreversible (rigidez cadavérica, decapitación, maceración o livideces generalizadas) o documento legal de rechazo anticipado.",
+        "c": "Cuando el equipo esté cansado tras una guardia intensa.",
+        "d": "Siempre que los acompañantes manifiesten dudas sobre el pronóstico."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La no iniciación de RCP está justificada ante signos claros e irreversibles de muerte biológica o voluntad anticipada acreditada legalmente."
+    },
+    {
+      "id": 39,
+      "tema": "Tema 15: Humanización y Comunicación en Urgencias",
+      "pregunta": "El modelo de comunicación estructurada SBAR (o IDEAS en español) desglosa la transmisión de información clínica en:",
+      "opciones": {
+        "a": "Síntoma, Biometría, Anamnesis y Resultado.",
+        "b": "Situación, Antecedentes (Background), Valoración (Assessment) y Recomendación.",
+        "c": "Seguridad, Bioquímica, Análisis y Respuesta.",
+        "d": "Socorro, Búsqueda, Aislamiento y Rescate."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "SBAR (Situation, Background, Assessment, Recommendation) optimiza la transferencia clínica ágil, estandarizada y segura entre profesionales."
+    },
+    {
+      "id": 40,
+      "tema": "Tema 15: Humanización y Comunicación en Urgencias",
+      "pregunta": "En la atención prehospitalaria centrada en la persona, el 'cuidado del profesional' incluye especialmente la prevención del:",
+      "opciones": {
+        "a": "Síndrome de descompresión.",
+        "b": "Síndrome de agotamiento profesional o desgaste profesional (Burnout).",
+        "c": "Síndrome serotoninérgico laboral.",
+        "d": "Reflejo de Cushing ocupacional."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El trabajo continuado en emergencias exige medidas organizativas para prevenir el desgaste psicológico y el síndrome de Burnout."
+    },
+    {
+      "id": 41,
+      "tema": "Tema 16: Salud y Género en Urgencias",
+      "pregunta": "Ante una mujer que acude al Servicio de Urgencias de Atención Primaria (SUAP) con lesiones sospechosas de agresión por violencia de género, el profesional de enfermería debe:",
+      "opciones": {
+        "a": "Exigir que su pareja esté presente durante toda la exploración física.",
+        "b": "Garantizar un espacio privado y seguro, realizar valoración integral respetuosa, emitir parte de lesiones judicial y activar los recursos de protección.",
+        "c": "Aconsejarle que vuelva a casa y no formalice denuncia alguna.",
+        "d": "Restar importancia a los hechos si el agresor solicita disculpas en el centro."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El protocolo exige garantizar intimidad y seguridad, documentar con rigor las lesiones, emitir parte judicial y coordinar apoyo multidisciplinar."
+    },
+    {
+      "id": 42,
+      "tema": "Tema 17: Funciones de Enfermería en Urgencias y Emergencias",
+      "pregunta": "Son funciones propias del personal de enfermería en el centro de triaje y emergencias extrahospitalarias:",
+      "opciones": {
+        "a": "Recepción, clasificación rápida por prioridades asistenciales, administración precoz de tratamientos protocolizados y estabilización clínica.",
+        "b": "Dictar sentencias de incapacidad laboral definitiva con efecto retroactivo.",
+        "c": "Gestionar el presupuesto contable y tributario del hospital de referencia.",
+        "d": "Modificar unilateralmente la normativa legal sobre jornada ordinaria."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La enfermera de urgencias realiza clasificación funcional, triaje, soporte asistencial avanzado, monitorización y cuidados críticos."
+    },
+    {
+      "id": 43,
+      "tema": "Tema 18: Resolución INSALUD 26/07/1999 y Decreto Ley 1/2024",
+      "pregunta": "La Resolución de 26 de julio de 1999 de la Presidencia Ejecutiva del INSALUD creó plazas sanitarias específicas para:",
+      "opciones": {
+        "a": "Los gabinetes jurídicos territoriales.",
+        "b": "Los centros coordinadores de urgencias y unidades móviles de emergencia prehospitalarias.",
+        "c": "Los laboratorios de biobancos insulares.",
+        "d": "Los servicios de prevención docentes universitarios."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Dicha resolución reguló la dotación específica y el perfil de personal para centros coordinadores de urgencias y unidades móviles medicalizadas."
+    },
+    {
+      "id": 44,
+      "tema": "Tema 18: Decreto Ley 1/2024 de las Islas Baleares",
+      "pregunta": "El Decreto Ley 1/2024, de 22 de marzo, regula en la Comunidad Autónoma de las Islas Baleares:",
+      "opciones": {
+        "a": "La reforma del código urbanístico hotelero.",
+        "b": "Determinados aspectos de la actividad sanitaria urgente y emergente.",
+        "c": "El baremo de méritos exclusivamente del subgrupo A1 técnico administrativo.",
+        "d": "La unificación de las comisiones de docencia hospitalarias."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Regula aspectos de la actividad sanitaria urgente y emergente en el ámbito autonómico balear."
+    },
+    {
+      "id": 45,
+      "tema": "Tema 12: Metodología Cuantitativa",
+      "pregunta": "El valor de significación estadística comúnmente aceptado (p-valor) para rechazar la hipótesis nula en ciencias biomédicas suele fijarse en:",
+      "opciones": {
+        "a": "p < 0,50",
+        "b": "p < 0,15",
+        "c": "p < 0,05",
+        "d": "p > 0,10"
+      },
+      "respuesta_correcta": "c",
+      "explicacion": "El punto de corte estándar para la significación estadística (error tipo alfa) es convencionalmente 0,05 (5%)."
+    },
+    {
+      "id": 46,
+      "tema": "Tema 13: Fuentes de Evidencia",
+      "pregunta": "¿Qué recurso bibliográfico y portal virtual de gestión del conocimiento es de acceso especializado para profesionales del Servicio de Salud de las Islas Baleares?",
+      "opciones": {
+        "a": "Bibliosalut.",
+        "b": "Med-Baleares.",
+        "c": "RedSalut.",
+        "d": "InfoBalear-Doc."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Bibliosalut es la Biblioteca Virtual de Ciencias de la Salud de las Islas Baleares."
+    },
+    {
+      "id": 47,
+      "tema": "Tema 14: Deontología Profesional",
+      "pregunta": "El secreto profesional en el ámbito de la enfermería tiene carácter de:",
+      "opciones": {
+        "a": "Deber ético y obligación jurídica exigible legalmente.",
+        "b": "Sugerencia optativa sin repercusiones administrativas.",
+        "c": "Requisito aplicable únicamente en horario diurno de consultas ordinarias.",
+        "d": "Norma que puede vulnerarse voluntariamente ante amigos y familiares."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El deber de secreto profesional compromete ética, deontológica y legalmente al profesional en salvaguarda de la intimidad."
+    },
+    {
+      "id": 48,
+      "tema": "Tema 15: Entrevista Clínica en Urgencias",
+      "pregunta": "Una escucha activa adecuada durante la anamnesis urgente en enfermería implica:",
+      "opciones": {
+        "a": "Interrumpir al paciente cada cinco segundos para abreviar la consulta.",
+        "b": "Contacto visual, empatía, formulación de preguntas clarificadoras y validación emocional de los síntomas referidos.",
+        "c": "Mantenerse mirando la pantalla del ordenador sin interactuar con la persona.",
+        "d": "Contestar llamadas telefónicas personales mientras el usuario describe su cuadro."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La escucha activa promueve el entendimiento bidireccional, confianza diagnóstica y humanización de la asistencia."
+    },
+    {
+      "id": 49,
+      "tema": "Tema 16: Formación en Violencia de Género",
+      "pregunta": "La valoración de sospecha de violencia de género en atención primaria y urgencias debe:",
+      "opciones": {
+        "a": "Explorarse de forma individualizada, sin terceras personas en la consulta, garantizando absoluta confidencialidad.",
+        "b": "Plantearse delante de la pareja para contrastar versiones al instante.",
+        "c": "Ignorarse si la paciente no lo manifiesta verbalmente de forma explícita.",
+        "d": "Remitirse a trámite postal ordinario sin atención inmediata."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Debe evaluarse en un entorno seguro e individualizado sin presencia de posibles agresores."
+    },
+    {
+      "id": 50,
+      "tema": "Tema 17: Rol de Enfermería en la UME/SAMU 061",
+      "pregunta": "En una Unidad de Soporte Vital Avanzado terrestre, el rol enfermero incluye de forma destacada:",
+      "opciones": {
+        "a": "La conducción del vehículo con exclusividad en todo tipo de trayectos.",
+        "b": "La preparación de medicación intravenosa, canalización vascular, control de vía aérea y monitorización hemodinámica continua.",
+        "c": "La autorización previa del pago de tasas judiciales.",
+        "d": "La desinfección del hospital de destino antes del ingreso del paciente."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La enfermera de UME asume soporte instrumental avanzado, perfusiones, registros, técnica invasiva y vigilancia continua."
+    },
+    {
+      "id": 51,
+      "tema": "Tema 11: Real Decreto 1093/2010",
+      "pregunta": "Entre los informes clínicos estandarizados recogidos en el RD 1093/2010 figura de manera expresa:",
+      "opciones": {
+        "a": "El informe de urgencias y el informe de cuidados de enfermería.",
+        "b": "El albarán de entrega farmacéutica comunitaria.",
+        "c": "La declaración de bienes e inmuebles de la gerencia.",
+        "d": "El contrato de arrendamiento asistencial concertado."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El RD 1093/2010 estandariza el Informe de Urgencias, Informe de Alta y el Informe de Cuidados de Enfermería, entre otros."
+    },
+    {
+      "id": 52,
+      "tema": "Tema 12: Consentimiento en Investigación Biomédica",
+      "pregunta": "En los proyectos de investigación en salud con personas o muestras biológicas, el principio rector ineludible es:",
+      "opciones": {
+        "a": "Obtener el consentimiento informado libre, expreso y por escrito del sujeto tras aprobación del Comité de Ética (CEIm).",
+        "b": "La realización de pruebas sin informar a los sujetos para no alterar variables.",
+        "c": "Cobrar una tarifa al voluntario por participar en el ensayo clínico.",
+        "d": "Prescindir de aprobación ética siempre que se publique en revistas locales."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La Ley de Investigación Biomédica exige aprobación por el CEIm y consentimiento informado expreso del participante."
+    },
+    {
+      "id": 53,
+      "tema": "Tema 14: Consentimiento por Representación",
+      "pregunta": "El consentimiento por representación se otorgará cuando el paciente:",
+      "opciones": {
+        "a": "No sea capaz de tomar decisiones a criterio del médico o esté incapacitado legalmente.",
+        "b": "Llegue tarde a la cita en el centro de salud.",
+        "c": "No hable con fluidez un idioma extranjero.",
+        "d": "Prefiera no firmar por considerar que el formulario es largo."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Se aplica cuando el paciente carece de capacidad de hecho para comprender la intervención o se halle en estado comatoso o demencia grave."
+    },
+    {
+      "id": 54,
+      "tema": "Tema 15: Toma de Decisiones Compartidas",
+      "pregunta": "La toma de decisiones compartidas en el ámbito de las urgencias ambulatorias promueve:",
+      "opciones": {
+        "a": "El paternalismo estricto del personal asistencial sobre el paciente.",
+        "b": "La autonomía del usuario proporcionando información veraz sobre riesgos y beneficios de alternativas terapéuticas razonables.",
+        "c": "Delegar en la compañía aseguradora privada la selección de fármacos.",
+        "d": "La imposición de pruebas invasivas sin discusión clínica."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Fomenta la colaboración activa y el respeto a las preferencias informadas del paciente."
+    },
+    {
+      "id": 55,
+      "tema": "Tema 17: Coordinación Asistencial Extrahospitalaria",
+      "pregunta": "El traspaso del paciente entre la UME extrahospitalaria y el equipo del servicio de urgencias hospitalarias receptor debe incluir:",
+      "opciones": {
+        "a": "Identificación unívoca, motivo de activación, hallazgos clínicos, constantes, tratamientos administrados y evolución en ruta.",
+        "b": "Únicamente el nombre de pila y el coste del traslado.",
+        "c": "Exclusivamente la hora estimada de regreso de la ambulancia.",
+        "d": "Ningún dato clínico para garantizar la independencia diagnóstica del hospital."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La continuidad asistencial exige un traspaso clínico completo, estructurado, verbal y documental al equipo receptor."
+    },
+    {
+      "id": 56,
+      "tema": "Tema 19: Concepto de Urgencia y Emergencia",
+      "pregunta": "¿Cuál es la diferencia operativa definitoria entre una 'emergencia' y una 'urgencia' médica?",
+      "opciones": {
+        "a": "En la urgencia hay riesgo vital inminente e irreversible en minutos, y en la emergencia no existe dolor.",
+        "b": "En la emergencia existe una situación de riesgo vital inminente o secuela grave irreparable si no se actúa de forma inmediata.",
+        "c": "La urgencia sólo se atiende en hospitales terciarios y la emergencia en farmacias.",
+        "d": "No existe distinción práctica ni organizativa en la sanidad."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La emergencia implica riesgo vital inminente que requiere intervención médica en el menor tiempo posible (minutos)."
+    },
+    {
+      "id": 57,
+      "tema": "Tema 19: Triaje Extrahospitalario",
+      "pregunta": "En los sistemas de triaje de cinco niveles (como el Sistema Manchester o MAT-SET), el nivel I (rojo) corresponde a:",
+      "opciones": {
+        "a": "Situación no urgente que puede demorarse horas.",
+        "b": "Emergencia o reanimación con riesgo vital inmediato que exige atención sin demora (0 minutos).",
+        "c": "Urgencia diferible con dolor leve.",
+        "d": "Atención administrativa de citas previas."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El nivel I codifica la emergencia vital o PCR inminente con necesidad de atención inmediata simultánea."
+    },
+    {
+      "id": 58,
+      "tema": "Tema 20: Central de Coordinación y Decálogo",
+      "pregunta": "En el sistema de emergencias médicas balear (SAMU 061), la regulación médica y enfermera en el CCU se encarga de:",
+      "opciones": {
+        "a": "Valorar la demanda, tipificar la prioridad, asignar el recurso asistencial adecuado y prestar soporte telefónico.",
+        "b": "Vender pólizas sanitarias privadas a los llamantes.",
+        "c": "Resolver multas de tráfico derivadas del uso del cinturón.",
+        "d": "Organizar las vacaciones estivales del personal de oficinas centrales."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La regulación en el CCU realiza la valoración operativa, asignación del recurso óptimo y tele-asistencia."
+    },
+    {
+      "id": 59,
+      "tema": "Tema 20: Decálogo de la Asistencia Extrahospitalaria",
+      "pregunta": "¿Cuál es la primera fase del 'Decálogo prehospitalario'?",
+      "opciones": {
+        "a": "Alerta.",
+        "b": "Aproximación.",
+        "c": "Aislamiento.",
+        "d": "Activación."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El decálogo prehospitalario se inicia tradicionalmente con la fase de Alerta (seguida de Alarma, Aproximación, Aislamiento...)."
+    },
+    {
+      "id": 60,
+      "tema": "Tema 21: Registros de Enfermería y Taxonomía NANDA/NIC/NOC",
+      "pregunta": "En la taxonomía enfermera estandarizada, ¿a qué corresponde una etiqueta NOC?",
+      "opciones": {
+        "a": "A una intervención o actividad terapéutica de la enfermera.",
+        "b": "A un resultado esperado o estado del paciente tras los cuidados.",
+        "c": "Al juicio clínico sobre una respuesta humana a procesos vitales.",
+        "d": "Al diagnóstico médico diferencial."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "NOC (Nursing Outcomes Classification) clasifica los criterios de resultados sensibles a la práctica enfermera."
+    },
+    {
+      "id": 61,
+      "tema": "Tema 21: Taxonomía NANDA/NIC/NOC",
+      "pregunta": "¿Qué componente metodológico define una etiqueta NIC?",
+      "opciones": {
+        "a": "Clasificación de intervenciones y tratamientos de enfermería.",
+        "b": "Clasificación de diagnósticos exclusivamente patológicos.",
+        "c": "Listado de códigos postales asistenciales.",
+        "d": "Tarifas horarias de guardia."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "NIC (Nursing Interventions Classification) define las intervenciones y actividades enfermeras."
+    },
+    {
+      "id": 62,
+      "tema": "Tema 22: Valoración ABCDE",
+      "pregunta": "En la sistemática de abordaje inicial al paciente crítico extrahospitalario 'ABCDE', la letra 'C' evalúa:",
+      "opciones": {
+        "a": "Coma y escala de Glasgow.",
+        "b": "Circulación y control de hemorragias exanguinantes.",
+        "c": "Columna cervical y permeabilidad laríngea.",
+        "d": "Capnografía y ventilación alveolar."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La 'C' corresponde a Circulation: pulso, perfusión, tensión arterial y control de focos hemorrágicos mayores."
+    },
+    {
+      "id": 63,
+      "tema": "Tema 22: Valoración ABCDE",
+      "pregunta": "En la aproximación 'ABCDE', la apertura de la vía aérea en un paciente con sospecha de trauma cervical debe realizarse mediante:",
+      "opciones": {
+        "a": "Hiperextensión cervical forzada.",
+        "b": "Tracción mandibular o elevación del mentón manteniendo la alineación neutra de la columna.",
+        "c": "Flexión cervical lateral izquierda.",
+        "d": "Colocación de dos almohadas bajo el occipucio."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "En el paciente traumático se realiza tracción mandibular sin hiperextender el cuello para proteger la médula espinal."
+    },
+    {
+      "id": 64,
+      "tema": "Tema 23: Seguridad Clínica en Urgencias",
+      "pregunta": "¿Cuál es la medida más sencilla, coste-efectiva y universal para prevenir la transmisión cruzada de infecciones en el ámbito asistencial?",
+      "opciones": {
+        "a": "La higiene de manos en los 5 momentos clave definidos por la OMS.",
+        "b": "El uso de doble mascarilla quirúrgica durante 24 horas continuadas.",
+        "c": "La fumigación periódica con aerosoles de lejía sobre el paciente.",
+        "d": "El lavado de manos únicamente al finalizar el turno laboral."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La correcta higiene de manos con solución hidroalcohólica es la medida preventiva de referencia."
+    },
+    {
+      "id": 65,
+      "tema": "Tema 24: Transporte Sanitario y Fisiopatología",
+      "pregunta": "Durante el traslado en ambulancia por carretera, la aceleración positiva hacia adelante desplaza los fluidos corporales hacia:",
+      "opciones": {
+        "a": "La cabeza del paciente.",
+        "b": "Los miembros inferiores (hacia los pies).",
+        "c": "El hemitórax izquierdo exclusivamente.",
+        "d": "No ejerce ninguna fuerza gravitatoria sobre los fluidos."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Por inercia, la aceleración longitudinal hacia adelante desplaza la sangre hacia los pies, pudiendo generar hipotensión craneal."
+    },
+    {
+      "id": 66,
+      "tema": "Tema 24: Transporte Sanitario Aéreo",
+      "pregunta": "Según la ley física de Boyle-Mariotte (P x V = constante), al ascender en altitud en un helicóptero o aeronave sin presurizar:",
+      "opciones": {
+        "a": "Los gases atrapados en cavidades corporales o manguitos endotraqueales se expanden.",
+        "b": "Los gases se comprimen y reducen su volumen a cero.",
+        "c": "Aumenta la densidad del aire en el neumotórax.",
+        "d": "La presión atmosférica se duplica instantáneamente."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Al disminuir la presión barométrica en altitud, el volumen del gas atrapado aumenta (expansión)."
+    },
+    {
+      "id": 67,
+      "tema": "Tema 25: Farmacología en Emergencias",
+      "pregunta": "¿Cuál es la dosis de Adrenalina recomendada por vía intravenosa en la PCR del adulto según las guías ERC?",
+      "opciones": {
+        "a": "0,5 mg en bolo lento cada 10 minutos.",
+        "b": "1 mg IV (1 ml al 1:1.000 o 10 ml al 1:10.000) cada 3-5 minutos.",
+        "c": "5 mg en infusión rápida continua.",
+        "d": "0,1 mg diluido en 500 ml de glucosa."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La pauta estándar en PCR adulta es 1 mg de adrenalina IV/IO cada 3-5 minutos tras el tercer choque en ritmos desfibrilables o de inmediato en no desfibrilables."
+    },
+    {
+      "id": 68,
+      "tema": "Tema 25: Farmacología en Emergencias",
+      "pregunta": "La Amiodarona en bolo de 300 mg en la parada cardiorrespiratoria está indicada tras el:",
+      "opciones": {
+        "a": "Primer choque en fibrilación ventricular.",
+        "b": "Tercer choque sin éxito en fibrilación ventricular / TV sin pulso.",
+        "c": "Segundo ciclo de compresiones en asistolia pura.",
+        "d": "Restablecimiento espontáneo del pulso (RCE)."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Se administran 300 mg de amiodarona IV/IO tras el 3er choque desfibrilador en FV/TVSP refractaria (y una segunda dosis de 150 mg tras el 5º)."
+    },
+    {
+      "id": 69,
+      "tema": "Tema 26: Técnicas Instrumentales - Vía Intraósea",
+      "pregunta": "¿Cuál es la localización anatómica más habitual para la inserción de una aguja intraósea en el paciente adulto?",
+      "opciones": {
+        "a": "Extremo distal del radio.",
+        "b": "Tibia proximal (2 cm medial a la tuberosidad tibial anterior) o cabeza humeral.",
+        "c": "Cresta ilíaca posterior.",
+        "d": "Sínfisis púbica."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Los accesos preferentes en adultos son la tibia proximal anteromedial y la cabeza del húmero."
+    },
+    {
+      "id": 70,
+      "tema": "Tema 26: Ventilación Mecánica No Invasiva (VMNI)",
+      "pregunta": "En un paciente con Edema Agudo de Pulmón cardiogénico grave que no responde a oxígeno convencional, la modalidad de VMNI de primera elección es:",
+      "opciones": {
+        "a": "CPAP de Boussignac o soporte BiPAP con PEEP.",
+        "b": "Ventilación mecánica de alta frecuencia oscilatoria.",
+        "c": "Volumen control con relajación neuromuscular profunda.",
+        "d": "Tubo en T sin aporte de presión positiva."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La CPAP/BiPAP mejora el reclutamiento alveolar, reduce la precarga y postcarga cardíacas y el trabajo respiratorio."
+    },
+    {
+      "id": 71,
+      "tema": "Tema 27: Soporte Vital Básico en Adultos",
+      "pregunta": "¿Cuál es la relación de compresiones torácicas y ventilaciones en el soporte vital básico del adulto?",
+      "opciones": {
+        "a": "15 compresiones y 2 ventilaciones.",
+        "b": "30 compresiones y 2 ventilaciones.",
+        "c": "50 compresiones continuas y 5 ventilaciones.",
+        "d": "Solo ventilaciones a 12 por minuto sin masaje."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La recomendación universal para adultos en SVB por reanimadores es 30:2 con una frecuencia de 100-120 cpm y profundidad de 5-6 cm."
+    },
+    {
+      "id": 72,
+      "tema": "Tema 27: Ritmos Desfibrilables en PCR",
+      "pregunta": "¿Cuáles son los ritmos electrocardiográficos clasificados como desfibrilables?",
+      "opciones": {
+        "a": "Asistolia y Disociación Electromecánica.",
+        "b": "Fibrilación Ventricular (FV) y Taquicardia Ventricular sin pulso (TVSP).",
+        "c": "Bloqueo AV de tercer grado y fibrilación auricular lenta.",
+        "d": "Ritmo idioventricular acelerado y bradicardia sinusal."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La FV y la TV sin pulso son los ritmos que precisan choque eléctrico inmediato con desfibrilador."
+    },
+    {
+      "id": 73,
+      "tema": "Tema 27: Causas Reversibles de PCR (4T y 4H)",
+      "pregunta": "¿Cuál de las siguientes forma parte de las '4 H' en las causas potencialmente reversibles de PCR?",
+      "opciones": {
+        "a": "Hipotermia.",
+        "b": "Hipercolesterolemia.",
+        "c": "Hipoacusia.",
+        "d": "Hepatomegalia."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Las 4 H son: Hipoxia, Hipovolemia, Hipo/hiperpotasemia y alteraciones metabólicas, e Hipotermia."
+    },
+    {
+      "id": 74,
+      "tema": "Tema 27: Causas Reversibles de PCR (4T y 4H)",
+      "pregunta": "¿Cuál de los siguientes cuadros forma parte de las '4 T' en las causas reversibles de PCR?",
+      "opciones": {
+        "a": "Neumotórax a Tensión y Tromboembolismo.",
+        "b": "Traumatismo acústico y Tetania.",
+        "c": "Trombocitopenia leve.",
+        "d": "Tiroiditis subaguda."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Las 4 T son: Neumotórax a Tensión, Taponamiento cardíaco, Tóxicos y Trombosis (coronaria o pulmonar)."
+    },
+    {
+      "id": 75,
+      "tema": "Tema 28: Soporte Vital Pediátrico",
+      "pregunta": "En un lactante o niño en parada cardiorrespiratoria, ¿con cuántas ventilaciones de rescate debe iniciar el personal sanitario el soporte vital básico?",
+      "opciones": {
+        "a": "Con 1 ventilación prolongada de 5 segundos.",
+        "b": "Con 5 ventilaciones iniciales de rescate.",
+        "c": "Con 30 compresiones inmediatas sin airear.",
+        "d": "Con un choque eléctrico sin evaluar ritmo."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "En pediatría, por la etiología eminentemente hipóxica de la parada, el algoritmo sanitario comienza con 5 ventilaciones de rescate iniciales."
+    },
+    {
+      "id": 76,
+      "tema": "Tema 28: Soporte Vital Pediátrico",
+      "pregunta": "La relación de compresión-ventilación en pediatría para DOS reanimadores sanitarios es de:",
+      "opciones": {
+        "a": "30:2",
+        "b": "15:2",
+        "c": "5:1",
+        "d": "10:2"
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "En reanimación pediátrica realizada por profesionales de la salud con 2 reanimadores, la relación es 15 compresiones por cada 2 ventilaciones."
+    },
+    {
+      "id": 77,
+      "tema": "Tema 29: Insuficiencia Cardíaca y Edema Agudo de Pulmón",
+      "pregunta": "La postura terapéutica de elección para el traslado de un paciente con disnea por edema agudo de pulmón cardiogénico hemodinámicamente estable es:",
+      "opciones": {
+        "a": "Trendelenburg.",
+        "b": "Sedestación o posición de Fowler alta con las piernas colgando si es posible.",
+        "c": "Decúbito supino estricto.",
+        "d": "Decúbito prono con cabecero en declive."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La posición de Fowler alta disminuye el retorno venoso al corazón derecho, aliviando la congestión pulmonar."
+    },
+    {
+      "id": 78,
+      "tema": "Tema 29: Fármacos en el Edema Agudo de Pulmón",
+      "pregunta": "En el tratamiento farmacológico urgente del EAP cardiogénico con tensión arterial elevada, el vasodilatador de primera línea es:",
+      "opciones": {
+        "a": "Nitroglicerina sublingual o intravenosa.",
+        "b": "Adrenalina subcutánea.",
+        "c": "Propanolol en bolo IV rápido.",
+        "d": "Bicarbonato sódico 1 Molar."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La nitroglicerina reduce la precarga venosa y la resistencia vascular sistémica, aliviando rápidamente la sobrecarga ventricular."
+    },
+    {
+      "id": 79,
+      "tema": "Tema 30: Síndrome Coronario Agudo (SCACEST)",
+      "pregunta": "El criterio electrocardiográfico fundamental para activar el 'Código IAMCEST' es:",
+      "opciones": {
+        "a": "Ondas U patológicas en derivación aVR.",
+        "b": "Elevación persistente del segmento ST en al menos dos derivaciones contiguas o nuevo bloqueo completo de rama izquierda.",
+        "c": "Inversión simétrica transitoria de la onda P.",
+        "d": "Complejos QRS estrechos con frecuencia de 60 lpm."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La elevación sostenida del segmento ST en dos derivaciones anatómicamente contiguas define el IAMCEST y requiere revascularización urgente."
+    },
+    {
+      "id": 80,
+      "tema": "Tema 30: Antiagregación en el SCA",
+      "pregunta": "Ante la sospecha de Síndrome Coronario Agudo sin contraindicaciones, la dosis inicial de Ácido Acetilsalicílico (AAS) oral que debe masticar el paciente es:",
+      "opciones": {
+        "a": "20 a 50 mg.",
+        "b": "150 a 300 mg masticados.",
+        "c": "1.000 mg por vía intramuscular profunda.",
+        "d": "500 mg disueltos en alcohol etílico."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Se recomienda administrar de inmediato una dosis de carga de 150-300 mg de AAS masticada para absorción bucofaríngea rápida."
+    },
+    {
+      "id": 81,
+      "tema": "Tema 31: Arritmias Periparada - Taquicardia Inestable",
+      "pregunta": "En un paciente con taquicardia de QRS ancho inestable con pulso (hipotensión severa, alteración de conciencia, dolor torácico anginoso o fallo cardíaco), el tratamiento de urgencia es:",
+      "opciones": {
+        "a": "Maniobras vagales repetidas durante una hora.",
+        "b": "Cardioversión eléctrica sincronizada bajo sedoanalgesia.",
+        "c": "Sulfato de magnesio en suero glucosado oral.",
+        "d": "Masaje del seno carotídeo bilateral simultáneo."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Cualquier taquicardia con signos de inestabilidad hemodinámica grave requiere cardioversión sincronizada inmediata."
+    },
+    {
+      "id": 82,
+      "tema": "Tema 31: Arritmias Periparada - Bradicardia Sintomática",
+      "pregunta": "El fármaco de primera elección en una bradicardia sintomática con compromiso hemodinámico es:",
+      "opciones": {
+        "a": "Atropina 0,5 a 1 mg IV.",
+        "b": "Amiodarona 300 mg IV en 1 minuto.",
+        "c": "Furosemida 40 mg IV.",
+        "d": "Digoxina 0,25 mg IV."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La atropina es el anticolinérgico de primera línea en bradicardias sintomáticas (hasta un máximo acumulado de 3 mg)."
+    },
+    {
+      "id": 83,
+      "tema": "Tema 32: Crisis Hipertensiva",
+      "pregunta": "¿Cómo se define una 'emergencia hipertensiva' a diferencia de una urgencia hipertensiva?",
+      "opciones": {
+        "a": "Cifras elevadas de PA asociadas a lesión aguda y progresiva de un órgano diana (cerebro, corazón, riñón, retina).",
+        "b": "Cifras elevadas de PA asintomáticas en un chequeo rutinario.",
+        "c": "Tensión diastólica de 90 mmHg sin cefalea.",
+        "d": "Hipotensión ortostática severa tras levantarse."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La emergencia hipertensiva se caracteriza por daño orgánico agudo en curso, lo que exige reducir la PA de forma rápida pero controlada."
+    },
+    {
+      "id": 84,
+      "tema": "Tema 33: Fisiopatología del Shock",
+      "pregunta": "El shock se define fisiopatológicamente como:",
+      "opciones": {
+        "a": "Un aumento transitorio del volumen plasmático con diuresis masiva.",
+        "b": "Un estado de hipoperfusión tisular generalizada e incapacidad de entregar suficiente oxígeno a los tejidos para cubrir las demandas metabólicas.",
+        "c": "Un aumento aislado de la presión arterial sistólica.",
+        "d": "Una hiperglucemia no corregida sin repercusión sistémica."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El shock es el fracaso hemodinámico agudo de la perfusión celular con disoxia tisular."
+    },
+    {
+      "id": 85,
+      "tema": "Tema 33: Shock Anafiláctico",
+      "pregunta": "El fármaco de primera línea insustituible que debe administrarse de inmediato en una anafilaxia grave con compromiso respiratorio o hemodinámico es:",
+      "opciones": {
+        "a": "Metilprednisolona oral.",
+        "b": "Adrenalina por vía intramuscular en la cara anterolateral del muslo.",
+        "c": "Dexclorfeniramina intravenosa lenta.",
+        "d": "Salbutamol comprimidos."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La adrenalina IM (0,5 mg en adulto) es el tratamiento fundamental de rescate que previene el colapso y edema laríngeo fatal."
+    },
+    {
+      "id": 86,
+      "tema": "Tema 34: Anafilaxia",
+      "pregunta": "La dosis de adrenalina intramuscular (1:1.000, 1 mg/ml) recomendada en adultos para el tratamiento urgente de la anafilaxia es de:",
+      "opciones": {
+        "a": "0,5 mg (0,5 ml).",
+        "b": "2 mg (2 ml).",
+        "c": "0,05 mg (0,05 ml).",
+        "d": "5 mg (5 ml)."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "En el paciente adulto la dosis recomendada es de 0,5 mg IM en el tercio medio de la cara anterolateral del muslo."
+    },
+    {
+      "id": 87,
+      "tema": "Tema 35: Tromboembolismo Pulmonar (TEP)",
+      "pregunta": "La tríada clínica clásica de sospecha de un Tromboembolismo Pulmonar masivo incluye:",
+      "opciones": {
+        "a": "Disnea súbita, dolor torácico de perfil pleurítico y taquipnea/taquicardia con desaturación.",
+        "b": "Fiebre de tres semanas, estreñimiento y visión borrosa.",
+        "c": "Poliuria, polidipsia y pérdida de peso ponderal.",
+        "d": "Eritema malar, rigidez de nuca matutina y disfagia."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El cuadro agudo suele manifestarse con disnea brusca inexplicable, dolor pleurítico, taquipnea, taquicardia e hipoxemia."
+    },
+    {
+      "id": 88,
+      "tema": "Tema 26: Pulsioximetría",
+      "pregunta": "¿Cuál de las siguientes condiciones puede causar una lectura falsamente normal o sobreestimada en la pulsioximetría estándar?",
+      "opciones": {
+        "a": "Intoxicación grave por monóxido de carbono (carboxihemoglobina).",
+        "b": "Anemia perniciosa moderada.",
+        "c": "Bradicardia de 50 latidos por minuto.",
+        "d": "Hipertermia maligna."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El pulsioxímetro no distingue la carboxihemoglobina de la oxihemoglobina, arrojando valores altos falsos de saturación en intoxicaciones por CO."
+    },
+    {
+      "id": 89,
+      "tema": "Tema 26: Capnografía en Reanimación",
+      "pregunta": "Durante la RCP de un paciente intubado, una elevación brusca y sostenida de la EtCO2 por encima de 35-40 mmHg es un indicador precoz y fiable de:",
+      "opciones": {
+        "a": "Rotura de la vía aérea traqueal.",
+        "b": "Recuperación de la Circulación Espontánea (RCE).",
+        "c": "Agotamiento del compresor torácico.",
+        "d": "Intubación esofágica involuntaria."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El aumento brusco del EtCO2 refleja la reanudación del gasto cardíaco y del flujo sanguíneo pulmonar espontáneo."
+    },
+    {
+      "id": 90,
+      "tema": "Tema 27: Fármacos en Ritmos No Desfibrilables",
+      "pregunta": "En un paciente en asistolia o Disociación Electromecánica (DEM), el manejo farmacológico de elección según las guías ERC es:",
+      "opciones": {
+        "a": "Descarga de 360 Julios bifásica de inmediato.",
+        "b": "Adrenalina 1 mg IV en cuanto se obtenga acceso venoso y continuar cada 3-5 minutos, junto a búsqueda de causas reversibles.",
+        "c": "Amiodarona 300 mg en infusión rápida continua.",
+        "d": "Bicarbonato sódico 1 molar sistemático cada 2 minutos."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "En ritmos no desfibrilables no está indicada la descarga; se priorizan compresiones, adrenalina precoz 1 mg y tratar las 4H y 4T."
+    },
+    {
+      "id": 91,
+      "tema": "Tema 26: Dispositivos Supraglóticos",
+      "pregunta": "¿Cuál es una ventaja principal de la mascarilla laríngea o tubo laríngeo en emergencias extrahospitalarias frente a la intubación endotraqueal?",
+      "opciones": {
+        "a": "Permite la administración de alimentos sólidos.",
+        "b": "Su colocación es más rápida y no requiere visualización directa de las cuerdas vocales mediante laringoscopia.",
+        "c": "Aísla de forma 100% hermética la tráquea frente a reflujo gástrico activo masivo en todos los pacientes.",
+        "d": "Elimina la necesidad de suministrar oxígeno al paciente."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Los dispositivos supraglóticos se insertan a ciegas con gran tasa de éxito y menor curva de adiestramiento técnico."
+    },
+    {
+      "id": 92,
+      "tema": "Tema 25: Extravasación de Citostáticos o Fármacos Vesicantes",
+      "pregunta": "Ante la sospecha de extravasación de un fármaco vesicante administrado por vía periférica en una urgencia, la primera medida enfermera es:",
+      "opciones": {
+        "a": "Aumentar el ritmo de infusión para diluir el fármaco en los tejidos.",
+        "b": "Detener inmediatamente la infusión, aspirar suavemente por la cánula para extraer la mayor cantidad posible y retirar la vía.",
+        "c": "Aplicar compresas calientes con alcohol puro de 96°.",
+        "d": "Masajear enérgicamente el miembro afectado."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Debe interrumpirse la infusión de inmediato y aspirar antes de retirar el catéter según el protocolo específico del centro."
+    },
+    {
+      "id": 93,
+      "tema": "Tema 31: Fibrilación Auricular",
+      "pregunta": "En un paciente con Fibrilación Auricular con respuesta ventricular rápida y buena tolerancia hemodinámica, el objetivo inicial del tratamiento farmacológico en urgencias es:",
+      "opciones": {
+        "a": "Controlar la frecuencia cardíaca (frenar nodo AV mediante betabloqueantes o calcioantagonistas).",
+        "b": "Descarga eléctrica de 360 Joules sin sedación previa.",
+        "c": "Inyección de furosemida 120 mg en bolo.",
+        "d": "Paralización con rocuronio intravenoso."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "En el paciente estable con fibrilación auricular rápida, el objetivo prioritario es el control de frecuencia cardíaca."
+    },
+    {
+      "id": 94,
+      "tema": "Tema 32: Crisis Hipertensiva - Urgencia Hipertensiva",
+      "pregunta": "El objetivo terapéutico en una urgencia hipertensiva sin daño de órgano diana es:",
+      "opciones": {
+        "a": "Bajar la presión arterial a cifras de 90/60 mmHg en menos de 10 minutos con fármacos intravenosos potentes.",
+        "b": "Reducir progresivamente la presión arterial en 24-48 horas mediante fármacos orales, evitando caídas bruscas que comprometan la perfusión cerebral.",
+        "c": "Inducir hipotensión con nitroprusiato en infusión masiva continua.",
+        "d": "Realizar flebotomía de 1 litro de sangre venosa."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Los descensos bruscos en urgencias no complicadas pueden inducir isquemia miocárdica o cerebral en pacientes con hipertensión crónica."
+    },
+    {
+      "id": 95,
+      "tema": "Tema 33: Shock Neurogénico",
+      "pregunta": "El shock neurogénico secundario a una lesión medular espinal alta se manifiesta clínicamente por:",
+      "opciones": {
+        "a": "Hipertensión severa con taquicardia sinusal refleja.",
+        "b": "Hipotensión con bradicardia (o falta de respuesta taquicárdica) y piel caliente/seca por debajo del nivel de la lesión.",
+        "c": "Hipotermia grave con cianosis distal intensa.",
+        "d": "Diaforesis profusa con pulso filiforme de 180 lpm."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La pérdida del tono simpático por encima de T6 provoca vasodilatación periférica masiva, hipotensión y bradicardia paradójica."
+    },
+    {
+      "id": 96,
+      "tema": "Tema 30: Fibrinólisis Extrahospitalaria",
+      "pregunta": "La fibrinólisis prehospitalaria en el SCACEST está indicada cuando:",
+      "opciones": {
+        "a": "El tiempo previsto desde el diagnóstico ECG hasta la angioplastia primaria con balón (ICP) es superior a 120 minutos y no hay contraindicaciones.",
+        "b": "El paciente ya se encuentra dentro de la sala de hemodinámica del hospital.",
+        "c": "El ECG muestra taquicardia sinusal pura sin alteración de repolarización.",
+        "d": "El paciente ha sufrido una hemorragia cerebral hace menos de una semana."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Si no es posible realizar la ICP primaria en menos de 120 minutos tras el diagnóstico, se debe iniciar la fibrinólisis farmacológica sin demora."
+    },
+    {
+      "id": 97,
+      "tema": "Tema 26: Desfibrilador Externo Semiautomático (DESA)",
+      "pregunta": "Al utilizar un DESA, una vez colocados los parches adhesivos y mientras el dispositivo analiza el ritmo cardíaco, la indicación de seguridad primordial es:",
+      "opciones": {
+        "a": "Continuar las compresiones a máxima velocidad.",
+        "b": "Garantizar que nadie toque al paciente para no interferir en el análisis.",
+        "c": "Humedecer el tórax del paciente con suero fisiológico.",
+        "d": "Desconectar el cable del aparato para comprobar la batería."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Nadie debe tocar a la víctima durante el análisis de ritmo ni durante la descarga de desfibrilación."
+    },
+    {
+      "id": 98,
+      "tema": "Tema 24: Posición en Transporte de Politrauma",
+      "pregunta": "El paciente politraumatizado grave inmovilizado con sospecha de lesión espinal debe ser transportado preferentemente en:",
+      "opciones": {
+        "a": "Camilla de cuchara (cuchara/pala) durante todo el viaje de 4 horas.",
+        "b": "Colchón de vacío fijado sobre la camilla asistencial, habiendo retirado la tabla espinal o camilla de pala tras el empaquetamiento.",
+        "c": "Decúbito lateral derecho sin sujeciones.",
+        "d": "Posición sentada inclinada hacia adelante."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El colchón de vacío es el dispositivo de inmovilización y confort de elección para el traslado, evitando úlceras por decúbito causadas por tableros rígidos."
+    },
+    {
+      "id": 99,
+      "tema": "Tema 22: Valoración ABCDE - Exposición",
+      "pregunta": "En la 'E' (Exposure) de la sistemática de soporte vital traumático, tras desnudar al paciente para la inspección completa de lesiones es prioritario:",
+      "opciones": {
+        "a": "Verter agua fría para lavar las heridas inmediatamente.",
+        "b": "Prevenir y combatir activamente la hipotermia cubriendo al paciente con mantas térmicas.",
+        "c": "Dejar al paciente descubierto durante todo el traslado para observación continua.",
+        "d": "Realizar masajes cutáneos con cremas hidratantes."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La hipotermia agrava la coagulopatía y la acidosis en el politraumatizado ('tríada de la muerte')."
+    },
+    {
+      "id": 100,
+      "tema": "Tema 28: Atragantamiento (OVACE) en Lactantes",
+      "pregunta": "En un lactante consciente con obstrucción grave de la vía aérea por cuerpo extraño que no tose eficazmente, la maniobra indicada es:",
+      "opciones": {
+        "a": "5 golpes en la espalda (interescapulares) alternados con 5 compresiones torácicas con dos dedos en el esternón.",
+        "b": "Maniobra de compresión abdominal tipo Heimlich vigorosa sobre el epigastrio.",
+        "c": "Barrido a ciegas con el dedo índice en la orofaringe.",
+        "d": "Inversión vertical del lactante sosteniéndolo por los tobillos durante 5 minutos."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "En menores de 1 año no se realizan compresiones abdominales (riesgo hepático); se alternan 5 golpes interescapulares con 5 compresiones torácicas."
+    },
+    {
+      "id": 101,
+      "tema": "Tema 28: Atragantamiento (OVACE) en Adultos Conscientes",
+      "pregunta": "En un adulto consciente con atragantamiento completo (incapaz de hablar o respirar, llevándose las manos al cuello), la secuencia de rescate es:",
+      "opciones": {
+        "a": "5 compresiones abdominales de Heimlich de inmediato sin avisar a nadie.",
+        "b": "Dar hasta 5 golpes interescapulares seguidos de hasta 5 compresiones abdominales (maniobra de Heimlich), repitiendo el ciclo.",
+        "c": "Dar a beber medio litro de agua templada.",
+        "d": "Inducir el vómito con una cuchara de metal."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La guía europea recomienda alternar hasta 5 golpes en la espalda y 5 compresiones abdominales si la tos es ineficaz."
+    },
+    {
+      "id": 102,
+      "tema": "Tema 25: Fórmulas de Fluidoterapia - Regla de Goteo",
+      "pregunta": "Para infundir 1.000 ml de suero fisiológico en 8 horas con un equipo de goteo estándar de adultos (1 ml = 20 gotas), el ritmo de infusión aproximado es de:",
+      "opciones": {
+        "a": "21 gotas por minuto.",
+        "b": "42 gotas por minuto.",
+        "c": "63 gotas por minuto.",
+        "d": "84 gotas por minuto."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Gpm = (Volumen en ml x 20) / (Tiempo en horas x 60) = 20.000 / 480 = 41,6 gotas/minuto (aprox. 42 gotas/min)."
+    },
+    {
+      "id": 103,
+      "tema": "Tema 26: Electrocardiograma - Derivaciones Precordiales",
+      "pregunta": "El electrodo correspondiente a la derivación V4 en un ECG de 12 derivaciones debe colocarse en:",
+      "opciones": {
+        "a": "Segundo espacio intercostal línea paraesternal derecha.",
+        "b": "Quinto espacio intercostal en la línea medioclavicular izquierda.",
+        "c": "Cuarto espacio intercostal línea axilar anterior.",
+        "d": "Sexto espacio intercostal en la línea medioaxilar."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "V4 se posiciona anatómicamente en el 5º espacio intercostal a nivel de la línea medioclavicular izquierda."
+    },
+    {
+      "id": 104,
+      "tema": "Tema 33: Signos Clínicos de Shock Séptico",
+      "pregunta": "Los criterios clásicos de shock séptico con respuesta hemodinámica refractaria incluyen:",
+      "opciones": {
+        "a": "Hipotensión persistente que requiere vasopresores para mantener PAM >= 65 mmHg y lactato sérico > 2 mmol/L a pesar de fluidoterapia adecuada.",
+        "b": "Hipertensión sistólica > 180 mmHg con bradicardia sinusal de 40 lpm.",
+        "c": "Disminución del hematocrito por debajo del 10% sin fiebre.",
+        "d": "Alcalosis metabólica aislada con cetonuria negativa."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El shock séptico se define por hipotensión que precisa vasopresores para PAM >= 65 y lactato > 2 mmol/L pese a reposición de volumen."
+    },
+    {
+      "id": 105,
+      "tema": "Tema 35: Gasometría en el TEP",
+      "pregunta": "El patrón gasométrico arterial típico inicial en un tromboembolismo pulmonar suele revelar:",
+      "opciones": {
+        "a": "Hipoxemia con hipocapnia y alcalosis respiratoria secundaria a la taquipnea.",
+        "b": "Hipercapnia severa con acidosis metabólica compensada.",
+        "c": "Presión parcial de oxígeno superior a 150 mmHg respirando aire ambiente.",
+        "d": "Acidosis respiratoria pura con volumen espiratorio forzado aumentado."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La hiperventilación refleja reactiva a la hipoxemia provoca eliminación excesiva de CO2 (hipocapnia y alcalosis respiratoria)."
+    },
+    {
+      "id": 106,
+      "tema": "Tema 30: Angina Inestable",
+      "pregunta": "A diferencia del infarto con elevación del ST, la angina inestable se caracteriza analíticamente por:",
+      "opciones": {
+        "a": "Ausencia de elevación patológica de biomarcadores de necrosis miocárdica (troponinas cardíacas).",
+        "b": "Elevación masiva de fosfatasa alcalina.",
+        "c": "Presencia de troponina I por encima de diez veces el percentil 99.",
+        "d": "Leucocitosis con neutrofilia del 99%."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La angina inestable produce isquemia sin necrosis miocárdica detectable por elevación de troponinas."
+    },
+    {
+      "id": 107,
+      "tema": "Tema 25: Antídotos en Urgencias - Opiáceos",
+      "pregunta": "El fármaco antagonista específico de elección ante una depresión respiratoria grave por sobredosis de opiáceos (morfina, heroína, fentanilo) es:",
+      "opciones": {
+        "a": "Flumazenilo.",
+        "b": "Naloxona.",
+        "c": "N-acetilcisteína.",
+        "d": "Protamina."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La naloxona revierte con rapidez la depresión del sistema nervioso central y respiratorio inducida por agonistas opioides."
+    },
+    {
+      "id": 108,
+      "tema": "Tema 25: Antídotos en Urgencias - Benzodiacepinas",
+      "pregunta": "El fármaco antagonista competitivo utilizado en urgencias para revertir los efectos sedantes de las benzodiacepinas es:",
+      "opciones": {
+        "a": "Naloxona.",
+        "b": "Flumazenilo.",
+        "c": "Atropina.",
+        "d": "Glucagón."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El flumazenilo es el antagonista selectivo del receptor de benzodiacepinas."
+    },
+    {
+      "id": 109,
+      "tema": "Tema 29: Signos Clínicos de Edema Agudo de Pulmón",
+      "pregunta": "A la auscultación pulmonar en un paciente en EAP cardiogénico típicamente se evidencian:",
+      "opciones": {
+        "a": "Estridor inspiratorio laríngeo puro.",
+        "b": "Crepitantes húmedos bilaterales que ascienden en 'marea montante' junto con sibilancias espiratorias.",
+        "c": "Silencio respiratorio completo sin ningún ruido adventicio.",
+        "d": "Murmullo vesicular perfectamente limpio en todas las bases."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La trasudación alveolar masiva ocasiona estertores crepitantes bilaterales húmedos difusos."
+    },
+    {
+      "id": 110,
+      "tema": "Tema 26: Técnica de Toracocentesis de Descompresión",
+      "pregunta": "La punción de descompresión de emergencia con aguja en un neumotórax a tensión en el adulto se localiza en:",
+      "opciones": {
+        "a": "2º espacio intercostal en la línea medioclavicular o 4º-5º espacio en la línea axilar anterior del lado afectado.",
+        "b": "7º espacio intercostal en la línea paravertebral posterior.",
+        "c": "Primer espacio intercostal directamente sobre el esternón.",
+        "d": "Zona subxifoidea apuntando hacia el hombro izquierdo."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Las guías de trauma admiten el 2º EIC línea medioclavicular o el 4º-5º EIC línea axilar anterior sobre el borde superior de la costilla inferior."
+    },
+    {
+      "id": 111,
+      "tema": "Tema 33: Cristaloides de Elección en Resucitación",
+      "pregunta": "El fluido de reposición hidroelectrolítica cristaloide balanceado de elección inicial en el paciente en shock hipovolémico o séptico es:",
+      "opciones": {
+        "a": "Suero glucosado al 5%.",
+        "b": "Ringer Lactato o Solución de Plasmalyte / Suero Fisiológico al 0,9%.",
+        "c": "Albúmina humana al 20% en bolo rápido.",
+        "d": "Dextrano 40 en solución hipertónica."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Los cristaloides isotónicos (como Ringer Lactato o SF 0,9%) son los fluidos de primera línea para reanimación hemodinámica."
+    },
+    {
+      "id": 112,
+      "tema": "Tema 31: Flutter Auricular",
+      "pregunta": "El patrón electrocardiográfico clásico del flutter auricular común consiste en:",
+      "opciones": {
+        "a": "Ondas en 'dientes de sierra' (ondas F) regulares a una frecuencia auricular típicamente cercana a 300 lpm.",
+        "b": "Línea de base absolutamente plana con ondas P gigantes.",
+        "c": "Complejos QRS aberrantes cada 10 segundos.",
+        "d": "Ausencia completa de actividad eléctrica cardíaca."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El aleteo auricular presenta ondas F regulares en dientes de sierra sin línea isoeléctrica entre ellas."
+    },
+    {
+      "id": 113,
+      "tema": "Tema 27: Hipotermia Terapéutica Post-Parada",
+      "pregunta": "En los cuidados post-resucitación tras una parada cardiorrespiratoria en el adulto, el control estricto de la temperatura corporal busca evitar especialmente la:",
+      "opciones": {
+        "a": "Bradicardia sinusal benigna.",
+        "b": "Fiebre o hipertermia (manteniendo normotermia diana entre 32°C y 36°C) para neuroprotección.",
+        "c": "Hipotermia leve fisiológica.",
+        "d": "Sedación farmacológica profunda."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La hipertermia post-parada empeora notablemente el daño neurológico isquémico."
+    },
+    {
+      "id": 114,
+      "tema": "Tema 22: Escala de Coma de Glasgow (GCS)",
+      "pregunta": "Un paciente que abre los ojos al estímulo doloroso (2), emite palabras inapropiadas o confusas (3) y localiza el estímulo doloroso (5) presenta una puntuación en la Escala de Glasgow de:",
+      "opciones": {
+        "a": "7 puntos.",
+        "b": "10 puntos.",
+        "c": "12 puntos.",
+        "d": "14 puntos."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Apertura ocular (2) + Respuesta verbal (3) + Respuesta motora (5) = 10 puntos."
+    },
+    {
+      "id": 115,
+      "tema": "Tema 22: Escala de Coma de Glasgow (GCS) - Puntuación Mínima",
+      "pregunta": "¿Cuál es la puntuación mínima posible en la Escala de Coma de Glasgow?",
+      "opciones": {
+        "a": "0 puntos.",
+        "b": "1 punto.",
+        "c": "3 puntos.",
+        "d": "5 puntos."
+      },
+      "respuesta_correcta": "c",
+      "explicacion": "La escala evalúa Ocular (1-4), Verbal (1-5) y Motor (1-6); la puntuación más baja posible ante arreactividad total es 3."
+    },
+    {
+      "id": 116,
+      "tema": "Tema 36: Manejo del Asma Agudo Grave",
+      "pregunta": "En una crisis asmática grave con broncoespasmo severo, los fármacos broncodilatadores inhalados de primera línea son:",
+      "opciones": {
+        "a": "Agonistas beta-2 adrenérgicos de acción corta (Salbutamol) asociados a anticolinérgicos (Bromuro de Ipratropio).",
+        "b": "Corticoides tópicos nasales en gotas.",
+        "c": "Antihistamínicos H1 en jarabe.",
+        "d": "Morfina intravenosa a dosis repetidas."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La combinación nebulizada de salbutamol e ipratropio proporciona broncodilatación sinérgica rápida en crisis agudas."
+    },
+    {
+      "id": 117,
+      "tema": "Tema 36: EPOC Agudizado",
+      "pregunta": "En un paciente con agudización de EPOC e insuficiencia respiratoria hipercápnica crónica retenedora de CO2, la oxigenoterapia debe administrarse:",
+      "opciones": {
+        "a": "Con mascarilla reservorio a 15 litros/min sin monitorización.",
+        "b": "Titulada de forma controlada mediante cánulas nasales o sistema Venturi para mantener una SatO2 objetivo entre 88% y 92%.",
+        "c": "Con aire seco sin aporte de O2 bajo ningún concepto.",
+        "d": "Únicamente con oxígeno puro al 100% hiperbárico."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "En pacientes retenedores de CO2 el objetivo de saturación se sitúa entre el 88 y el 92% para evitar anular el estímulo respiratorio hipóxico."
+    },
+    {
+      "id": 118,
+      "tema": "Tema 37: Hemoptisis Masiva",
+      "pregunta": "La medida postural de seguridad inmediata ante un paciente con hemoptisis masiva procedente del pulmón derecho es colocarlo en:",
+      "opciones": {
+        "a": "Decúbito lateral derecho (sobre el lado afecto).",
+        "b": "Decúbito lateral izquierdo.",
+        "c": "Trendelenburg forzado con compresión torácica.",
+        "d": "Decúbito prono con brazos levantados."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Colocar al paciente sobre el lado sangrante previene que la sangre inunde el pulmón sano contralateral y asegura la ventilación."
+    },
+    {
+      "id": 119,
+      "tema": "Tema 38: Dolor Abdominal Agudo - Signo de Blumberg",
+      "pregunta": "El signo de Blumberg positivo en la exploración abdominal indica la presencia de:",
+      "opciones": {
+        "a": "Irritación o inflamación peritoneal (peritonismo).",
+        "b": "Hemorragia digestiva alta masiva sin repercusión.",
+        "c": "Ascitis secundaria a cirrosis hepática descompensada.",
+        "d": "Cálculos biliares no complicados."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El dolor agudo provocado por la descompresión brusca de la pared abdominal (signo de rebote) evidencia peritonismo."
+    },
+    {
+      "id": 120,
+      "tema": "Tema 38: Signo de Murphy",
+      "pregunta": "La interrupción súbita de la inspiración por dolor a la palpación profunda del hipocondrio derecho se conoce como signo de:",
+      "opciones": {
+        "a": "Murphy (sugestivo de colecistitis aguda).",
+        "b": "Rovsing (sugestivo de apendicitis).",
+        "c": "Cullen (sugestivo de pancreatitis necrosante).",
+        "d": "Carnett (dolor de pared muscular)."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El signo de Murphy positivo es característico de patología inflamatoria vesicular aguda (colecistitis)."
+    },
+    {
+      "id": 121,
+      "tema": "Tema 39: Hemorragia Digestiva Alta",
+      "pregunta": "La emisión de deposiciones negras, pegajosas y fétidas, compuestas por sangre digerida, recibe el nombre clínico de:",
+      "opciones": {
+        "a": "Hematoquecia.",
+        "b": "Rectorragia.",
+        "c": "Melena.",
+        "d": "Hematemesis."
+      },
+      "respuesta_correcta": "c",
+      "explicacion": "Las melenas indican sangrado digestivo alto o digestión intraluminal de la sangre a lo largo del tracto digestivo."
+    },
+    {
+      "id": 122,
+      "tema": "Tema 39: Encefalopatía Hepática Aguda",
+      "pregunta": "En un paciente cirrótico, ¿cuál de los siguientes signos neuromotores es característico de la encefalopatía hepática?",
+      "opciones": {
+        "a": "Temblor intencional cerebeloso.",
+        "b": "Flapping tremor o asterixis.",
+        "c": "Marcha espástica en tijera.",
+        "d": "Opistótonos tetánico."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La asterixis o flapping tremor es el fallo transitorio de la postura de las manos en extensión dorsal típico de encefalopatía."
+    },
+    {
+      "id": 123,
+      "tema": "Tema 40: Cólico Nefrítico Agudo",
+      "pregunta": "En el tratamiento sintomático de elección del cólico nefrítico agudo en urgencias, los fármacos más eficaces de primera línea son:",
+      "opciones": {
+        "a": "Los Antiinflamatorios No Esteroideos (AINE) por vía parenteral, como el Dexketoprofeno o Ketorolaco.",
+        "b": "Antibióticos aminoglucósidos en bolo rápido.",
+        "c": "Diuréticos de asa a altas dosis con forzamiento hídrico oral inmediato de 5 litros.",
+        "d": "Vitamina K intramuscular profiláctica."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Los AINE disminuyen la presión intrapélvica renal al frenar la síntesis de prostaglandinas y ofrecen mayor alivio analgésico que los espasmolíticos."
+    },
+    {
+      "id": 124,
+      "tema": "Tema 41: Hipoglucemia Grave",
+      "pregunta": "Ante un paciente con diabetes con glucemia capilar de 35 mg/dl, inconsciente y sin acceso venoso inmediato en el medio extrahospitalario, la pauta indicada es:",
+      "opciones": {
+        "a": "Forzar la ingesta oral de agua con terrones de azúcar.",
+        "b": "Administrar 1 mg de Glucagón por vía intramuscular o subcutánea.",
+        "c": "Administrar 20 unidades de insulina rápida subcutánea.",
+        "d": "Esperar al traslado hospitalario sin intervenir."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "En el paciente hipoglucémico comatoso está contraindicada la vía oral; si no hay acceso venoso, se inyecta glucagón IM."
+    },
+    {
+      "id": 125,
+      "tema": "Tema 41: Cetoacidosis Diabética (CAD)",
+      "pregunta": "La tríada bioquímica diagnóstica característica de la Cetoacidosis Diabética incluye:",
+      "opciones": {
+        "a": "Hiperglucemia, cetonemia/cetonuria y acidosis metabólica con anión gap elevado.",
+        "b": "Hipoglucemia, alcalosis respiratoria y glucosuria negativa.",
+        "c": "Hipernatremia grave, oliguria y alcalosis hipoclorémica.",
+        "d": "Hipocalcemia, cetoacidosis mixta y densidad urinaria disminuida."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La CAD asocia hiperglucemia (generalmente > 250 mg/dl), cetosis positiva y acidosis metabólica con pH < 7,30 y bicarbonato bajo."
+    },
+    {
+      "id": 126,
+      "tema": "Tema 42: Código Trauma Grave",
+      "pregunta": "En la atención extrahospitalaria al politraumatizado según el paradigma PHTLS/ATLS, el concepto de 'Hora Dorada' hace referencia a:",
+      "opciones": {
+        "a": "El tiempo máximo que puede tardar el juez de guardia en personarse.",
+        "b": "La primera hora tras el traumatismo, durante la cual la estabilización y el traslado a un centro útil reducen drásticamente la mortalidad prevenible.",
+        "c": "La hora del mediodía en que ocurren la mayor parte de accidentes.",
+        "d": "El tiempo obligatorio que debe permanecer la ambulancia en la base."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La hora de oro define el periodo crítico donde el shock y las lesiones exanguinantes conducen a muerte irreversible si no hay control precoz."
+    },
+    {
+      "id": 127,
+      "tema": "Tema 42: Manejo de Hemorragias Masivas en Extremidades",
+      "pregunta": "En un paciente con amputación traumática de una extremidad y hemorragia arterial exanguinante masiva que no cede con compresión directa, la técnica enfermera prioritaria es:",
+      "opciones": {
+        "a": "Elevar el miembro y no comprimir.",
+        "b": "Colocar un torniquete táctico homologado proximal a la herida y apretar hasta el cese total del pulso distal y del sangrado.",
+        "c": "Administrar suero glucosado caliente sobre la arteria rota.",
+        "d": "Introducir gasas sueltas empapadas en alcohol."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El uso de torniquete homologado es la indicación de rescate prioritaria para detener hemorragias exanguinantes en extremidades."
+    },
+    {
+      "id": 128,
+      "tema": "Tema 43: Traumatismo Craneoencefálico (TCE) Grave",
+      "pregunta": "En el TCE grave con hipertensión intracraneal, la Tríada de Cushing clásica está compuesta por:",
+      "opciones": {
+        "a": "Hipotensión arterial, taquicardia y taquipnea superficial.",
+        "b": "Hipertensión arterial con aumento de la presión diferencial, bradicardia y alteraciones del patrón respiratorio.",
+        "c": "Fiebre alta, diarrea acuosa y ptosis palpebral bilateral.",
+        "d": "Anisocoria, sudoración fría y tos seca refleja."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La respuesta de Cushing evidencia hipertensión endocraneal severa e inminente herniación cerebral."
+    },
+    {
+      "id": 129,
+      "tema": "Tema 43: Traumatismo Torácico - Volet Costal",
+      "pregunta": "El tórax inestable o volet costal se caracteriza por la fractura de:",
+      "opciones": {
+        "a": "Una sola costilla en dos partes.",
+        "b": "Tres o más costillas consecutivas en dos o más puntos de su longitud, generando un segmento móvil con respiración paradójica.",
+        "c": "El esternón sin afectación de arcos costales.",
+        "d": "La clavícula derecha exclusivamente."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Genera un segmento parietal desvinculado mecánicamente de la caja torácica que se mueve en sentido paradójico durante la ventilación."
+    },
+    {
+      "id": 130,
+      "tema": "Tema 44: Traumatismo Abdominopélvico - Fractura de Pelvis",
+      "pregunta": "Ante un paciente con sospecha de fractura pélvica inestable e hipotensión severa por sangrado retroperitoneal masivo, el dispositivo estabilizador de elección en el entorno prehospitalario es:",
+      "opciones": {
+        "a": "La faja o cinturón pélvico comercial colocado a nivel de los trocánteres mayores.",
+        "b": "La férula de tracción de Thomas para fémur.",
+        "c": "Un collarín cervical rígido en la sínfisis púbica.",
+        "d": "El empaquetamiento abdominal con vendas elásticas húmedas."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La faja pélvica colocada sobre trocánteres mayores reduce el volumen pélvico anatómico y frena la hemorragia ósea y venosa."
+    },
+    {
+      "id": 131,
+      "tema": "Tema 45: Código Sepsis",
+      "pregunta": "Los tres criterios clínicos rápidos de la escala qSOFA para sospecha precoz de sepsis con riesgo de mala evolución son:",
+      "opciones": {
+        "a": "Frecuencia respiratoria >= 22 rpm, alteración del estado mental (Glasgow < 15) y Tensión Arterial Sistólica <= 100 mmHg.",
+        "b": "Temperatura > 39°C, pulso < 50 lpm y dolor articular.",
+        "c": "Glucemia < 60 mg/dl, sudoración fría y eritema palmar.",
+        "d": "Diarrea acuosa, cefalea matutina y nistagmo horizontal."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El qSOFA utiliza tres parámetros directos: taquipnea (>=22), hipotensión sistólica (<=100) y alteración neurológica (Glasgow < 15)."
+    },
+    {
+      "id": 132,
+      "tema": "Tema 46: Manejo de Heridas y Suturas",
+      "pregunta": "El tiempo límite habitual recomendado (período de 'oro') para suturar una herida limpia de origen traumático mediante cierre por primera intención es:",
+      "opciones": {
+        "a": "Menos de 6 a 8 horas desde la lesión (pudiendo ampliarse hasta 12-24 horas en zonas muy vascularizadas como la cara).",
+        "b": "Exactamente 72 horas después del corte.",
+        "c": "En cualquier momento hasta pasadas 2 semanas.",
+        "d": "No deben suturarse jamás las heridas con pérdida de continuidad cutánea."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El cierre primario seguro debe realizarse preferentemente antes de las 6-8 horas para evitar cierre sobre tejido con sobrecrecimiento bacteriano."
+    },
+    {
+      "id": 133,
+      "tema": "Tema 47: Hipotermia Accidental",
+      "pregunta": "En un paciente con hipotermia severa (temperatura central < 28°C) que entra en fibrilación ventricular durante el rescate, las guías ERC indican:",
+      "opciones": {
+        "a": "Administrar 10 ampollas de adrenalina y aplicar calor directo con agua hirviendo.",
+        "b": "Realizar hasta 3 descargas de desfibrilación, demorar fármacos adicionales hasta alcanzar > 30°C y priorizar RCP de calidad con recalentamiento activo.",
+        "c": "Suspender la reanimación de inmediato y certificar fallecimiento sin calentar.",
+        "d": "Obligar al paciente a caminar para que genere calor muscular."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El corazón hipotérmico es refractario a fármacos y choques repetidos; la premisa universal es: 'ningún paciente está muerto hasta que está caliente y muerto'."
+    },
+    {
+      "id": 134,
+      "tema": "Tema 47: Barotraumatismo",
+      "pregunta": "En un buceador que asciende rápidamente y sufre descompresión brusca, la complicación pulmonar hiperbárica más grave por rotura alveolar es:",
+      "opciones": {
+        "a": "Embolismo gaseoso arterial (EGA) y neumotórax.",
+        "b": "Rinitis vasomotora no obstructiva.",
+        "c": "Otitis externa circunscrita.",
+        "d": "Sinusitis frontal crónica catamenia."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La expansión de aire en los alvéolos durante un ascenso descontrolado puede romper capilares y causar embolismo gaseoso arterial letal."
+    },
+    {
+      "id": 135,
+      "tema": "Tema 48: Síndrome de Aplastamiento (Crush Syndrome)",
+      "pregunta": "La consecuencia fisiopatológica sistémica más temible tras la liberación de una extremidad atrapada durante horas es:",
+      "opciones": {
+        "a": "La rabdomiólisis masiva con hiperpotasemia fulminante (causante de arritmias ventriculares) e insuficiencia renal aguda por mioglobinuria.",
+        "b": "La disminución del ácido láctico en sangre.",
+        "c": "La calcificación espontánea del músculo estriado en 5 minutos.",
+        "d": "La pérdida transitoria del sentido del olfato."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El síndrome por aplastamiento libera potasio, mioglobina y ácido láctico al torrente sanguíneo provocando arritmias fatales y fracaso renal."
+    },
+    {
+      "id": 136,
+      "tema": "Tema 48: Traumatismo por Onda Expansiva (Blast Injury)",
+      "pregunta": "El daño primario por onda expansiva ('blast primario') afecta predominantemente a:",
+      "opciones": {
+        "a": "Órganos que contienen gas (pulmones con barotrauma alveolar, tímpanos y vísceras huecas abdominales).",
+        "b": "Huesos compactos de la bóveda craneal con osteoesclerosis.",
+        "c": "Uñas y folículos pilosos.",
+        "d": "Dientes molares exclusivamente."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La sobrepresión atmosférica rompe las interfases gas-líquido en oído medio, parénquima pulmonar y tubo digestivo."
+    },
+    {
+      "id": 137,
+      "tema": "Tema 49: Quemaduras - Regla de los Nueve de Wallace",
+      "pregunta": "Según la Regla de los Nueves de Wallace para estimar la superficie corporal quemada (SCQ) en un adulto, ¿qué porcentaje representa la extremidad inferior completa (cara anterior y posterior)?",
+      "opciones": {
+        "a": "9%.",
+        "b": "18%.",
+        "c": "27%.",
+        "d": "36%."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "En el adulto, cada miembro inferior representa el 18% de la superficie corporal total (9% cara anterior y 9% posterior)."
+    },
+    {
+      "id": 138,
+      "tema": "Tema 49: Fluidoterapia en Quemados - Fórmula de Parkland",
+      "pregunta": "La fórmula clásica de Parkland para calcular los fluidos de reanimación en las primeras 24 horas en un paciente quemado establece:",
+      "opciones": {
+        "a": "4 ml x kg de peso x % de SCQ (segundo y tercer grado), administrando la mitad en las primeras 8 horas y el resto en las siguientes 16 horas.",
+        "b": "10 ml x kg x día de suero glucosado al 10%.",
+        "c": "1 ml x kg x % SCQ administrado en una sola hora de reloj.",
+        "d": "Infusión exclusiva de sangre total al doble de la volemia estimada."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Parkland calcula 4 ml/kg/%SCQ de Ringer Lactato en 24h, infundiendo el 50% en las 8h iniciales desde el momento de la quemadura."
+    },
+    {
+      "id": 139,
+      "tema": "Tema 50: Toxsíndrome Colinérgico",
+      "pregunta": "La intoxicación por insecticidas organofosforados produce un toxsíndrome colinérgico caracterizado por:",
+      "opciones": {
+        "a": "Midriasis, piel seca, hipertermia y retención urinaria.",
+        "b": "Miosis puntiforme, salivación, lagrimeo, broncorrea masiva, bradicardia, fasciculaciones musculares y diarrea.",
+        "c": "Taquicardia supraventricular con temblor distal fino.",
+        "d": "Hipoacusia y temblor palpebral sin sudoración."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La inhibición de la acetilcolinesterasa provoca tormenta colinérgica con hipersecreción bronquial, miosis y bradicardia (antídoto: Atropina y Pralidoxima)."
+    },
+    {
+      "id": 140,
+      "tema": "Tema 50: Intoxicación por Paracetamol",
+      "pregunta": "El antídoto específico que debe administrarse precozmente para evitar la necrosis hepática fulminante por intoxicación aguda por paracetamol es:",
+      "opciones": {
+        "a": "N-Acetilcisteína.",
+        "b": "Flumazenilo.",
+        "c": "Naloxona.",
+        "d": "Fisostigmina."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La N-acetilcisteína repone los depósitos de glutatión hepático que inactivan el metabolito tóxico NAPQI."
+    },
+    {
+      "id": 141,
+      "tema": "Tema 51: Mareo y Síncope",
+      "pregunta": "El síncope se define medicamente como una pérdida transitoria de la conciencia y del tono postural caracterizada por:",
+      "opciones": {
+        "a": "Inicio brusco, corta duración y recuperación espontánea y completa debida a hipoperfusión cerebral global transitoria.",
+        "b": "Amnesia permanente con focalidad neurológica motora residual de semanas.",
+        "c": "Coma irreversible que precisa ventilación mecánica durante 3 meses.",
+        "d": "Estado de lucidez mental con contractura cervical espástica."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El síncope es una pérdida de conciencia autolimitada secundaria a una caída transitoria del flujo sanguíneo cerebral global."
+    },
+    {
+      "id": 142,
+      "tema": "Tema 52: Código Ictus",
+      "pregunta": "En la escala rápida prehospitalaria de Cincinnati para la identificación de un ictus agudo se exploran tres signos fundamentales:",
+      "opciones": {
+        "a": "Asimetría facial, debilidad o pérdida de fuerza en un brazo/pierna y alteración del lenguaje o habla ininteligible.",
+        "b": "Nistagmo vertical, temblor lingual y dolor de espalda.",
+        "c": "Fiebre, rigidez abdominal y visión tubular.",
+        "d": "Maniobra de Romberg, reflejo rotuliano y sensibilidad térmica."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La escala de Cincinnati evalúa: asimetría facial, claudicación de un brazo y lenguaje anormal."
+    },
+    {
+      "id": 143,
+      "tema": "Tema 52: Estatus Epiléptico",
+      "pregunta": "Se considera estatus epiléptico convulsivo generalizado cuando una crisis dura más de:",
+      "opciones": {
+        "a": "30 segundos sin pérdida de conciencia.",
+        "b": "5 minutos continuados, o se presentan dos o más crisis consecutivas sin recuperación del nivel basal de conciencia entre ellas.",
+        "c": "48 horas ininterrumpidas de letargia.",
+        "d": "10 días laborables con dolor lumbar."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "A partir de 5 minutos (tiempo t1) se debe iniciar tratamiento farmacológico agresivo (benzodiacepinas IV) para frenar daño neuronal permanente."
+    },
+    {
+      "id": 144,
+      "tema": "Tema 53: Código Riesgo Suicida (CRS)",
+      "pregunta": "Ante una persona con ideación suicida activa estructurada o tentativa reciente en el centro de salud, la intervención de enfermería prioritaria incluye:",
+      "opciones": {
+        "a": "Permitir que la persona abandone el centro en solitario para relajarse.",
+        "b": "Garantizar el acompañamiento visual continuo, retirar cualquier objeto potencialmente lesivo, no juzgar y activar el protocolo / Código CRS para valoración psiquiátrica urgente.",
+        "c": "Regañar al paciente por su actitud y ordenar que regrese al día siguiente.",
+        "d": "Administrar placebos y archivar la ficha médica."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Nunca se debe dejar sola a la persona con riesgo autolítico; se debe asegurar el entorno y movilizar la derivación especializada inmediata."
+    },
+    {
+      "id": 145,
+      "tema": "Tema 53: Agitación Psicomotriz - Contención",
+      "pregunta": "Ante un paciente con agitación psicomotriz severa que compromete su seguridad y la del personal, ¿cuál debe ser el primer abordaje terapéutico?",
+      "opciones": {
+        "a": "La contención mecánica directa con correas de 5 puntos sin mediar palabra.",
+        "b": "La desescalada verbal y medidas de persuasión ambiental y psicológica.",
+        "c": "El encierro en una habitación a oscuras.",
+        "d": "La expulsión inmediata a la vía pública."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La contención verbal es siempre la primera estrategia; sólo si fracasa y persiste riesgo grave se recurre a la farmacológica o mecánica reglada."
+    },
+    {
+      "id": 146,
+      "tema": "Tema 36: Ventilación en Estatus Asmático",
+      "pregunta": "La presencia de un 'tórax silente' en un paciente asmático grave con disnea extrema y cianosis es un signo clínico de:",
+      "opciones": {
+        "a": "Resolución completa y curación del broncoespasmo.",
+        "b": "Agotamiento muscular y obstrucción bronquial extrema previa a la parada respiratoria inminente.",
+        "c": "Enfisema subcutáneo benigno sin trascendencia.",
+        "d": "Mejoría inmediata que permite el alta a domicilio."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El tórax silente es un signo ominoso de ausencia casi total de flujo aéreo por broncoconstricción crítica."
+    },
+    {
+      "id": 147,
+      "tema": "Tema 41: Síndrome Hiperosmolar Hiperglucémico",
+      "pregunta": "A diferencia de la CAD, el Síndrome Hiperosmolar Hiperglucémico en el paciente diabético tipo 2 se caracteriza por:",
+      "opciones": {
+        "a": "Niveles de glucosa marcadamente elevados (> 600 mg/dl), hiperosmolaridad plasmática severa, deshidratación profunda y ausencia de acidosis cetósica significativa.",
+        "b": "Glucemias inferiores a 100 mg/dl con cetonuria masiva.",
+        "c": "Acidosis metabólica grave con pH < 6,90 y anión gap de 30.",
+        "d": "Aparición exclusiva en niños menores de 2 años."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El coma hiperosmolar se distingue por cifras extremas de glucemia y osmolaridad sin cetosis relevante."
+    },
+    {
+      "id": 148,
+      "tema": "Tema 42: Hipotensión Permisiva en Trauma",
+      "pregunta": "El concepto de 'resucitación con hipotensión permisiva' en trauma penetrante con hemorragia activa no controlada consiste en:",
+      "opciones": {
+        "a": "Administrar fluidos a chorro para elevar la TAS a 160 mmHg.",
+        "b": "Mantener una TAS diana de 80-90 mmHg (o presencia de pulso radial) hasta lograr el control quirúrgico del sangrado, evitando disolver coágulos.",
+        "c": "Dejar al paciente con TAS de 30 mmHg durante 24 horas.",
+        "d": "Infundir exclusivamente vasoconstrictores puros sin cristaloides ni sangre."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La sobrecarga hídrica eleva la presión desprendiendo coágulos hemostáticos inestables y diluye factores de coagulación."
+    },
+    {
+      "id": 149,
+      "tema": "Tema 44: Fractura Abierta de Extremidades",
+      "pregunta": "En el medio extrahospitalario, la actuación correcta ante una fractura abierta con hueso visible es:",
+      "opciones": {
+        "a": "Reintroducir el hueso empujándolo con fuerza hacia el interior de la piel.",
+        "b": "Limpiar con suero estéril abundante, cubrir con gasas estériles húmedas, alinear el miembro e inmovilizar con férula abarcando las articulaciones proximal y distal.",
+        "c": "Aplicar polvos de sulfamida en seco y no tapar.",
+        "d": "Fijar el hueso con alfileres de costura."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "No se debe reintroducir el hueso expuesto; se realiza lavado con suero estéril, apósito estéril e inmovilización de articulación superior e inferior."
+    },
+    {
+      "id": 150,
+      "tema": "Tema 45: Código Sepsis - Medidas de la 'Hora de Oro'",
+      "pregunta": "Dentro del paquete de medidas de la primera hora del Código Sepsis (Hour-1 Bundle) se incluye:",
+      "opciones": {
+        "a": "Medir lactato sérico, obtener hemocultivos previos al antibiótico, iniciar antibioterapia de amplio espectro e infundir cristaloides si hay hipotensión.",
+        "b": "Suspender toda la fluidoterapia y dar antibióticos orales a las 48 horas.",
+        "c": "Aislar al paciente en una cámara de vacío.",
+        "d": "Realizar punción lumbar antes de comprobar constantes vitales."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La administración precoz de antibióticos de amplio espectro en la primera hora y la fluidoterapia salvan vidas en sepsis grave."
+    },
+    {
+      "id": 151,
+      "tema": "Tema 46: Heridas por Mordedura de Animal o Humana",
+      "pregunta": "El manejo enfermero prioritario de una herida reciente por mordedura humana o de animal incluye:",
+      "opciones": {
+        "a": "Sutura hermética con hilo no reabsorbible a puntos continuos apretados.",
+        "b": "Lavado profuso e irrigación abundante con agua y jabón / suero salino estéril, valoración de profilaxis antitetánica, antibiótica y antirrábica según indicación.",
+        "c": "Aplicación de ungüento de barro local.",
+        "d": "Cierre mediante grapas metálicas sin irrigar."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Por su altísima carga bacteriana, la irrigación masiva es la clave preventiva; por regla general no se suturan o se cierran de forma laxa."
+    },
+    {
+      "id": 152,
+      "tema": "Tema 47: Ahogamiento o Casi Ahogamiento",
+      "pregunta": "En una parada cardiorrespiratoria secundaria a ahogamiento o sumersión en agua, la alteración fisiopatológica primaria es la:",
+      "opciones": {
+        "a": "Hipoxia severa por asfixia.",
+        "b": "Hipercalcemia fulminante.",
+        "c": "Rotura traumática del bazo en todos los casos.",
+        "d": "Hipertensión pulmonar aislada sin desaturación."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El mecanismo fatal primario del ahogamiento es la hipoxia hipóxica por aspiración de líquido o laringoespasmo."
+    },
+    {
+      "id": 153,
+      "tema": "Tema 49: Intoxicación por Inhalación de Humo",
+      "pregunta": "En un paciente rescatado de un incendio en un recinto cerrado que presenta quemaduras faciales, esputo carbonáceo y disfonía o estridor laríngeo, la prioridad asistencial es:",
+      "opciones": {
+        "a": "Sospechar lesión por inhalación y edema agudo de vía aérea superior, preparando intubación endotraqueal precoz antes de que se cierre.",
+        "b": "Poner una crema hidratante en la nariz y dar el alta.",
+        "c": "Esperar 12 horas para ver si desaparece la ronquera espontáneamente.",
+        "d": "Dar a masticar hielo picado sin aportar oxígeno."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El calor y los tóxicos provocan edema mucoso progresivo que puede imposibilitar la intubación si no se realiza precozmente."
+    },
+    {
+      "id": 154,
+      "tema": "Tema 50: Intoxicación por Monóxido de Carbono (CO)",
+      "pregunta": "El tratamiento inicial de emergencia indiscutible para un paciente con intoxicación por monóxido de carbono es:",
+      "opciones": {
+        "a": "Oxigenoterapia normobárica a alta concentración (FiO2 100%) con mascarilla de alta concentración con reservorio (y valorar cámara hiperbárica en casos graves).",
+        "b": "Oxígeno al 21% por cánula nasal a 1 litro/min.",
+        "c": "Lavado gástrico con carbón activado.",
+        "d": "Inyección de atropina a dosis de 10 mg."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El oxígeno al 100% reduce la vida media de la carboxihemoglobina de más de 300 minutos a unos 60-90 minutos."
+    },
+    {
+      "id": 155,
+      "tema": "Tema 50: Carbón Activado",
+      "pregunta": "El carbón activado en dosis única (1 g/kg) por vía oral o por sonda nasogástrica está especialmente indicado en:",
+      "opciones": {
+        "a": "Intoxicaciones por ingesta de cáusticos (ácidos o álcalis fuertes).",
+        "b": "Ingesta reciente (preferiblemente antes de 1-2 horas) de fármacos o tóxicos susceptibles de adsorción en pacientes con vía aérea segura.",
+        "c": "Intoxicación aguda por alcohol etílico y metales pesados como el hierro o litio.",
+        "d": "Pacientes en coma profundo sin intubación traqueal previa."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Es el descontaminante digestivo más utilizado en ingestas orales recientes de tóxicos susceptibles, siempre con vía aérea protegida."
+    },
+    {
+      "id": 156,
+      "tema": "Tema 51: Alteración del Nivel de Conciencia - Nemotecnia 'MOVE'",
+      "pregunta": "Ante un paciente que se encuentra en coma no filiado en la vía pública, una determinación analítica rápida a pie de cama imprescindible en los primeros segundos es:",
+      "opciones": {
+        "a": "Glucemia capilar (para descartar hipoglucemia como causa tratable).",
+        "b": "Nivel de ácido úrico en orina de 24 horas.",
+        "c": "Prueba de esfuerzo cardíaco en cinta rodante.",
+        "d": "Fosfatasa alcalina plasmática."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La hipoglucemia es una causa rápidamente reversible de coma que ocasiona daño cerebral irreversible si no se corrige al instante."
+    },
+    {
+      "id": 157,
+      "tema": "Tema 52: Meningitis Bacteriana Aguda",
+      "pregunta": "Los dos signos clásicos de irritación meníngea en la exploración física del paciente sospechoso de meningitis son:",
+      "opciones": {
+        "a": "Signo de Kernig y signo de Brudzinski.",
+        "b": "Signo de Babinski y reflejo corneal.",
+        "c": "Signo de Tinel y prueba de Phalen.",
+        "d": "Signo de McBurney y signo del obturador."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La rigidez de nuca se acompaña característicamente de los signos de Kernig y Brudzinski positivos."
+    },
+    {
+      "id": 158,
+      "tema": "Tema 52: Púrpura Fulminante y Sepsis Meningocócica",
+      "pregunta": "La aparición de un exantema petequial o purpúrico que progresa rápidamente con fiebre alta y shock orienta inmediatamente a:",
+      "opciones": {
+        "a": "Enfermedad meningocócica invasiva / sepsis por meningococo.",
+        "b": "Dermatitis atópica estacional del adulto.",
+        "c": "Urticaria por picadura de pulga doméstica.",
+        "d": "Eritema solar de primer grado."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Las lesiones petequiales no blanqueables en contexto febril séptico son la alarma de sepsis meningocócica y requieren antibiótico inmediato."
+    },
+    {
+      "id": 159,
+      "tema": "Tema 53: Síndrome Confusional Agudo (Delirium)",
+      "pregunta": "El síndrome confusional agudo en el paciente anciano se distingue principalmente de la demencia por:",
+      "opciones": {
+        "a": "Su curso crónico e insidioso a lo largo de décadas.",
+        "b": "Su instauración brusca o rápida (horas o días), curso fluctuante a lo largo de la jornada y alteración prominente de la atención.",
+        "c": "Afectar únicamente el movimiento de los dedos del pie.",
+        "d": "No tener nunca una causa orgánica desencadenante (como infección urinaria o fármacos)."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El delirium es de inicio agudo, fluctuante y casi siempre secundario a una alteración médica subyacente tratable."
+    },
+    {
+      "id": 160,
+      "tema": "Tema 42: Neumotórax Abierto",
+      "pregunta": "En un traumatismo torácico con herida penetrante soplante ('herida succionante'), el manejo inicial recomendado es:",
+      "opciones": {
+        "a": "Sellar la herida con un parche oclusivo valvular comercial o apósito impermeable fijado por tres lados (válvula de escape).",
+        "b": "Taponar la herida con cemento quirúrgico rígido hermético por los cuatro lados.",
+        "c": "Mantener abierta la herida con un retractor metálico sin cubrir.",
+        "d": "Verter alcohol etílico dentro de la cavidad pleural."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Fijar un apósito por 3 lados crea un mecanismo valvular que permite la salida de aire en espiración y evita la entrada en inspiración."
+    },
+    {
+      "id": 161,
+      "tema": "Tema 43: Concusión Cerebral / Conmoción",
+      "pregunta": "Un signo clínico frecuente tras un traumatismo craneoencefálico leve-moderado con conmoción cerebral es:",
+      "opciones": {
+        "a": "Amnesia retrógrada o anterógrada respecto al episodio con pérdida breve de conocimiento.",
+        "b": "Tetraplejía motora irreversible inmediata.",
+        "c": "Hipoacusia bilateral permanente de por vida.",
+        "d": "Hemartros en rodilla derecha sin trauma articular."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La conmoción cerebral cursa habitualmente con aturdimiento, cefalea y amnesia periepisodio."
+    },
+    {
+      "id": 162,
+      "tema": "Tema 44: Vendajes Funcionales e Inmovilización",
+      "pregunta": "En una sospecha de esguince de tobillo en atención primaria, el protocolo 'PRICE' o 'POLICE' clásico recomienda:",
+      "opciones": {
+        "a": "Calor local intenso, masajes dolorosos y caminata rápida.",
+        "b": "Protección, Reposo/Carga óptima, Hielo (frío local), Compresión y Elevación del miembro.",
+        "c": "Inmovilización con escayola completa de pierna durante 6 meses.",
+        "d": "Extracción de líquido sinovial articular en todos los grados I."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El protocolo POLICE reduce el edema, el dolor y la inflamación postraumática aguda."
+    },
+    {
+      "id": 163,
+      "tema": "Tema 45: Aislamiento Hospitalario y de Contacto",
+      "pregunta": "El aislamiento por 'gotitas' (droplets) está indicado para microorganismos transmitidos por partículas respiratorias grandes (> 5 micras), como:",
+      "opciones": {
+        "a": "Virus de la gripe, Neisseria meningitidis y Bordetella pertussis.",
+        "b": "Mycobacterium tuberculosis activa cavitada.",
+        "c": "Virus del sarampión y varicela exclusivamente.",
+        "d": "Sarna noruega y pediculosis capitis."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Las gotas de más de 5 micras no quedan suspendidas en el aire; caen a corta distancia (< 1-2 metros), precisando mascarilla quirúrgica."
+    },
+    {
+      "id": 164,
+      "tema": "Tema 45: Aislamiento por Vía Aérea",
+      "pregunta": "Para atender a un paciente con sospecha de Tuberculosis Pulmonar bacilífera, el personal sanitario debe utilizar como EPI respiratorio mínimo:",
+      "opciones": {
+        "a": "Mascarilla quirúrgica con visera de plástico.",
+        "b": "Mascarilla autofiltrante de alta eficacia tipo FFP2 o FFP3 bien ajustada.",
+        "c": "Mascarilla de oxígeno tipo Venturi.",
+        "d": "Gafas de buceo sin protección bucal."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La tuberculosis se transmite por microgotas suspendidas (< 5 micras), exigiendo protección respiratoria con mascarillas FFP2/FFP3."
+    },
+    {
+      "id": 165,
+      "tema": "Tema 47: Pie de Trinchera o Lesión por Congelación sin Escaras",
+      "pregunta": "Las lesiones locales por frío sin congelación (eritema pernio, pie de trinchera) se producen típicamente por:",
+      "opciones": {
+        "a": "Exposición prolongada a frío húmedo y temperaturas por encima del punto de congelación con inmovilidad de la extremidad.",
+        "b": "Contacto inmediato con nitrógeno líquido a -196°C.",
+        "c": "Radiación ultravioleta en solárium.",
+        "d": "Hipotermia farmacológica inducida con propofol."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Se deben a vasoconstricción prolongada en condiciones de humedad y frío no extremo sin formación de cristales de hielo tisulares."
+    },
+    {
+      "id": 166,
+      "tema": "Tema 48: Golpe de Calor",
+      "pregunta": "La diferencia clínica diagnóstica crucial entre el agotamiento por calor y el golpe de calor es:",
+      "opciones": {
+        "a": "En el golpe de calor hay disfunción del sistema nervioso central (alteración del nivel de conciencia, coma, delirio o convulsiones) y temperatura central > 40°C.",
+        "b": "En el golpe de calor la temperatura del cuerpo siempre es inferior a 35°C.",
+        "c": "El agotamiento por calor se presenta únicamente de noche con sudoración fría.",
+        "d": "No existe distinción clínica ni pronóstica entre ambos cuadros."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El golpe de calor es una verdadera emergencia médica caracterizada por hipertermia extrema y fallo neurológico severo."
+    },
+    {
+      "id": 167,
+      "tema": "Tema 49: Quemaduras Eléctricas",
+      "pregunta": "En las quemaduras provocadas por corriente eléctrica de alto voltaje, la gravedad del cuadro reside principalmente en:",
+      "opciones": {
+        "a": "La afectación de la capa superficial de la epidermis exclusivamente.",
+        "b": "Las lesiones internas ocultas en tejidos profundos (músculo, vasos, nervios) a lo largo del trayecto de la corriente y el riesgo de arritmias ventriculares letales.",
+        "c": "El cambio transitorio del color del cabello.",
+        "d": "La hipersensibilidad al agua templada."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La corriente produce lesiones destructivas internas por efecto Joule y necrosis muscular extensa no visible externamente."
+    },
+    {
+      "id": 168,
+      "tema": "Tema 50: Toxsíndrome Sedante-Hipnótico",
+      "pregunta": "El cuadro clínico producido por la intoxicación aguda por benzodiacepinas, barbitúricos o alcohol se manifiesta por:",
+      "opciones": {
+        "a": "Somnolencia, letargia, ataxia, disartria, miosis o pupilas medias y depresión respiratoria a altas dosis.",
+        "b": "Midriasis arreactiva con hipertensión severa y taquicardia paroxística.",
+        "c": "Hipertonía muscular generalizada con espasmos risus sardonicus.",
+        "d": "Insomnio pertinaz y diarrea acuosa profusa."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Es un cuadro de depresión generalizada del SNC con disminución de reflejos y relajación neurológica."
+    },
+    {
+      "id": 169,
+      "tema": "Tema 50: Toxsíndrome Simpaticomimético",
+      "pregunta": "El toxsíndrome simpaticomimético originado por sobredosis de cocaína, anfetaminas o éxtasis se caracteriza por:",
+      "opciones": {
+        "a": "Midriasis, taquicardia, hipertensión arterial, agitación psicomotriz, diaforesis y riesgo de hipertermia.",
+        "b": "Bradicardia severa con miosis puntiforme y piel fría y seca.",
+        "c": "Salivación profusa con broncoespasmo y pupilas arreactivas puntiformes.",
+        "d": "Hipotonía muscular global con hipotermia de 32°C."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El exceso adrenérgico provoca hipertensión, taquiarritmias, sudoración (diaforesis) y midriasis."
+    },
+    {
+      "id": 170,
+      "tema": "Tema 51: Escala de Coma de Glasgow - Respuesta Motora",
+      "pregunta": "En la respuesta motora de la Escala de Glasgow, la postura de decorticación (flexión anormal de brazos y extensión de piernas) se puntúa con:",
+      "opciones": {
+        "a": "5 puntos.",
+        "b": "4 puntos.",
+        "c": "3 puntos.",
+        "d": "2 puntos."
+      },
+      "respuesta_correcta": "c",
+      "explicacion": "La flexión anormal o postura de decorticación puntúa 3; la extensión anormal (descerebración) puntúa 2."
+    },
+    {
+      "id": 171,
+      "tema": "Tema 51: Escala de Coma de Glasgow - Postura de Descerebración",
+      "pregunta": "En la respuesta motora de Glasgow, la postura de descerebración (extensión rígida de extremidades superiores e inferiores con rotación interna) equivale a:",
+      "opciones": {
+        "a": "1 punto.",
+        "b": "2 puntos.",
+        "c": "3 puntos.",
+        "d": "4 puntos."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La postura de extensión patológica (descerebración) corresponde a 2 puntos en el componente motor."
+    },
+    {
+      "id": 172,
+      "tema": "Tema 52: Escala NIHSS en el Ictus",
+      "pregunta": "La escala estandarizada utilizada internacionalmente para evaluar la gravedad neurológica global en el paciente con ictus agudo es:",
+      "opciones": {
+        "a": "La escala NIHSS (National Institutes of Health Stroke Scale).",
+        "b": "La escala de Norton.",
+        "c": "La escala de Braden.",
+        "d": "La escala de Daniels."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La escala NIHSS es la herramienta universal de estratificación y monitorización neurológica en ictus isquémico y hemorrágico."
+    },
+    {
+      "id": 173,
+      "tema": "Tema 53: Síndrome de Abstinencia Alcohólica - Delirium Tremens",
+      "pregunta": "El cuadro más grave del síndrome de abstinencia alcohólica que asocia confusión severa, agitación, alucinaciones visuales micropsias, temblor y marcada hiperactividad autonómica es el:",
+      "opciones": {
+        "a": "Delirium tremens.",
+        "b": "Síndrome de Korsakoff puro.",
+        "c": "Encefalopatía espongiforme.",
+        "d": "Síndrome serotoninérgico leve."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El delirium tremens es una emergencia médica con potencial letal que exige sedación con benzodiacepinas y soporte hidroelectrolítico."
+    },
+    {
+      "id": 174,
+      "tema": "Tema 41: Pie Diabético Complicado",
+      "pregunta": "En la valoración de una úlcera en pie diabético, la presencia de dolor lancinante, frialdad distal, pulsos pedios ausentes y piel atrófica sugiere etiología predominantemente:",
+      "opciones": {
+        "a": "Neuroartropatía de Charcot pura sin isquemia.",
+        "b": "Isquémica / macroangiopatía periférica.",
+        "c": "Neuropática sensitiva pura con pulsos saltones.",
+        "d": "Infecciosa micótica no ulcerativa."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La ausencia de pulsos periféricos y palidez o frialdad marcan el componente isquémico obstructivo arterial."
+    },
+    {
+      "id": 175,
+      "tema": "Tema 38: Apendicitis Aguda",
+      "pregunta": "El punto de McBurney se localiza anatómicamente en:",
+      "opciones": {
+        "a": "En la unión del tercio externo con los dos tercios internos de la línea trazada entre el ombligo y la espina ilíaca anterosuperior derecha.",
+        "b": "Dos traveses de dedo por debajo del apéndice xifoides.",
+        "c": "En la línea axilar media a nivel del ombligo.",
+        "d": "En el cuadrante superior izquierdo exactamente sobre el bazo."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "McBurney es el punto doloroso clásico situado en la fosa ilíaca derecha indicativo de inflamación apendicular."
+    },
+    {
+      "id": 176,
+      "tema": "Tema 54: Cuidados Paliativos - Vía Subcutánea",
+      "pregunta": "En el paciente en situación de últimos días en domicilio, ¿cuál es la vía de administración de fármacos de elección ante la pérdida de la vía oral?",
+      "opciones": {
+        "a": "La vía subcutánea (con palomilla/cánula subcutánea).",
+        "b": "La vía intramuscular forzada en el deltoides.",
+        "c": "La canalización venosa central de inserción periférica rígida obligatoria.",
+        "d": "La vía rectal exclusivamente con enemas diarios."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La vía subcutánea es mínimamente invasiva, altamente eficaz, segura y de fácil manejo para la familia en domicilio."
+    },
+    {
+      "id": 177,
+      "tema": "Tema 54: Síntomas Refractarios y Sedación Paliativa",
+      "pregunta": "La sedación paliativa ante un síntoma refractario en fase terminal se define como:",
+      "opciones": {
+        "a": "La provocación intencionada de la muerte del paciente mediante tóxicos letales.",
+        "b": "La disminución deliberada de la consciencia del paciente con fármacos apropiados para aliviar un sufrimiento insoportable refractario a otros tratamientos.",
+        "c": "La interrupción de la hidratación básica en pacientes con sed intensa.",
+        "d": "Un procedimiento reservado para salas de cuidados intensivos exclusivamente."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La sedación paliativa persigue aliviar un sufrimiento intratable disminuyendo el nivel de conciencia, respetando la bioética clínica."
+    },
+    {
+      "id": 178,
+      "tema": "Tema 54: Manejo de los 'Estertores Agónicos'",
+      "pregunta": "En los últimos días de vida, la acumulación de secreciones en la vía aérea por pérdida del reflejo deglutorio (estertor agónico) se maneja preferentemente mediante:",
+      "opciones": {
+        "a": "Aspiración traqueal profunda vigorosa continua cada 3 minutos.",
+        "b": "Fármacos anticolinérgicos (como bromhidrato de escopolamina o butilbromuro de escopolamina) e información tranquilizadora a la familia.",
+        "c": "Nebulizaciones repetidas de suero salino hipertónico al 7%.",
+        "d": "Toracocentesis evacuadora bilateral urgente."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Los anticolinérgicos previenen la secreción adicional; la aspiración suele ser molesta y provocar náuseas o espasmo reflexivo."
+    },
+    {
+      "id": 179,
+      "tema": "Tema 55: Parto Extrahospitalario Inminente",
+      "pregunta": "Durante la atención a un parto de urgencia fuera del hospital, en el momento del expulsivo de la cabeza fetal, la maniobra enfermera clave es:",
+      "opciones": {
+        "a": "Tirar con fuerza de la cabeza del feto hacia arriba.",
+        "b": "Controlar la salida progresiva de la cabeza con una mano y proteger activamente el periné con la otra para evitar desgarros maternos.",
+        "c": "Pedir a la madre que contenga la respiración y cierre las piernas.",
+        "d": "Realizar una incisión de episiotomía profunda sin anestesia."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Se debe guiar la deflexión lenta de la cabeza para evitar expulsión violenta y rotura de periné."
+    },
+    {
+      "id": 180,
+      "tema": "Tema 55: Test de Apgar Neonatal",
+      "pregunta": "Los cinco parámetros que evalúa el Test de Apgar en el recién nacido al minuto y a los 5 minutos son:",
+      "opciones": {
+        "a": "Frecuencia cardíaca, esfuerzo respiratorio, tono muscular, irritabilidad refleja y color de la piel.",
+        "b": "Peso, talla, perímetro cefálico, color de ojos y temperatura axilar.",
+        "c": "Glucemia capilar, saturación transcutánea, diuresis, tensión arterial y fontanela.",
+        "d": "Capacidad de succión, visión binocular, llanto vocal, longitud del pie y meconio."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "Apgar evalúa Apariencia (color), Pulso (FC), Gesticulación (reflejos), Actividad (tono muscular) y Respiración."
+    },
+    {
+      "id": 181,
+      "tema": "Tema 55: Hemorragia Postparto Inmediata",
+      "pregunta": "La causa más frecuente de hemorragia postparto precoz tras el alumbramiento es:",
+      "opciones": {
+        "a": "Atonía uterina.",
+        "b": "Inversión de las trompas de Falopio.",
+        "c": "Coagulopatía congénita de von Willebrand.",
+        "d": "Hematoma epidural secundario."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La hipotonía o atonía del útero representa más del 70% de las hemorragias postparto inmediatas (requiere masaje uterino y oxitocina)."
+    },
+    {
+      "id": 182,
+      "tema": "Tema 56: Triángulo de Evaluación Pediátrica (TEP)",
+      "pregunta": "El Triángulo de Evaluación Pediátrica (TEP) es una herramienta de valoración rápida visual/auditiva sin tocar al niño compuesta por:",
+      "opciones": {
+        "a": "Apariencia, Trabajo respiratorio y Circulación cutánea.",
+        "b": "Talla, Edad y Peso corporal.",
+        "c": "Apetito, Diuresis y Sueño.",
+        "d": "Fiebre, Convulsión y Exantema."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El TEP categoriza el estado fisiológico global mediante la apariencia (interacción/tono), trabajo respiratorio y perfusión dérmica."
+    },
+    {
+      "id": 183,
+      "tema": "Tema 56: Maltrato Infantil - Detección en Urgencias",
+      "pregunta": "¿Cuál de los siguientes signos en un lactante o niño pequeño debe levantar alta sospecha clínica de maltrato físico o traumatismo no accidental?",
+      "opciones": {
+        "a": "Hematomas en prominencias óseas (espinillas) en un niño que aprende a caminar.",
+        "b": "Fracturas múltiples en diferentes estadios de consolidación, lesiones en 'patrón' (cinturón, quemaduras circulares de cigarrillo) o hemorragias retinianas (síndrome del niño zarandeado).",
+        "c": "Fiebre de 38°C asociada a catarro de vías altas.",
+        "d": "Eritema del pañal leve en verano."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La discordancia cronológica de fracturas, quemaduras en molde o lesiones sin justificación plausible son alarmas clave de maltrato."
+    },
+    {
+      "id": 184,
+      "tema": "Tema 57: Catástrofes - Sectorización del Área de Intervención",
+      "pregunta": "En el despliegue organizativo ante un Incidente de Múltiples Víctimas (IMV), el Puesto Médico Avanzado (PMA) se ubica habitualmente en:",
+      "opciones": {
+        "a": "El Área de Rescate o Zona Caliente (impacto directo).",
+        "b": "El Área de Socorro o Zona Templada (segura y próxima a la zona de impacto).",
+        "c": "En el hospital de tercer nivel a 50 kilómetros.",
+        "d": "En la sede del ministerio en Madrid."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El PMA se emplaza en la zona templada o área de socorro, libre de peligro inminente y con acceso vehicular."
+    },
+    {
+      "id": 185,
+      "tema": "Tema 57: Triaje en Catástrofes - Método START",
+      "pregunta": "En el método de triaje extrahospitalario START, una víctima que respira con una frecuencia respiratoria de 36 rpm es clasificada de inmediato con tarjeta de color:",
+      "opciones": {
+        "a": "Verde (prioridad 3).",
+        "b": "Amarillo (prioridad 2).",
+        "c": "Rojo (prioridad 1 / urgente no demorable).",
+        "d": "Negro (fallecido / no recuperable)."
+      },
+      "respuesta_correcta": "c",
+      "explicacion": "En START, una frecuencia respiratoria > 30 rpm clasifica a la víctima directamente como Rojo (Prioridad 1)."
+    },
+    {
+      "id": 186,
+      "tema": "Tema 57: Triaje en Catástrofes - Método START",
+      "pregunta": "En el triaje START, si un paciente no respira inicialmente tras permeabilizar la vía aérea con apertura manual:",
+      "opciones": {
+        "a": "Se le asigna tarjeta Negra (fallecido/no recuperable).",
+        "b": "Se inicia reanimación cardiopulmonar avanzada durante 45 minutos.",
+        "c": "Se le traslada en helicóptero en primer lugar.",
+        "d": "Se le asigna tarjeta Verde."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "En medicina de catástrofes con recursos superados, si no respira tras abrir la vía aérea se le etiqueta como Negro para salvar a los viables."
+    },
+    {
+      "id": 187,
+      "tema": "Tema 57: Incidentes NRBQ",
+      "pregunta": "En una intervención de emergencia con sospecha de contaminación química o radiológica (NRBQ), la primera prioridad del equipo sanitario es:",
+      "opciones": {
+        "a": "Entrar corriendo sin protección para atender a los heridos en el foco.",
+        "b": "Garantizar la propia autoprotección (EPI adecuado), situarse contra el viento y a distancia, y exigir la descontaminación previa de los pacientes antes de acceder al PMA.",
+        "c": "Recoger muestras del producto para probar su sabor.",
+        "d": "Trasladar de inmediato a los pacientes contaminados sin lavar a la sala de espera del hospital."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La seguridad del equipo es primordial; un rescatador contaminado se convierte en víctima y propaga la contaminación a la red sanitaria."
+    },
+    {
+      "id": 188,
+      "tema": "Tema 57: Plan Territorial de Protección Civil de Baleares (PLATERBAL)",
+      "pregunta": "El PLATERBAL es:",
+      "opciones": {
+        "a": "El Plan Territorial de Protección Civil de la Comunidad Autónoma de las Islas Baleares que coordina los servicios de emergencia ante emergencias graves o catástrofes.",
+        "b": "Un sistema informático de nóminas hospitalarias.",
+        "c": "Una póliza de seguros marítimos para turistas.",
+        "d": "El reglamento de vacaciones para centros de salud insulares."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El PLATERBAL es el marco orgánico y funcional autonómico para responder a situaciones de grave riesgo colectivo y calamidad pública."
+    },
+    {
+      "id": 189,
+      "tema": "Tema 58: Vacunación en el Ámbito de Urgencias - Profilaxis Antitetánica",
+      "pregunta": "Ante una herida sucia y tetanígena en una persona adulta con vacunación incompleta o desconocida, la pauta de profilaxis es:",
+      "opciones": {
+        "a": "No administrar nada si la herida mide menos de 1 centímetro.",
+        "b": "Administrar una dosis de vacuna antitetánica (Td) e inmunoglobulina antitetánica humana (250 UI) en lugares anatómicos distintos con jeringas distintas.",
+        "c": "Administrar únicamente aspirina oral durante 3 días.",
+        "d": "Aplicar una dosis de vacuna antirrábica combinada."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "En heridas tetanígenas con estatus vacunal incierto se asocia inmunización activa (toxoide) e inmunización pasiva inmediata (inmunoglobulina)."
+    },
+    {
+      "id": 190,
+      "tema": "Tema 58: Inmunización Activa vs Pasiva",
+      "pregunta": "La inmunización pasiva se diferencia de la activa en que la pasiva:",
+      "opciones": {
+        "a": "Induce memoria inmunológica permanente mediante anticuerpos producidos por el propio individuo a lo largo de meses.",
+        "b": "Proporciona protección inmunitaria inmediata pero transitoria mediante la administración de anticuerpos exógenos preformados.",
+        "c": "Requiere siempre el uso de virus vivos atenuados inyectados por vía intradérmica.",
+        "d": "No tiene ninguna utilidad en profilaxis post-exposición de urgencia."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La administración de gammaglobulina confiere protección inmediata pero temporal (vida media de anticuerpos), sin generar memoria celular."
+    },
+    {
+      "id": 191,
+      "tema": "Tema 58: Vacunación Post-Exposición en Rabia",
+      "pregunta": "La profilaxis post-exposición ante mordedura de un animal sospechoso de rabia en zona de riesgo incluye:",
+      "opciones": {
+        "a": "Lavado exhaustivo de la herida con agua y jabón, vacuna antirrábica y, en heridas graves categoría III, inmunoglobulina antirrábica humana infiltrada en la herida.",
+        "b": "Exclusivamente vendaje compresivo caliente sin lavar.",
+        "c": "Administración de antihistamínicos por vía oral durante 2 meses.",
+        "d": "No precisa ninguna intervención sanitaria."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El protocolo incluye limpieza mecánica rigurosa, gammaglobulina infiltrada y pauta completa de vacunación antirrábica según la OMS."
+    },
+    {
+      "id": 192,
+      "tema": "Tema 59: Educación para la Salud y Determinantes Sociales",
+      "pregunta": "Según el modelo de Lalonde sobre los determinantes de la salud, ¿cuál de los siguientes campos tiene mayor impacto relativo en la salud poblacional pero históricamente recibe menor porcentaje del gasto?",
+      "opciones": {
+        "a": "La biología humana y genética pura.",
+        "b": "El estilo de vida y las conductas de salud.",
+        "c": "El sistema asistencial hospitalario.",
+        "d": "El consumo de suplementos vitamínicos."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "El informe Lalonde demostró que el estilo de vida y el entorno social/ambiental determinan en gran medida la morbilidad y mortalidad."
+    },
+    {
+      "id": 193,
+      "tema": "Tema 59: Alfabetización en Salud (Health Literacy)",
+      "pregunta": "El concepto de alfabetización para la salud hace referencia a:",
+      "opciones": {
+        "a": "La capacidad de los profesionales para escribir recetas a mano con letra clara.",
+        "b": "Las habilidades cognitivas y sociales que determinan la motivación y la capacidad de las personas para acceder, comprender y utilizar la información para promover y mantener una buena salud.",
+        "c": "Aprender a leer libros médicos en la escuela secundaria obligatoria.",
+        "d": "El censo de personas matriculadas en diplomaturas de enfermería."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "La alfabetización sanitaria permite al usuario empoderarse y tomar decisiones informadas sobre su autocuidado y tratamientos."
+    },
+    {
+      "id": 194,
+      "tema": "Tema 60: Entrevista Motivacional",
+      "pregunta": "En el contexto de la educación sanitaria y la ayuda al cambio de hábitos (como dejar de fumar), la entrevista motivacional se basa en:",
+      "opciones": {
+        "a": "Imponer órdenes directas y culpar al paciente por su falta de voluntad.",
+        "b": "Un estilo de comunicación colaborativo y centrado en la persona para fortalecer su propia motivación y compromiso con el cambio.",
+        "c": "Ignorar las contradicciones y ambivalencias del individuo.",
+        "d": "Amenazar con el alta asistencial si no cumple las directrices en 24 horas."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Miller y Rollnick definen la entrevista motivacional como un método guiado y centrado en el paciente para resolver la ambivalencia."
+    },
+    {
+      "id": 195,
+      "tema": "Tema 60: Valoración en Población Inmigrante",
+      "pregunta": "En la atención urgente a personas migrantes o con barreras lingüísticas y culturales, el profesional de enfermería debe:",
+      "opciones": {
+        "a": "Garantizar el uso de intérpretes o mediadores culturales cualificados, respetar su cosmovisión de salud y evitar asunciones estereotipadas.",
+        "b": "Hablarle en voz muy alta en el idioma local creyendo que así comprenderá mejor.",
+        "c": "Rechazar la atención si no aportan documento de empadronamiento traducido.",
+        "d": "Delegar la explicación diagnóstica en un niño pequeño de la familia de forma obligatoria."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La competencia cultural exige mediación adecuada, respeto ético y eliminación de barreras para una atención equitativa y segura."
+    },
+    {
+      "id": 196,
+      "tema": "Tema 54: Síndrome de Claudicación Familiar en Cuidados Paliativos",
+      "pregunta": "La claudicación familiar en la fase terminal de una enfermedad se define como:",
+      "opciones": {
+        "a": "La quiebra de la capacidad de la familia para dar respuesta adecuada a las necesidades del paciente debido a sobrecarga física y emocional extrema.",
+        "b": "La renuncia legal ante notario al derecho de herencia.",
+        "c": "La mudanza involuntaria a otra comunidad autónoma.",
+        "d": "El fallecimiento simultáneo de dos miembros del hogar."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "La claudicación familiar refleja el agotamiento del cuidador principal y requiere apoyo profesional intensivo o ingreso de respiro."
+    },
+    {
+      "id": 197,
+      "tema": "Tema 55: Preeclampsia Grave y Eclampsia",
+      "pregunta": "El fármaco de elección para la prevención y el tratamiento de las convulsiones en la gestante con preeclampsia grave o eclampsia es:",
+      "opciones": {
+        "a": "Sulfato de magnesio intravenoso.",
+        "b": "Diazepam oral a dosis mínimas.",
+        "c": "Fenitoína en bolo intramuscular frío.",
+        "d": "Paracetamol intravenoso."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El sulfato de magnesio es el tratamiento anticonvulsivante de referencia con probada eficacia y seguridad materno-fetal."
+    },
+    {
+      "id": 198,
+      "tema": "Tema 56: Convulsión Febril Típica en Pediatría",
+      "pregunta": "Una convulsión febril simple o típica en un niño de 2 años se caracteriza por ser:",
+      "opciones": {
+        "a": "Focal con afectación exclusiva de un dedo durante 2 horas continuadas.",
+        "b": "Generalizada (tónico-clónica), de corta duración (menos de 15 minutos), con recuperación completa y en coincidencia con fiebre sin infección del SNC.",
+        "c": "Invariablemente mortal en el 80% de los casos.",
+        "d": "Asociada a lesiones cerebrales estructurales demostradas por TAC."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Las convulsiones febriles simples son crisis generalizadas autolimitadas en el marco de fiebre en niños de 6 meses a 5 años sin patología neurológica previa."
+    },
+    {
+      "id": 199,
+      "tema": "Tema 57: Tarjetas de Triaje en Catástrofes",
+      "pregunta": "En un incidente con víctimas múltiples, la tarjeta de color Amarillo identifica a:",
+      "opciones": {
+        "a": "Víctimas que requieren atención médica urgente pero que pueden tolerar una demora moderada sin riesgo vital inminente (Prioridad 2).",
+        "b": "Víctimas ilesas o con lesiones leves ambulatorias que no precisan transporte prioritario (Prioridad 3).",
+        "c": "Víctimas con riesgo vital inmediato que precisan evacuación en minutos (Prioridad 1).",
+        "d": "Cadáveres o personas con lesiones incompatibles con la vida."
+      },
+      "respuesta_correcta": "a",
+      "explicacion": "El color amarillo indica prioridad 2 (grave o diferible), mientras que el verde es leve y el rojo es emergencia vital."
+    },
+    {
+      "id": 200,
+      "tema": "Tema 60: Comunicación de Malas Noticias - Protocolo SPIKES/EPIC",
+      "pregunta": "En el protocolo SPIKES (o EPIC) para comunicar malas noticias en urgencias, el paso 'P' (Perception / Percepción) consiste en:",
+      "opciones": {
+        "a": "Dar toda la información médica técnica de golpe sin pausas.",
+        "b": "Averiguar qué sabe el paciente o la familia sobre su situación clínica antes de informar ('¿qué le han dicho hasta ahora?').",
+        "c": "Planificar el funeral con los servicios funerarios del hospital.",
+        "d": "Prohibir que los familiares lloren en la sala de entrevistas."
+      },
+      "respuesta_correcta": "b",
+      "explicacion": "Evaluar la percepción del paciente permite situarse en el nivel de entendimiento del receptor y modular el mensaje adecuadamente."
+    }
+  ]
+}
