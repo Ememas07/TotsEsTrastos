@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mallorca Demographic &amp; Territorial Atlas — INE Official Data</title>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dce4ee;
+      --ink: #0f172a;
+      --muted: #52637a;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --accent-2: #1d4ed8;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-ink: #92400e;
+      --ocean: #dfeaf4;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      background: linear-gradient(135deg, #0b2545 0%, #13315c 55%, #0f4c5c 100%);
+      color: #ffffff;
+      padding: 18px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .header-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .title-block p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .kpi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .kpi-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px;
+      padding: 8px 13px;
+      min-width: 145px;
+    }
+    .kpi-pill .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.72);
+    }
+    .kpi-pill .val {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .kpi-pill .sub {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.78);
+    }
+
+    main {
+      max-width: 1520px;
+      margin: 18px auto 32px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .api-banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      border-radius: var(--radius);
+      padding: 11px 16px;
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .api-banner strong { color: #78350f; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1120px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .controls-bar {
+      padding: 12px 16px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ctrl-group label {
+      font-size: 0.71rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    select, input[type="text"], button {
+      font-family: inherit;
+      font-size: 0.84rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { background: #f1f5f9; }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .segmented button {
+      border: none;
+      border-radius: 0;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .segmented button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .map-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, #eaf2f9 0%, var(--ocean) 100%);
+      height: 590px;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    #mallorca-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #mallorca-svg:active { cursor: grabbing; }
+
+    .muni-path {
+      stroke: #ffffff;
+      stroke-width: 0.6;
+      transition: opacity 0.12s, stroke-width 0.12s;
+      cursor: pointer;
+    }
+    .muni-path:hover {
+      stroke: #0f172a;
+      stroke-width: 1.5;
+    }
+    .muni-path.selected {
+      stroke: #0f172a;
+      stroke-width: 2.2;
+    }
+    .muni-path.dimmed {
+      opacity: 0.25;
+    }
+
+    .map-label {
+      font-size: 6.2px;
+      font-weight: 700;
+      fill: #0f172a;
+      text-anchor: middle;
+      pointer-events: none;
+      paint-order: stroke;
+      stroke: rgba(255,255,255,0.92);
+      stroke-width: 2.3px;
+      stroke-linejoin: round;
+    }
+    .map-sublabel {
+      font-size: 4.8px;
+      font-weight: 600;
+      fill: #1e293b;
+      text-anchor: middle;
+      pointer-events: none;
+      paint-order: stroke;
+      stroke: rgba(255,255,255,0.92);
+      stroke-width: 1.8px;
+      stroke-linejoin: round;
+    }
+    .zone-svg-badge {
+      cursor: pointer;
+    }
+    .zone-svg-badge rect.zbg {
+      fill: rgba(255, 255, 255, 0.9);
+      stroke-width: 1.1;
+      rx: 4;
+      filter: drop-shadow(0 1px 2px rgba(15,23,42,0.22));
+    }
+    .zone-svg-badge text {
+      pointer-events: none;
+      font-family: inherit;
+    }
+    .map-global-hud {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(6px);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.72rem;
+      max-width: 265px;
+      z-index: 5;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    }
+    .map-global-hud .hud-title {
+      font-weight: 700;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+      color: #5eead4;
+    }
+    .map-global-hud .hud-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .map-global-hud .hud-bar {
+      display: flex;
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 5px 0 3px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    .zoom-controls {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 5;
+    }
+    .zoom-controls button {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    .map-legend {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.76rem;
+      min-width: 225px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.08);
+      z-index: 5;
+    }
+    .legend-title { font-weight: 700; margin-bottom: 5px; }
+    .legend-bar {
+      height: 10px;
+      border-radius: 5px;
+      margin-bottom: 4px;
+    }
+    .legend-scale {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.71rem;
+    }
+
+    .map-overlay-notice {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      max-width: 380px;
+      background: rgba(255, 251, 235, 0.96);
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      z-index: 6;
+      display: none;
+    }
+
+    #tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.95);
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      min-width: 220px;
+      max-width: 290px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.28);
+      z-index: 100;
+      display: none;
+    }
+    #tooltip .tt-title { font-weight: 700; font-size: 0.88rem; margin-bottom: 2px; }
+    #tooltip .tt-zone { color: #93c5fd; font-size: 0.74rem; margin-bottom: 6px; }
+    #tooltip .tt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 2px;
+    }
+    #tooltip .tt-row span:first-child { color: #cbd5e1; }
+    #tooltip .tt-row span:last-child { font-weight: 600; }
+
+    /* Right Panel Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 11px 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: #fff;
+    }
+
+    .panel-body {
+      padding: 16px;
+      max-height: 610px;
+      overflow-y: auto;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .selection-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .selection-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .stat-box .s-label { font-size: 0.72rem; color: var(--muted); }
+    .stat-box .s-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    .stat-box .s-sub { font-size: 0.71rem; color: var(--muted); margin-top: 1px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .section-head h3 {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .age-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .age-row {
+      display: grid;
+      grid-template-columns: 46px 1fr 118px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+    }
+    .age-row .a-lbl { color: var(--muted); font-weight: 600; text-align: right; }
+    .age-row .a-track {
+      height: 12px;
+      background: #edf2f7;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .age-row .a-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0d9488, #0284c7);
+      border-radius: 4px;
+    }
+    .age-row .a-val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .zone-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .zone-card:hover, .zone-card.active {
+      border-color: var(--accent);
+      background: #f0fdfa;
+    }
+    .zone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .zone-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin: 4px 0 6px;
+    }
+    .zone-bar-track {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .zone-bar-fill {
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .gap-card {
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin-bottom: 11px;
+      font-size: 0.8rem;
+    }
+    .gap-card h4 { margin: 0 0 4px; font-size: 0.88rem; color: #78350f; }
+    .gap-card p { margin: 0; color: #78350f; }
+
+    .upload-box {
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--surface-alt);
+      font-size: 0.8rem;
+      margin-top: 12px;
+    }
+    .upload-box h4 { margin: 0 0 6px; font-size: 0.86rem; }
+    .upload-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+
+    /* Bottom Data Table */
+    .table-card-head {
+      padding: 12px 16px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 460px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    th, td {
+      padding: 8px 11px;
+      border-bottom: 1px solid #eef2f7;
+      text-align: right;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) {
+      text-align: left;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: #f8fafc;
+      z-index: 2;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      border-bottom: 2px solid var(--border);
+    }
+    thead th:hover { color: var(--ink); }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: #f1f5f9; }
+    tbody tr.selected-row { background: #ccfbf1; }
+
+    footer {
+      max-width: 1520px;
+      margin: 0 auto 36px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    footer h3 { margin: 0 0 8px; font-size: 0.9rem; color: var(--ink); }
+    footer ul { margin: 4px 0 0 18px; padding: 0; }
+    footer li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-block">
+        <h1>Mallorca Demographic &amp; Territorial Atlas</h1>
+        <p>Official INE API data across 53 municipalities &amp; 6 comarcas (zones) — Population, Age Density &amp; Global %</p>
+      </div>
+      <div class="kpi-strip" id="global-kpis"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="api-banner">
+      <div>
+        <strong>INE API Coverage Note:</strong> Population (2025/2026), Sex, Island ECP (Oct 2026), and 21-bracket Age Density per town/zone/global % are <strong>verified live from the INE JSON API</strong>.
+        Operations <strong>TNOM (16, Names)</strong>, <strong>APEL (49, Surnames)</strong>, and <strong>ELEC (489, Electoral Choice by Age)</strong> currently publish no tables in the INE JSON API; see the <em>Names, Surnames &amp; Electoral</em> tab or load an external CSV overlay.
+      </div>
+      <button id="btn-reset-global" type="button">View Mallorca Global</button>
+    </div>
+
+    <div class="workspace">
+      <!-- LEFT: MAP -->
+      <section class="card">
+        <div class="controls-bar">
+          <div class="ctrl-group">
+            <label>Granularity</label>
+            <div class="segmented" id="granularity-toggle">
+              <button type="button" data-mode="town" class="active">Per Town (53)</button>
+              <button type="button" data-mode="zone">Per Zone (6)</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <label for="metric-select">Map Layer</label>
+            <select id="metric-select">
+              <option value="pop_2026">Population (2026 Censo)</option>
+              <option value="global_pct">Global % of Mallorca</option>
+              <option value="density_km2">Population Density (hab/km²)</option>
+              <option value="age_density">Age Density (hab/km² in bracket)</option>
+              <option value="age_local_pct">Age Share (% of town/zone in bracket)</option>
+              <option value="age_global_pct">Age Global % (% of Mallorca bracket)</option>
+              <option value="mean_age">Mean Age (Est. Years)</option>
+              <option value="top_name">Most Common Name (INE / User CSV)</option>
+              <option value="top_surname">Most Common Surname (INE / User CSV)</option>
+              <option value="electoral_age">Electoral Choice by Age (INE / User CSV)</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group" id="age-bracket-group">
+            <label for="age-bracket-select">Age Bracket</label>
+            <select id="age-bracket-select"></select>
+          </div>
+
+          <div class="ctrl-group">
+            <label for="overlay-select">Island Overlays</label>
+            <select id="overlay-select">
+              <option value="hybrid" selected>Zones + Major Towns</option>
+              <option value="all53">All 53 Towns + Age Bars</option>
+              <option value="zones">6 Zone Cards Only</option>
+              <option value="none">Clean Map (Hover Only)</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group" style="flex: 1; min-width: 140px;">
+            <label for="town-search">Find Town / Zone</label>
+            <input id="town-search" type="text" placeholder="Search town (e.g. Palma, Sóller)..." list="town-datalist" />
+            <datalist id="town-datalist"></datalist>
+          </div>
+        </div>
+
+        <div class="map-stage">
+          <div class="map-overlay-notice" id="map-overlay-notice"></div>
+          <div class="zoom-controls">
+            <button type="button" id="zoom-in" title="Zoom in">+</button>
+            <button type="button" id="zoom-out" title="Zoom out">−</button>
+            <button type="button" id="zoom-reset" title="Reset view">⟲</button>
+          </div>
+          <svg id="mallorca-svg" viewBox="0 0 800 590" aria-label="Interactive map of Mallorca municipalities"></svg>
+          <div class="map-legend" id="map-legend"></div>
+          <div class="map-global-hud" id="map-global-hud"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT: DETAILS & TABS -->
+      <aside class="card">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="overview">Overview &amp; Age Density</button>
+          <button type="button" class="tab-btn" data-tab="zones">Zones (6 Comarcas)</button>
+          <button type="button" class="tab-btn" data-tab="names-electoral">Names, Surnames &amp; Electoral</button>
+        </div>
+
+        <div class="panel-body">
+          <div class="tab-pane active" id="tab-overview"></div>
+          <div class="tab-pane" id="tab-zones"></div>
+          <div class="tab-pane" id="tab-names-electoral"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- BOTTOM: FULL DATA TABLE -->
+    <section class="card">
+      <div class="table-card-head">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <h3 style="margin:0; font-size:1rem;">Mallorca Territorial Table</h3>
+          <div class="segmented" id="table-mode-toggle">
+            <button type="button" data-tmode="towns" class="active">53 Towns</button>
+            <button type="button" data-tmode="zones">6 Zones</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select id="zone-filter">
+            <option value="">All Zones (6 Comarcas)</option>
+          </select>
+          <input id="table-search" type="text" placeholder="Filter table..." />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="data-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer id="sources-footer"></footer>
+  <div id="tooltip"></div>
+
+  <script>
+    window.MALLORCA_DATA = __MALLORCA_DATA_JSON__;
+  </script>
+  <script>
+    (function () {
+      const DATA = window.MALLORCA_DATA;
+      const TOWNS = DATA.towns;
+      const ZONES = DATA.zones;
+      const GLOBAL = DATA.global;
+      const GEO = DATA.geojson;
+      const AGE_LABELS = DATA.meta.age_labels;
+
+      const AGE_GROUPS = [
+        { id: "g_0_14", label: "0–14 (Youth)", indices: [0, 1, 2] },
+        { id: "g_15_29", label: "15–29 (Young Adults)", indices: [3, 4, 5] },
+        { id: "g_30_64", label: "30–64 (Working Age)", indices: [6, 7, 8, 9, 10, 11, 12] },
+        { id: "g_20_plus", label: "20+ (Voting-Age Cohort)", indices: [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20] },
+        { id: "g_65_plus", label: "65+ (Seniors)", indices: [13, 14, 15, 16, 17, 18, 19, 20] }
+      ];
+
+      // Optional user-imported external data for Names / Surnames / Electoral Choice by Age
+      const userOverlay = {}; // keyed by town INE id
+
+      const state = {
+        granularity: "town", // "town" | "zone"
+        metric: "pop_2026",
+        ageKey: "g_30_64",
+        overlayMode: "hybrid", // "hybrid" | "all53" | "zones" | "none"
+        selectedType: "global", // "global" | "zone" | "town"
+        selectedId: null,
+        chartMode: "local_pct", // "local_pct" | "global_pct" | "density" | "count"
+        tableMode: "towns",
+        zoneFilter: "",
+        tableSearch: "",
+        sortCol: "pop_2026",
+        sortDir: -1,
+        zoom: 1,
+        panX: 0,
+        panY: 0
+      };
+
+      const ZONE_COLORS = {
+        "Palma": "#0f766e",
+        "Serra de Tramuntana": "#1d4ed8",
+        "Raiguer": "#7c3aed",
+        "Pla de Mallorca": "#d97706",
+        "Migjorn": "#db2777",
+        "Llevant": "#0284c7"
+      };
+
+      const fmtInt = (n) => Math.round(n).toLocaleString("en-US");
+      const fmtDec = (n, d = 2) => Number(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+      function getAgeIndices(key) {
+        if (key.startsWith("b_")) return [parseInt(key.slice(2), 10)];
+        const g = AGE_GROUPS.find(x => x.id === key);
+        return g ? g.indices : [0];
+      }
+      function getAgeLabel(key) {
+        if (key.startsWith("b_")) return AGE_LABELS[parseInt(key.slice(2), 10)] + " yrs";
+        const g = AGE_GROUPS.find(x => x.id === key);
+        return g ? g.label : "";
+      }
+      function sumAgeSubset(arr, indices) {
+        let s = 0;
+        for (const i of indices) s += arr[i];
+        return s;
+      }
+
+      // Compute projection bounding box
+      const cosLat = Math.cos(39.62 * Math.PI / 180);
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      function walkCoords(coords, fn) {
+        if (typeof coords[0] === "number") fn(coords);
+        else for (const c of coords) walkCoords(c, fn);
+      }
+      GEO.features.forEach(f => {
+        walkCoords(f.geometry.coordinates, ([lon, lat]) => {
+          const x = lon * cosLat;
+          const y = -lat;
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        });
+      });
+
+      const SVG_W = 800, SVG_H = 590, PAD = 26;
+      const scale = Math.min((SVG_W - 2 * PAD) / (maxX - minX), (SVG_H - 2 * PAD) / (maxY - minY));
+      const offsetX = (SVG_W - (maxX - minX) * scale) / 2;
+      const offsetY = (SVG_H - (maxY - minY) * scale) / 2;
+
+      function proj([lon, lat]) {
+        const x = (lon * cosLat - minX) * scale + offsetX;
+        const y = (-lat - minY) * scale + offsetY;
+        return [x, y];
+      }
+
+      function geomToPath(geom) {
+        const ringToD = (ring) => {
+          return ring.map((pt, i) => {
+            const [x, y] = proj(pt);
+            return (i === 0 ? "M" : "L") + x.toFixed(2) + "," + y.toFixed(2);
+          }).join("") + "Z";
+        };
+        if (geom.type === "Polygon") {
+          return geom.coordinates.map(ringToD).join(" ");
+        }
+        return geom.coordinates.map(poly => poly.map(ringToD).join(" ")).join(" ");
+      }
+
+      function ringCentroid(ring) {
+        let sx = 0, sy = 0;
+        for (const pt of ring) {
+          const [x, y] = proj(pt);
+          sx += x; sy += y;
+        }
+        return [sx / ring.length, sy / ring.length];
+      }
+
+      function getFeatureCentroid(geom) {
+        if (geom.type === "Polygon") return ringCentroid(geom.coordinates[0]);
+        let best = geom.coordinates[0][0];
+        for (const p of geom.coordinates) {
+          if (p[0].length > best.length) best = p[0];
+        }
+        return ringCentroid(best);
+      }
+
+      function getEntityValue(entity, isZone) {
+        const indices = getAgeIndices(state.ageKey);
+        const globalBracketPop = sumAgeSubset(GLOBAL.ages, indices);
+        const entityBracketPop = sumAgeSubset(entity.ages, indices);
+
+        switch (state.metric) {
+          case "pop_2026": return entity.pop_2026;
+          case "global_pct": return entity.global_pct;
+          case "density_km2": return entity.density_km2;
+          case "age_density": return entity.area_km2 > 0 ? entityBracketPop / entity.area_km2 : 0;
+          case "age_local_pct": return entity.pop_2026 > 0 ? (entityBracketPop / entity.pop_2026) * 100 : 0;
+          case "age_global_pct": return globalBracketPop > 0 ? (entityBracketPop / globalBracketPop) * 100 : 0;
+          case "mean_age": return entity.mean_age;
+          case "top_name": {
+            const ov = !isZone ? userOverlay[entity.id] : null;
+            return ov && ov.top_name_pct != null ? Number(ov.top_name_pct) : null;
+          }
+          case "top_surname": {
+            const ov = !isZone ? userOverlay[entity.id] : null;
+            return ov && ov.top_surname_pct != null ? Number(ov.top_surname_pct) : null;
+          }
+          case "electoral_age": {
+            const ov = !isZone ? userOverlay[entity.id] : null;
+            return ov && ov.electoral_value != null ? Number(ov.electoral_value) : null;
+          }
+        }
+        return 0;
+      }
+
+      function formatMetricVal(val, metric) {
+        if (val == null || Number.isNaN(val)) return "Not in INE API";
+        if (metric === "pop_2026") return fmtInt(val);
+        if (metric.includes("pct") || metric === "top_name" || metric === "top_surname" || metric === "electoral_age") return fmtDec(val, 2) + "%";
+        if (metric === "mean_age") return fmtDec(val, 2) + " yrs";
+        return fmtDec(val, 1) + " hab/km²";
+      }
+
+      function colorRamp(t, metric) {
+        const clamped = Math.max(0, Math.min(1, t));
+        // Teal -> Amber -> Crimson for density/age, Viridis-like ocean-teal-gold for pop
+        let stops;
+        if (metric === "mean_age") {
+          stops = [[239, 246, 255], [96, 165, 250], [37, 99, 235], [30, 58, 138]];
+        } else if (metric.includes("age_")) {
+          stops = [[254, 249, 195], [251, 146, 60], [225, 29, 72], [136, 19, 55]];
+        } else {
+          stops = [[236, 253, 245], [45, 212, 191], [15, 118, 110], [17, 45, 78]];
+        }
+        const scaled = clamped * (stops.length - 1);
+        const i = Math.min(stops.length - 2, Math.floor(scaled));
+        const f = scaled - i;
+        const r = Math.round(stops[i][0] + (stops[i + 1][0] - stops[i][0]) * f);
+        const g = Math.round(stops[i][1] + (stops[i + 1][1] - stops[i][1]) * f);
+        const b = Math.round(stops[i][2] + (stops[i + 1][2] - stops[i][2]) * f);
+        return `rgb(${r},${g},${b})`;
+      }
+
+      function initSelectors() {
+        // KPI Strip
+        const menPct = (GLOBAL.men_2025 / GLOBAL.pop_2025 * 100).toFixed(2);
+        const womenPct = (GLOBAL.women_2025 / GLOBAL.pop_2025 * 100).toFixed(2);
+        const seniorPct = (sumAgeSubset(GLOBAL.ages, [13,14,15,16,17,18,19,20]) / GLOBAL.pop_2026 * 100).toFixed(2);
+        const youthPct = (sumAgeSubset(GLOBAL.ages, [0,1,2]) / GLOBAL.pop_2026 * 100).toFixed(2);
+
+        document.getElementById("global-kpis").innerHTML = `
+          <div class="kpi-pill">
+            <div class="label">Mallorca Pop (Censo 2026)</div>
+            <div class="val">${fmtInt(GLOBAL.pop_2026)}</div>
+            <div class="sub">ECP Oct 2026: ${fmtInt(GLOBAL.ecp_2026_10)}</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="label">Density &amp; Area</div>
+            <div class="val">${fmtDec(GLOBAL.density_km2, 1)} hab/km²</div>
+            <div class="sub">${fmtDec(GLOBAL.area_km2, 1)} km² · 53 towns</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="label">Mean Age (Global)</div>
+            <div class="val">${fmtDec(GLOBAL.mean_age, 2)} yrs</div>
+            <div class="sub">0–14: ${youthPct}% · 65+: ${seniorPct}%</div>
+          </div>
+          <div class="kpi-pill">
+            <div class="label">Sex Split (DPOP 2025)</div>
+            <div class="val">${menPct}% M / ${womenPct}% F</div>
+            <div class="sub">${fmtInt(GLOBAL.men_2025)} / ${fmtInt(GLOBAL.women_2025)}</div>
+          </div>
+        `;
+
+        // Age bracket select
+        const ageSel = document.getElementById("age-bracket-select");
+        const grpOpt = document.createElement("optgroup");
+        grpOpt.label = "Summary Age Bands";
+        AGE_GROUPS.forEach(g => {
+          const o = document.createElement("option");
+          o.value = g.id;
+          o.textContent = g.label;
+          grpOpt.appendChild(o);
+        });
+        ageSel.appendChild(grpOpt);
+
+        const exactOpt = document.createElement("optgroup");
+        exactOpt.label = "5-Year Brackets (INE CENSOP)";
+        AGE_LABELS.forEach((lbl, idx) => {
+          const o = document.createElement("option");
+          o.value = "b_" + idx;
+          o.textContent = lbl + " years";
+          exactOpt.appendChild(o);
+        });
+        ageSel.appendChild(exactOpt);
+        ageSel.value = state.ageKey;
+
+        // Datalist + Zone filter
+        const dl = document.getElementById("town-datalist");
+        Object.values(TOWNS).sort((a,b) => a.name.localeCompare(b.name)).forEach(t => {
+          const o = document.createElement("option");
+          o.value = t.name;
+          dl.appendChild(o);
+        });
+        const zf = document.getElementById("zone-filter");
+        Object.keys(ZONES).forEach(zn => {
+          const o = document.createElement("option");
+          o.value = zn;
+          o.textContent = `${zn} (${ZONES[zn].town_count} towns)`;
+          zf.appendChild(o);
+        });
+      }
+
+      const TOWN_CENTROIDS = {};
+      const ZONE_CENTROIDS = {};
+
+      function buildSVGMap() {
+        const svg = document.getElementById("mallorca-svg");
+        svg.innerHTML = "";
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("id", "map-viewport");
+        svg.appendChild(g);
+
+        const zoneAcc = {};
+        GEO.features.forEach(f => {
+          const id = f.properties.ine_name;
+          const zn = f.properties.zone;
+          const [cx, cy] = getFeatureCentroid(f.geometry);
+          TOWN_CENTROIDS[id] = [cx, cy];
+          if (!zoneAcc[zn]) zoneAcc[zn] = { sx: 0, sy: 0, w: 0 };
+          const w = Math.max(1, f.properties.area_km2 || 1);
+          zoneAcc[zn].sx += cx * w;
+          zoneAcc[zn].sy += cy * w;
+          zoneAcc[zn].w += w;
+
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", geomToPath(f.geometry));
+          path.setAttribute("class", "muni-path");
+          path.setAttribute("data-id", id);
+          path.setAttribute("data-zone", zn);
+          path.addEventListener("mouseenter", (e) => showTooltip(e, id));
+          path.addEventListener("mousemove", moveTooltip);
+          path.addEventListener("mouseleave", hideTooltip);
+          path.addEventListener("click", () => {
+            if (state.granularity === "zone") {
+              selectEntity("zone", zn);
+            } else {
+              selectEntity("town", id);
+            }
+          });
+          g.appendChild(path);
+        });
+
+        Object.keys(zoneAcc).forEach(zn => {
+          ZONE_CENTROIDS[zn] = [zoneAcc[zn].sx / zoneAcc[zn].w, zoneAcc[zn].sy / zoneAcc[zn].w];
+        });
+        // Nudge Serra de Tramuntana & Palma slightly so badges sit cleanly over their regions
+        if (ZONE_CENTROIDS["Serra de Tramuntana"]) {
+          ZONE_CENTROIDS["Serra de Tramuntana"][0] -= 20;
+          ZONE_CENTROIDS["Serra de Tramuntana"][1] -= 12;
+        }
+        if (ZONE_CENTROIDS["Palma"]) {
+          ZONE_CENTROIDS["Palma"][0] -= 10;
+          ZONE_CENTROIDS["Palma"][1] += 18;
+        }
+
+        const overlays = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        overlays.setAttribute("id", "map-overlays");
+        g.appendChild(overlays);
+
+        applyTransform();
+      }
+
+      function compactNum(n) {
+        if (n >= 100000) return (n / 1000).toFixed(0) + "k";
+        if (n >= 1000) return (n / 1000).toFixed(1) + "k";
+        return String(Math.round(n));
+      }
+
+      function renderIslandOverlays() {
+        const overlays = document.getElementById("map-overlays");
+        if (!overlays) return;
+        overlays.innerHTML = "";
+        if (state.overlayMode === "none") return;
+
+        const ns = "http://www.w3.org/2000/svg";
+        const MAJOR_TOWNS = new Set([
+          "Palma", "Calvià", "Manacor", "Inca", "Llucmajor", "Marratxí",
+          "Felanitx", "Pollença", "Alcúdia", "Sóller", "Campos", "Capdepera",
+          "Santanyí", "Pobla, Sa", "Andratx", "Artà", "Santa Margalida"
+        ]);
+        const showAllTowns = state.overlayMode === "all53" || state.zoom >= 1.55;
+        const showTowns = state.overlayMode === "hybrid" || state.overlayMode === "all53";
+        const showZones = state.overlayMode === "hybrid" || state.overlayMode === "zones" || state.granularity === "zone";
+
+        // 1. Town Overlays directly on town polygons
+        if (showTowns && state.granularity === "town") {
+          Object.values(TOWNS).forEach(t => {
+            if (!showAllTowns && !MAJOR_TOWNS.has(t.id)) return;
+            const [cx, cy] = TOWN_CENTROIDS[t.id] || [0, 0];
+            const val = getEntityValue(t, false);
+            const ov = userOverlay[t.id];
+            const yPct = sumAgeSubset(t.ages, [0,1,2]) / t.pop_2026;
+            const wPct = sumAgeSubset(t.ages, [3,4,5,6,7,8,9,10,11,12]) / t.pop_2026;
+            const sPct = sumAgeSubset(t.ages, [13,14,15,16,17,18,19,20]) / t.pop_2026;
+
+            let subText = `${compactNum(t.pop_2026)} · ${fmtDec(t.global_pct, 1)}% · ${t.mean_age.toFixed(0)}y`;
+            if (state.metric === "density_km2") subText = `${fmtDec(t.density_km2, 0)}/km²`;
+            else if (state.metric.startsWith("age_")) subText = formatMetricVal(val, state.metric);
+            else if (state.metric === "top_name" && ov && ov.top_name) subText = `${ov.top_name} (${ov.top_name_pct ?? ""}%)`;
+            else if (state.metric === "top_surname" && ov && ov.top_surname) subText = `${ov.top_surname} (${ov.top_surname_pct ?? ""}%)`;
+            else if (state.metric === "electoral_age" && ov && ov.electoral_summary) subText = ov.electoral_summary;
+
+            const grp = document.createElementNS(ns, "g");
+            grp.setAttribute("style", "pointer-events:none;");
+
+            const lbl = document.createElementNS(ns, "text");
+            lbl.setAttribute("x", cx);
+            lbl.setAttribute("y", cy - 2);
+            lbl.setAttribute("class", "map-label");
+            if (showAllTowns && !MAJOR_TOWNS.has(t.id)) lbl.setAttribute("style", "font-size:4.4px;");
+            lbl.textContent = t.name;
+            grp.appendChild(lbl);
+
+            const sub = document.createElementNS(ns, "text");
+            sub.setAttribute("x", cx);
+            sub.setAttribute("y", cy + 4);
+            sub.setAttribute("class", "map-sublabel");
+            if (showAllTowns && !MAJOR_TOWNS.has(t.id)) sub.setAttribute("style", "font-size:3.7px;");
+            sub.textContent = subText;
+            grp.appendChild(sub);
+
+            // Mini 3-segment Age Density bar (0-14 teal, 15-64 blue, 65+ amber) directly on town
+            const barW = MAJOR_TOWNS.has(t.id) ? 20 : 14;
+            const bx = cx - barW / 2;
+            const by = cy + 6.2;
+            const segs = [
+              { w: barW * yPct, c: "#0d9488" },
+              { w: barW * wPct, c: "#2563eb" },
+              { w: barW * sPct, c: "#f59e0b" }
+            ];
+            let accX = bx;
+            segs.forEach(sg => {
+              const r = document.createElementNS(ns, "rect");
+              r.setAttribute("x", accX.toFixed(2));
+              r.setAttribute("y", by.toFixed(2));
+              r.setAttribute("width", Math.max(0.4, sg.w).toFixed(2));
+              r.setAttribute("height", "2.1");
+              r.setAttribute("fill", sg.c);
+              r.setAttribute("stroke", "#ffffff");
+              r.setAttribute("stroke-width", "0.2");
+              grp.appendChild(r);
+              accX += sg.w;
+            });
+
+            overlays.appendChild(grp);
+          });
+        }
+
+        // 2. Comarca (Zone) floating data badges on the island
+        if (showZones) {
+          Object.values(ZONES).forEach(z => {
+            const [zx, zy] = ZONE_CENTROIDS[z.name] || [400, 300];
+            const grp = document.createElementNS(ns, "g");
+            grp.setAttribute("class", "zone-svg-badge");
+            grp.addEventListener("click", (e) => {
+              e.stopPropagation();
+              selectEntity("zone", z.name);
+            });
+
+            const bw = 96, bh = 31;
+            const bx = zx - bw / 2, by = zy - bh / 2;
+
+            const bg = document.createElementNS(ns, "rect");
+            bg.setAttribute("x", bx);
+            bg.setAttribute("y", by);
+            bg.setAttribute("width", bw);
+            bg.setAttribute("height", bh);
+            bg.setAttribute("class", "zbg");
+            bg.setAttribute("stroke", ZONE_COLORS[z.name]);
+            grp.appendChild(bg);
+
+            const t1 = document.createElementNS(ns, "text");
+            t1.setAttribute("x", zx);
+            t1.setAttribute("y", by + 9.5);
+            t1.setAttribute("text-anchor", "middle");
+            t1.setAttribute("font-size", "6.8");
+            t1.setAttribute("font-weight", "700");
+            t1.setAttribute("fill", ZONE_COLORS[z.name]);
+            t1.textContent = z.name;
+            grp.appendChild(t1);
+
+            const t2 = document.createElementNS(ns, "text");
+            t2.setAttribute("x", zx);
+            t2.setAttribute("y", by + 18);
+            t2.setAttribute("text-anchor", "middle");
+            t2.setAttribute("font-size", "5.8");
+            t2.setAttribute("font-weight", "600");
+            t2.setAttribute("fill", "#0f172a");
+            t2.textContent = `${fmtInt(z.pop_2026)} (${fmtDec(z.global_pct, 1)}%) · ${z.mean_age.toFixed(1)}y`;
+            grp.appendChild(t2);
+
+            // Stacked age composition bar inside Zone card
+            const zyPct = sumAgeSubset(z.ages, [0,1,2]) / z.pop_2026;
+            const zwPct = sumAgeSubset(z.ages, [3,4,5,6,7,8,9,10,11,12]) / z.pop_2026;
+            const zsPct = sumAgeSubset(z.ages, [13,14,15,16,17,18,19,20]) / z.pop_2026;
+            const zBarW = bw - 14;
+            let zxCur = bx + 7;
+            [
+              { w: zBarW * zyPct, c: "#0d9488" },
+              { w: zBarW * zwPct, c: "#2563eb" },
+              { w: zBarW * zsPct, c: "#f59e0b" }
+            ].forEach(sg => {
+              const r = document.createElementNS(ns, "rect");
+              r.setAttribute("x", zxCur.toFixed(2));
+              r.setAttribute("y", (by + 22).toFixed(2));
+              r.setAttribute("width", sg.w.toFixed(2));
+              r.setAttribute("height", "3.4");
+              r.setAttribute("fill", sg.c);
+              grp.appendChild(r);
+              zxCur += sg.w;
+            });
+
+            overlays.appendChild(grp);
+          });
+        }
+      }
+
+      function renderGlobalHUD() {
+        const yPct = (sumAgeSubset(GLOBAL.ages, [0,1,2]) / GLOBAL.pop_2026 * 100).toFixed(1);
+        const wPct = (sumAgeSubset(GLOBAL.ages, [3,4,5,6,7,8,9,10,11,12]) / GLOBAL.pop_2026 * 100).toFixed(1);
+        const sPct = (sumAgeSubset(GLOBAL.ages, [13,14,15,16,17,18,19,20]) / GLOBAL.pop_2026 * 100).toFixed(1);
+        const loadedCount = Object.keys(userOverlay).length;
+        document.getElementById("map-global-hud").innerHTML = `
+          <div class="hud-title">Mallorca Global (100%)</div>
+          <div class="hud-row"><span>Population (2026):</span><strong>${fmtInt(GLOBAL.pop_2026)}</strong></div>
+          <div class="hud-row"><span>Density / Area:</span><strong>${fmtDec(GLOBAL.density_km2, 1)}/km²</strong></div>
+          <div class="hud-row"><span>Mean Age:</span><strong>${fmtDec(GLOBAL.mean_age, 2)} yrs</strong></div>
+          <div class="hud-bar">
+            <div style="width:${yPct}%;background:#14b8a6" title="0–14: ${yPct}%"></div>
+            <div style="width:${wPct}%;background:#3b82f6" title="15–64: ${wPct}%"></div>
+            <div style="width:${sPct}%;background:#f59e0b" title="65+: ${sPct}%"></div>
+          </div>
+          <div style="font-size:0.66rem; color:#cbd5e1; display:flex; justify-content:space-between;">
+            <span>■ 0–14: ${yPct}%</span><span>■ 15–64: ${wPct}%</span><span>■ 65+: ${sPct}%</span>
+          </div>
+          <div style="font-size:0.66rem; color:#fde68a; margin-top:4px;">
+            Names / Surnames / Electoral by Age: ${loadedCount ? `${loadedCount} towns (CSV)` : "Not in INE API"}
+          </div>
+        `;
+      }
+
+      function applyTransform() {
+        const vp = document.getElementById("map-viewport");
+        if (vp) {
+          vp.setAttribute("transform", `translate(${state.panX}, ${state.panY}) scale(${state.zoom})`);
+        }
+      }
+
+      function renderMapColors() {
+        const isZoneMode = state.granularity === "zone";
+        const entities = isZoneMode ? Object.values(ZONES) : Object.values(TOWNS);
+        const vals = entities.map(e => getEntityValue(e, isZoneMode)).filter(v => v != null);
+
+        const notice = document.getElementById("map-overlay-notice");
+        const isMissingLayer = ["top_name", "top_surname", "electoral_age"].includes(state.metric) && vals.length === 0;
+        if (isMissingLayer) {
+          notice.style.display = "block";
+          notice.innerHTML = `<strong>INE API Limitation:</strong> This layer requires data from INE operations that currently publish no tables in the INE JSON API (<code>TNOM 16</code>, <code>APEL 49</code>, or <code>ELEC 489</code>). Switch to <em>Names, Surnames &amp; Electoral</em> tab to inspect API details or upload a CSV overlay.`;
+        } else {
+          notice.style.display = "none";
+        }
+
+        // Use log scale for highly skewed metrics (pop_2026, density_km2, age_density, global_pct)
+        const useLog = ["pop_2026", "global_pct", "density_km2", "age_density", "age_global_pct"].includes(state.metric);
+        let minV = vals.length ? Math.min(...vals) : 0;
+        let maxV = vals.length ? Math.max(...vals) : 1;
+        if (maxV === minV) maxV = minV + 1;
+
+        document.querySelectorAll(".muni-path").forEach(p => {
+          const id = p.getAttribute("data-id");
+          const zn = p.getAttribute("data-zone");
+          const entity = isZoneMode ? ZONES[zn] : TOWNS[id];
+          const v = getEntityValue(entity, isZoneMode);
+
+          if (v == null) {
+            p.style.fill = "#e2e8f0";
+          } else {
+            let t;
+            if (useLog) {
+              const lMin = Math.log1p(Math.max(0, minV));
+              const lMax = Math.log1p(Math.max(0, maxV));
+              const lV = Math.log1p(Math.max(0, v));
+              t = lMax > lMin ? (lV - lMin) / (lMax - lMin) : 0.5;
+            } else {
+              t = (v - minV) / (maxV - minV);
+            }
+            p.style.fill = colorRamp(t, state.metric);
+          }
+
+          p.classList.remove("selected", "dimmed");
+          if (state.selectedType === "town" && state.selectedId === id) {
+            p.classList.add("selected");
+          } else if (state.selectedType === "zone") {
+            if (zn === state.selectedId) p.classList.add("selected");
+            else p.classList.add("dimmed");
+          }
+        });
+
+        // Legend
+        const metricLabel = document.getElementById("metric-select").selectedOptions[0].textContent;
+        const ageSuffix = state.metric.startsWith("age_") ? ` · ${getAgeLabel(state.ageKey)}` : "";
+        const legend = document.getElementById("map-legend");
+        if (vals.length === 0) {
+          legend.innerHTML = `<div class="legend-title">${metricLabel}</div><div style="color:var(--muted)">No INE API data · Upload CSV overlay</div>`;
+        } else {
+          const c0 = colorRamp(0, state.metric);
+          const c1 = colorRamp(0.5, state.metric);
+          const c2 = colorRamp(1, state.metric);
+          legend.innerHTML = `
+            <div class="legend-title">${metricLabel}${ageSuffix}</div>
+            <div class="legend-bar" style="background: linear-gradient(90deg, ${c0}, ${c1}, ${c2});"></div>
+            <div class="legend-scale">
+              <span>${formatMetricVal(minV, state.metric)}</span>
+              <span>${useLog ? "Log scale" : "Linear"}</span>
+              <span>${formatMetricVal(maxV, state.metric)}</span>
+            </div>
+          `;
+        }
+
+        document.getElementById("age-bracket-group").style.display =
+          state.metric.startsWith("age_") ? "flex" : "none";
+
+        renderIslandOverlays();
+        renderGlobalHUD();
+      }
+
+      function showTooltip(e, id) {
+        const t = TOWNS[id];
+        const z = ZONES[t.zone];
+        const indices = getAgeIndices(state.ageKey);
+        const entity = state.granularity === "zone" ? z : t;
+        const ageCnt = sumAgeSubset(entity.ages, indices);
+        const ageLocalPct = (ageCnt / entity.pop_2026) * 100;
+        const ageDens = ageCnt / entity.area_km2;
+        const ov = userOverlay[id];
+
+        const tt = document.getElementById("tooltip");
+        tt.innerHTML = `
+          <div class="tt-title">${state.granularity === "zone" ? z.name + " (Zone)" : t.name}</div>
+          <div class="tt-zone">${state.granularity === "zone" ? `${z.town_count} municipalities` : `Zone: ${t.zone} · ${fmtDec(t.zone_pct, 1)}% of zone`}</div>
+          <div class="tt-row"><span>Pop (2026 Censo)</span><span>${fmtInt(entity.pop_2026)}</span></div>
+          <div class="tt-row"><span>Global % Mallorca</span><span>${fmtDec(entity.global_pct, 2)}%</span></div>
+          <div class="tt-row"><span>Density / Area</span><span>${fmtDec(entity.density_km2, 1)} /km² (${fmtDec(entity.area_km2, 1)} km²)</span></div>
+          <div class="tt-row"><span>Mean Age (Est.)</span><span>${fmtDec(entity.mean_age, 2)} yrs</span></div>
+          <div class="tt-row"><span>${getAgeLabel(state.ageKey)}</span><span>${fmtInt(ageCnt)} (${fmtDec(ageLocalPct, 1)}% · ${fmtDec(ageDens, 1)}/km²)</span></div>
+          <div class="tt-row"><span>Top Name / Surname</span><span>${ov ? `${ov.top_name || "—"} / ${ov.top_surname || "—"}` : "Not in INE API"}</span></div>
+        `;
+        tt.style.display = "block";
+        moveTooltip(e);
+      }
+
+      function moveTooltip(e) {
+        const tt = document.getElementById("tooltip");
+        const x = Math.min(window.innerWidth - 300, e.clientX + 14);
+        const y = Math.min(window.innerHeight - 190, e.clientY + 14);
+        tt.style.left = x + "px";
+        tt.style.top = y + "px";
+      }
+
+      function hideTooltip() {
+        document.getElementById("tooltip").style.display = "none";
+      }
+
+      function selectEntity(type, id) {
+        state.selectedType = type;
+        state.selectedId = id;
+        renderMapColors();
+        renderOverviewTab();
+        renderZonesTab();
+        renderNamesElectoralTab();
+        renderTable();
+      }
+
+      function renderOverviewTab() {
+        const container = document.getElementById("tab-overview");
+        let entity, title, badgeText, zonePctHtml = "", sexHtml = "";
+
+        if (state.selectedType === "town" && TOWNS[state.selectedId]) {
+          entity = TOWNS[state.selectedId];
+          title = entity.name;
+          badgeText = `Municipality · ${entity.zone}`;
+          zonePctHtml = `<div class="s-sub">${fmtDec(entity.zone_pct, 2)}% of ${entity.zone}</div>`;
+          const mP = (entity.men_2025 / entity.pop_2025 * 100).toFixed(1);
+          const wP = (entity.women_2025 / entity.pop_2025 * 100).toFixed(1);
+          sexHtml = `${fmtInt(entity.men_2025)} M (${mP}%) / ${fmtInt(entity.women_2025)} F (${wP}%)`;
+        } else if (state.selectedType === "zone" && ZONES[state.selectedId]) {
+          entity = ZONES[state.selectedId];
+          title = entity.name;
+          badgeText = `Zone (Comarca) · ${entity.town_count} towns`;
+          zonePctHtml = `<div class="s-sub">Top town: ${TOWNS[entity.towns[0]].name}</div>`;
+          const mP = (entity.men_2025 / entity.pop_2025 * 100).toFixed(1);
+          const wP = (entity.women_2025 / entity.pop_2025 * 100).toFixed(1);
+          sexHtml = `${fmtInt(entity.men_2025)} M (${mP}%) / ${fmtInt(entity.women_2025)} F (${wP}%)`;
+        } else {
+          entity = {
+            ...GLOBAL,
+            global_pct: 100,
+            ages_local_pct: GLOBAL.ages_pct,
+            ages_global_pct: GLOBAL.ages.map(() => 100)
+          };
+          title = "Mallorca (Global)";
+          badgeText = "All 53 Towns · 6 Zones";
+          zonePctHtml = `<div class="s-sub">ECP Oct 2026: ${fmtInt(GLOBAL.ecp_2026_10)}</div>`;
+          const mP = (GLOBAL.men_2025 / GLOBAL.pop_2025 * 100).toFixed(1);
+          const wP = (GLOBAL.women_2025 / GLOBAL.pop_2025 * 100).toFixed(1);
+          sexHtml = `${fmtInt(GLOBAL.men_2025)} M (${mP}%) / ${fmtInt(GLOBAL.women_2025)} F (${wP}%)`;
+        }
+
+        const youth = sumAgeSubset(entity.ages, [0,1,2]);
+        const working = sumAgeSubset(entity.ages, [3,4,5,6,7,8,9,10,11,12]);
+        const senior = sumAgeSubset(entity.ages, [13,14,15,16,17,18,19,20]);
+        const agingIndex = youth > 0 ? (senior / youth * 100).toFixed(1) : "—";
+
+        // Compute bar values for 21 brackets
+        const bars = AGE_LABELS.map((lbl, i) => {
+          const cnt = entity.ages[i];
+          const localPct = (cnt / entity.pop_2026) * 100;
+          const globalPct = (cnt / GLOBAL.ages[i]) * 100;
+          const dens = cnt / entity.area_km2;
+          let metricVal = localPct;
+          let displayStr = `${fmtInt(cnt)} (${fmtDec(localPct, 1)}%)`;
+          if (state.chartMode === "global_pct") {
+            metricVal = globalPct;
+            displayStr = `${fmtDec(globalPct, 2)}% of island`;
+          } else if (state.chartMode === "density") {
+            metricVal = dens;
+            displayStr = `${fmtDec(dens, 2)} /km²`;
+          } else if (state.chartMode === "count") {
+            metricVal = cnt;
+            displayStr = fmtInt(cnt);
+          }
+          return { lbl, cnt, localPct, globalPct, dens, metricVal, displayStr };
+        });
+        const maxBar = Math.max(...bars.map(b => b.metricVal), 0.001);
+
+        container.innerHTML = `
+          <div class="selection-header">
+            <div>
+              <h2>${title}</h2>
+              <span class="badge">${badgeText}</span>
+            </div>
+            ${state.selectedType !== "global" ? `<button type="button" id="inner-reset-btn">Global View</button>` : ""}
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="s-label">Population (2026 Censo)</div>
+              <div class="s-val">${fmtInt(entity.pop_2026)}</div>
+              <div class="s-sub">2025 Padrón: ${fmtInt(entity.pop_2025)}</div>
+            </div>
+            <div class="stat-box">
+              <div class="s-label">Global % of Mallorca</div>
+              <div class="s-val">${fmtDec(entity.global_pct, 2)}%</div>
+              ${zonePctHtml}
+            </div>
+            <div class="stat-box">
+              <div class="s-label">Density &amp; Area</div>
+              <div class="s-val">${fmtDec(entity.density_km2, 1)} hab/km²</div>
+              <div class="s-sub">${fmtDec(entity.area_km2, 2)} km²</div>
+            </div>
+            <div class="stat-box">
+              <div class="s-label">Mean Age &amp; Aging Index</div>
+              <div class="s-val">${fmtDec(entity.mean_age, 2)} yrs</div>
+              <div class="s-sub">65+/0–14 index: ${agingIndex}%</div>
+            </div>
+          </div>
+
+          <div class="stat-box" style="margin-bottom:12px;">
+            <div class="s-label">Age Composition &amp; Sex Split (2025 DPOP)</div>
+            <div class="s-sub" style="margin-top:4px; color:var(--ink);">
+              <strong>0–14:</strong> ${fmtInt(youth)} (${(youth/entity.pop_2026*100).toFixed(1)}%) ·
+              <strong>15–64:</strong> ${fmtInt(working)} (${(working/entity.pop_2026*100).toFixed(1)}%) ·
+              <strong>65+:</strong> ${fmtInt(senior)} (${(senior/entity.pop_2026*100).toFixed(1)}%)
+            </div>
+            <div class="s-sub" style="margin-top:3px;"><strong>Sex (2025):</strong> ${sexHtml}</div>
+          </div>
+
+          <div class="section-head">
+            <h3>Age Density &amp; Distribution (21 Brackets)</h3>
+            <div class="segmented" id="chart-mode-toggle">
+              <button type="button" data-cmode="local_pct" class="${state.chartMode==='local_pct'?'active':''}">Local %</button>
+              <button type="button" data-cmode="global_pct" class="${state.chartMode==='global_pct'?'active':''}">Global %</button>
+              <button type="button" data-cmode="density" class="${state.chartMode==='density'?'active':''}">hab/km²</button>
+              <button type="button" data-cmode="count" class="${state.chartMode==='count'?'active':''}">Count</button>
+            </div>
+          </div>
+
+          <div class="age-bars">
+            ${bars.map(b => `
+              <div class="age-row" title="${b.lbl}: ${fmtInt(b.cnt)} people | ${fmtDec(b.localPct,2)}% local | ${fmtDec(b.globalPct,2)}% of Mallorca bracket | ${fmtDec(b.dens,2)} hab/km²">
+                <div class="a-lbl">${b.lbl}</div>
+                <div class="a-track"><div class="a-fill" style="width:${(b.metricVal / maxBar * 100).toFixed(1)}%"></div></div>
+                <div class="a-val">${b.displayStr}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        const resetBtn = document.getElementById("inner-reset-btn");
+        if (resetBtn) resetBtn.addEventListener("click", () => selectEntity("global", null));
+
+        container.querySelectorAll("#chart-mode-toggle button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.chartMode = btn.getAttribute("data-cmode");
+            renderOverviewTab();
+          });
+        });
+      }
+
+      function renderZonesTab() {
+        const container = document.getElementById("tab-zones");
+        const ordered = Object.values(ZONES).sort((a,b) => b.pop_2026 - a.pop_2026);
+        container.innerHTML = `
+          <p style="font-size:0.8rem; color:var(--muted); margin-top:0;">
+            Click any comarca (zone) to highlight its municipalities on the map and inspect its aggregated age density &amp; global share.
+          </p>
+          ${ordered.map(z => {
+            const active = state.selectedType === "zone" && state.selectedId === z.name;
+            const sr = (sumAgeSubset(z.ages, [13,14,15,16,17,18,19,20]) / z.pop_2026 * 100).toFixed(1);
+            return `
+              <div class="zone-card ${active ? "active" : ""}" data-z="${z.name}">
+                <div class="zone-top">
+                  <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${ZONE_COLORS[z.name]};margin-right:6px;"></span>${z.name}</span>
+                  <span>${fmtInt(z.pop_2026)} (${fmtDec(z.global_pct, 2)}%)</span>
+                </div>
+                <div class="zone-meta">
+                  ${z.town_count} towns · ${fmtDec(z.area_km2, 1)} km² · ${fmtDec(z.density_km2, 1)} hab/km² · Mean age ${fmtDec(z.mean_age, 2)} yrs · 65+: ${sr}%
+                </div>
+                <div class="zone-bar-track">
+                  <div class="zone-bar-fill" style="width:${z.global_pct}%; background:${ZONE_COLORS[z.name]}"></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        `;
+        container.querySelectorAll(".zone-card").forEach(el => {
+          el.addEventListener("click", () => {
+            state.granularity = "zone";
+            document.querySelectorAll("#granularity-toggle button").forEach(b => {
+              b.classList.toggle("active", b.getAttribute("data-mode") === "zone");
+            });
+            selectEntity("zone", el.getAttribute("data-z"));
+          });
+        });
+      }
+
+      function renderNamesElectoralTab() {
+        const container = document.getElementById("tab-names-electoral");
+        const adult20 = sumAgeSubset(GLOBAL.ages, [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]);
+        const c15_19 = GLOBAL.ages[3];
+        const c20_34 = sumAgeSubset(GLOBAL.ages, [4,5,6]);
+        const c35_49 = sumAgeSubset(GLOBAL.ages, [7,8,9]);
+        const c50_64 = sumAgeSubset(GLOBAL.ages, [10,11,12]);
+        const c65p = sumAgeSubset(GLOBAL.ages, [13,14,15,16,17,18,19,20]);
+
+        const selTown = state.selectedType === "town" ? TOWNS[state.selectedId] : null;
+        const ov = selTown ? userOverlay[selTown.id] : null;
+
+        container.innerHTML = `
+          ${DATA.meta.unavailable_in_ine_api.map(g => `
+            <div class="gap-card">
+              <h4>${g.topic} — INE Op ${g.op_id} (${g.op_code})</h4>
+              <p>${g.status}</p>
+            </div>
+          `).join("")}
+
+          <div class="stat-box" style="margin-bottom:12px;">
+            <div class="s-label">Verified INE Voting-Age Cohort Breakdown (${selTown ? selTown.name : "Mallorca Global"}, CENSOP 68535)</div>
+            <div class="s-sub" style="margin-top:5px; color:var(--ink);">
+              Note: Demographic age brackets of potential voters (<em>not</em> party choice).
+            </div>
+            ${(() => {
+              const e = selTown || (state.selectedType === "zone" ? ZONES[state.selectedId] : GLOBAL);
+              const e20 = sumAgeSubset(e.ages, [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]);
+              const b1 = sumAgeSubset(e.ages, [4,5,6]);
+              const b2 = sumAgeSubset(e.ages, [7,8,9]);
+              const b3 = sumAgeSubset(e.ages, [10,11,12]);
+              const b4 = sumAgeSubset(e.ages, [13,14,15,16,17,18,19,20]);
+              return `
+                <div style="margin-top:8px; font-size:0.78rem; display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                  <div><strong>20+ Adult Total:</strong> ${fmtInt(e20)} (${(e20/e.pop_2026*100).toFixed(1)}%)</div>
+                  <div><strong>20–34:</strong> ${fmtInt(b1)} (${(b1/e20*100).toFixed(1)}% of 20+)</div>
+                  <div><strong>35–49:</strong> ${fmtInt(b2)} (${(b2/e20*100).toFixed(1)}% of 20+)</div>
+                  <div><strong>50–64:</strong> ${fmtInt(b3)} (${(b3/e20*100).toFixed(1)}% of 20+)</div>
+                  <div><strong>65+:</strong> ${fmtInt(b4)} (${(b4/e20*100).toFixed(1)}% of 20+)</div>
+                  <div><strong>15–19 (transition):</strong> ${fmtInt(e.ages[3])}</div>
+                </div>
+              `;
+            })()}
+          </div>
+
+          ${selTown && ov ? `
+            <div class="stat-box" style="border-color:var(--accent); background:#f0fdfa;">
+              <div class="s-label">Loaded User Overlay — ${selTown.name}</div>
+              <div style="font-size:0.82rem; margin-top:4px;">
+                <div><strong>Top Name:</strong> ${ov.top_name || "—"} (${ov.top_name_pct != null ? ov.top_name_pct + "%" : "—"})</div>
+                <div><strong>Top Surname:</strong> ${ov.top_surname || "—"} (${ov.top_surname_pct != null ? ov.top_surname_pct + "%" : "—"})</div>
+                <div><strong>Electoral Choice by Age:</strong> ${ov.electoral_summary || "—"}</div>
+              </div>
+            </div>
+          ` : ""}
+
+          <div class="upload-box">
+            <h4>Optional: Import Custom CSV Overlay (Names, Surnames, Electoral)</h4>
+            <p style="margin:0; color:var(--muted);">
+              Because INE's API does not expose <code>TNOM</code>, <code>APEL</code>, or <code>ELEC</code> tables, you can load your own local CSV file with columns:
+              <code>town,top_name,top_name_pct,top_surname,top_surname_pct,electoral_summary,electoral_value</code>.
+            </p>
+            <div class="upload-actions">
+              <input type="file" id="csv-upload" accept=".csv" />
+              <button type="button" id="btn-download-template">Download 53-Town CSV Template</button>
+            </div>
+            <div id="upload-status" style="margin-top:6px; color:var(--accent); font-weight:600;"></div>
+          </div>
+        `;
+
+        document.getElementById("btn-download-template").addEventListener("click", () => {
+          const rows = ["town,top_name,top_name_pct,top_surname,top_surname_pct,electoral_summary,electoral_value"];
+          Object.values(TOWNS).sort((a,b) => a.name.localeCompare(b.name)).forEach(t => {
+            rows.push(`"${t.name}",,,,,,`);
+          });
+          const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "mallorca_custom_overlay_template.csv";
+          a.click();
+        });
+
+        document.getElementById("csv-upload").addEventListener("change", (ev) => {
+          const file = ev.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const lines = reader.result.split(/\r?\n/).filter(l => l.trim());
+            if (lines.length < 2) return;
+            const splitCsvLine = (line) => {
+              const res = [];
+              let cur = "", inQ = false;
+              for (let c = 0; c < line.length; c++) {
+                const ch = line[c];
+                if (ch === '"') inQ = !inQ;
+                else if (ch === ',' && !inQ) { res.push(cur.trim()); cur = ""; }
+                else cur += ch;
+              }
+              res.push(cur.trim());
+              return res;
+            };
+            const headers = splitCsvLine(lines[0]);
+            let loaded = 0;
+            for (let i = 1; i < lines.length; i++) {
+              const clean = splitCsvLine(lines[i]);
+              const obj = {};
+              headers.forEach((h, idx) => obj[h] = clean[idx] || "");
+              const match = Object.values(TOWNS).find(t => t.name.toLowerCase() === obj.town.toLowerCase() || t.id.toLowerCase() === obj.town.toLowerCase());
+              if (match) {
+                userOverlay[match.id] = {
+                  top_name: obj.top_name || null,
+                  top_name_pct: obj.top_name_pct ? parseFloat(obj.top_name_pct) : null,
+                  top_surname: obj.top_surname || null,
+                  top_surname_pct: obj.top_surname_pct ? parseFloat(obj.top_surname_pct) : null,
+                  electoral_summary: obj.electoral_summary || null,
+                  electoral_value: obj.electoral_value ? parseFloat(obj.electoral_value) : null
+                };
+                loaded++;
+              }
+            }
+            document.getElementById("upload-status").textContent = `Loaded overlay rows for ${loaded} towns.`;
+            renderMapColors();
+            renderTable();
+          };
+          reader.readAsText(file, "utf-8");
+        });
+      }
+
+      function renderTable() {
+        const thead = document.querySelector("#data-table thead");
+        const tbody = document.querySelector("#data-table tbody");
+        const isZones = state.tableMode === "zones";
+        const indices = getAgeIndices(state.ageKey);
+        const globalBracketPop = sumAgeSubset(GLOBAL.ages, indices);
+
+        const cols = [
+          { key: "name", label: isZones ? "Zone (Comarca)" : "Town" },
+          { key: "zone", label: isZones ? "Towns" : "Zone" },
+          { key: "pop_2026", label: "Pop (2026)" },
+          { key: "global_pct", label: "Global %" },
+          { key: "area_km2", label: "Area (km²)" },
+          { key: "density_km2", label: "Density (/km²)" },
+          { key: "mean_age", label: "Mean Age" },
+          { key: "age_dens", label: `${getAgeLabel(state.ageKey)} (/km²)` },
+          { key: "age_gpct", label: `Bracket Global %` },
+          { key: "top_name", label: "Name / Surname" },
+          { key: "electoral", label: "Electoral Choice by Age" }
+        ];
+
+        thead.innerHTML = `<tr>${cols.map(c => `<th data-sort="${c.key}">${c.label}${state.sortCol===c.key ? (state.sortDir>0?" ▲":" ▼") : ""}</th>`).join("")}</tr>`;
+        thead.querySelectorAll("th").forEach(th => {
+          th.addEventListener("click", () => {
+            const k = th.getAttribute("data-sort");
+            if (state.sortCol === k) state.sortDir *= -1;
+            else { state.sortCol = k; state.sortDir = k === "name" || k === "zone" ? 1 : -1; }
+            renderTable();
+          });
+        });
+
+        let rows = (isZones ? Object.values(ZONES) : Object.values(TOWNS)).map(e => {
+          const bPop = sumAgeSubset(e.ages, indices);
+          const ov = !isZones ? userOverlay[e.id] : null;
+          return {
+            raw: e,
+            id: isZones ? e.name : e.id,
+            name: e.name,
+            zone: isZones ? e.town_count : e.zone,
+            pop_2026: e.pop_2026,
+            global_pct: e.global_pct,
+            area_km2: e.area_km2,
+            density_km2: e.density_km2,
+            mean_age: e.mean_age,
+            age_dens: e.area_km2 > 0 ? bPop / e.area_km2 : 0,
+            age_gpct: globalBracketPop > 0 ? (bPop / globalBracketPop) * 100 : 0,
+            top_name: ov ? `${ov.top_name || "—"} / ${ov.top_surname || "—"}` : "Not in INE API",
+            electoral: ov ? (ov.electoral_summary || "—") : "Not in INE API"
+          };
+        });
+
+        if (!isZones && state.zoneFilter) {
+          rows = rows.filter(r => r.zone === state.zoneFilter);
+        }
+        if (state.tableSearch.trim()) {
+          const q = state.tableSearch.trim().toLowerCase();
+          rows = rows.filter(r => r.name.toLowerCase().includes(q) || String(r.zone).toLowerCase().includes(q));
+        }
+
+        rows.sort((a, b) => {
+          const va = a[state.sortCol], vb = b[state.sortCol];
+          if (typeof va === "string") return va.localeCompare(vb) * state.sortDir;
+          return (va - vb) * state.sortDir;
+        });
+
+        tbody.innerHTML = rows.map(r => {
+          const sel = (isZones && state.selectedType === "zone" && state.selectedId === r.id) ||
+                      (!isZones && state.selectedType === "town" && state.selectedId === r.id);
+          return `
+            <tr class="${sel ? "selected-row" : ""}" data-rid="${r.id}">
+              <td><strong>${r.name}</strong></td>
+              <td>${r.zone}</td>
+              <td>${fmtInt(r.pop_2026)}</td>
+              <td>${fmtDec(r.global_pct, 2)}%</td>
+              <td>${fmtDec(r.area_km2, 2)}</td>
+              <td>${fmtDec(r.density_km2, 1)}</td>
+              <td>${fmtDec(r.mean_age, 2)}</td>
+              <td>${fmtDec(r.age_dens, 2)}</td>
+              <td>${fmtDec(r.age_gpct, 2)}%</td>
+              <td style="color:var(--muted)">${r.top_name}</td>
+              <td style="color:var(--muted)">${r.electoral}</td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll("tr").forEach(tr => {
+          tr.addEventListener("click", () => {
+            selectEntity(isZones ? "zone" : "town", tr.getAttribute("data-rid"));
+          });
+        });
+      }
+
+      function renderFooter() {
+        document.getElementById("sources-footer").innerHTML = `
+          <h3>Official INE Data Sources &amp; Attribution</h3>
+          <ul>
+            ${DATA.meta.sources.map(s => `
+              <li>
+                <strong>INE Operation ${s.op_id} (${s.op_name})</strong> — Table ${s.id}: <em>${s.table_name}</em>
+                | Period: <strong>${s.period}</strong> | Filters: <code>${s.filters}</code>
+                | <a href="${s.url}" target="_blank" rel="noopener">Official INE Table (${s.url})</a>
+              </li>
+            `).join("")}
+            <li>
+              <strong>Unavailable in INE JSON API:</strong>
+              <code>TNOM</code> (Op 16, First Names), <code>APEL</code> (Op 49, Surnames), and <code>ELEC</code> (Op 489, Electoral Processes) currently return no published tables in the INE JSON API; <code>OCE</code> (Op 490, Table 80107) only records total voter census counts/opt-outs (no party choice or age breakdown) and returned empty data for <code>nult=1</code>.
+            </li>
+            <li>
+              <strong>Municipal Boundaries Geometry:</strong> Mallorca 53-municipality GeoJSON polygons (<code>enmiquelangel/geojsonsillesbalears</code>); polygon area (km²) and densities computed geodesically on WGS84.
+            </li>
+          </ul>
+        `;
+      }
+
+      function wireEvents() {
+        document.getElementById("btn-reset-global").addEventListener("click", () => selectEntity("global", null));
+
+        document.querySelectorAll("#granularity-toggle button").forEach(b => {
+          b.addEventListener("click", () => {
+            state.granularity = b.getAttribute("data-mode");
+            document.querySelectorAll("#granularity-toggle button").forEach(x => x.classList.toggle("active", x === b));
+            renderMapColors();
+          });
+        });
+
+        document.getElementById("metric-select").addEventListener("change", (e) => {
+          state.metric = e.target.value;
+          renderMapColors();
+        });
+
+        document.getElementById("age-bracket-select").addEventListener("change", (e) => {
+          state.ageKey = e.target.value;
+          renderMapColors();
+          renderTable();
+        });
+
+        document.getElementById("overlay-select").addEventListener("change", (e) => {
+          state.overlayMode = e.target.value;
+          renderIslandOverlays();
+        });
+
+        document.getElementById("town-search").addEventListener("change", (e) => {
+          const q = e.target.value.trim().toLowerCase();
+          const t = Object.values(TOWNS).find(x => x.name.toLowerCase() === q);
+          if (t) selectEntity("town", t.id);
+        });
+
+        document.querySelectorAll(".tab-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const tab = btn.getAttribute("data-tab");
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
+          });
+        });
+
+        document.querySelectorAll("#table-mode-toggle button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.tableMode = btn.getAttribute("data-tmode");
+            document.querySelectorAll("#table-mode-toggle button").forEach(b => b.classList.toggle("active", b === btn));
+            document.getElementById("zone-filter").style.display = state.tableMode === "towns" ? "inline-block" : "none";
+            renderTable();
+          });
+        });
+
+        document.getElementById("zone-filter").addEventListener("change", (e) => {
+          state.zoneFilter = e.target.value;
+          renderTable();
+        });
+        document.getElementById("table-search").addEventListener("input", (e) => {
+          state.tableSearch = e.target.value;
+          renderTable();
+        });
+
+        // Pan & Zoom
+        const svg = document.getElementById("mallorca-svg");
+        let dragging = false, startX = 0, startY = 0;
+        svg.addEventListener("mousedown", (e) => { dragging = true; startX = e.clientX; startY = e.clientY; });
+        window.addEventListener("mouseup", () => { dragging = false; });
+        window.addEventListener("mousemove", (e) => {
+          if (!dragging) return;
+          state.panX += (e.clientX - startX);
+          state.panY += (e.clientY - startY);
+          startX = e.clientX; startY = e.clientY;
+          applyTransform();
+        });
+        svg.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+          const nextZoom = Math.max(0.8, Math.min(8, state.zoom * factor));
+          const rect = svg.getBoundingClientRect();
+          const mx = (e.clientX - rect.left) * (SVG_W / rect.width);
+          const my = (e.clientY - rect.top) * (SVG_H / rect.height);
+          state.panX = mx - (mx - state.panX) * (nextZoom / state.zoom);
+          state.panY = my - (my - state.panY) * (nextZoom / state.zoom);
+          state.zoom = nextZoom;
+          applyTransform();
+          renderIslandOverlays();
+        }, { passive: false });
+
+        document.getElementById("zoom-in").addEventListener("click", () => {
+          state.zoom = Math.min(8, state.zoom * 1.25);
+          applyTransform();
+          renderIslandOverlays();
+        });
+        document.getElementById("zoom-out").addEventListener("click", () => {
+          state.zoom = Math.max(0.8, state.zoom / 1.25);
+          applyTransform();
+          renderIslandOverlays();
+        });
+        document.getElementById("zoom-reset").addEventListener("click", () => {
+          state.zoom = 1; state.panX = 0; state.panY = 0;
+          applyTransform();
+          renderIslandOverlays();
+        });
+      }
+
+      initSelectors();
+      buildSVGMap();
+      wireEvents();
+      renderMapColors();
+      renderOverviewTab();
+      renderZonesTab();
+      renderNamesElectoralTab();
+      renderTable();
+      renderFooter();
+    })();
+  </script>
+</body>
+</html>
