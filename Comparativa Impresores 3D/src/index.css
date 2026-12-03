@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-slate-850: #141c2f;
+  --color-slate-925: #0c1220;
+  --color-slate-950: #070b14;
+}
+
+body {
+  background: #070b14;
+  color: #e2e8f0;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c1220;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+input[type="range"] {
+  accent-color: #10b981;
+  cursor: pointer;
+}
+
+.studio-bg {
+  background: radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.14) 0%, rgba(15, 23, 42, 0.92) 72%);
+}
+
+.printer-img {
+  transition: transform 0.35s ease, opacity 0.3s ease;
+}
+
+.printer-card:hover .printer-img {
+  transform: scale(1.05);
+}

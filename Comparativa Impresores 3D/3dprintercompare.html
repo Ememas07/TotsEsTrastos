@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explorador FDM 2026 (&lt;1.000 € · ES / CA / EN)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: { slate: { 850: '#141c2f', 925: '#0c1220', 950: '#070b14' } }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: #070b14; color: #e2e8f0; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0c1220; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    input[type="range"] { accent-color: #10b981; cursor: pointer; }
+    .studio-bg { background: radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.14) 0%, rgba(15, 23, 42, 0.92) 72%); }
+    .printer-img { transition: transform 0.35s ease, opacity 0.3s ease; }
+    .printer-card:hover .printer-img { transform: scale(1.05); }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+<!-- Cabecera -->
+<header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+  <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-emerald-900/30">
+        <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/>
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">
+            <span data-i18n="appTitle">Explorador FDM</span> <span class="text-emerald-400">2026</span>
+          </h1>
+          <span data-i18n="regionBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">España / UE · Dic 2026</span>
+        </div>
+        <p class="text-xs text-slate-400">
+          <span id="total-header-count">27</span> <span data-i18n="appSubtitle">impresoras FDM verificadas · Fotos, tiendas oficiales UE y distribuidores en España</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- Selector ES / CA / EN -->
+      <div class="flex items-center gap-0.5 bg-slate-900 p-1 rounded-xl border border-slate-800" role="group" aria-label="Language">
+        <button onclick="setLang('es')" id="lang-es" class="lang-btn px-2.5 py-1 text-[11px] font-bold rounded-lg transition">ES</button>
+        <button onclick="setLang('ca')" id="lang-ca" class="lang-btn px-2.5 py-1 text-[11px] font-bold rounded-lg transition">CA</button>
+        <button onclick="setLang('en')" id="lang-en" class="lang-btn px-2.5 py-1 text-[11px] font-bold rounded-lg transition">EN</button>
+      </div>
+
+      <!-- Pestañas -->
+      <nav class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+        <button onclick="setTab('catalog')" id="tab-catalog" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition"><span data-i18n="tabCatalog">Impresoras</span> (<span id="match-count">27</span>)</button>
+        <button onclick="setTab('map')" id="tab-map" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition" data-i18n="tabMap">Mapa</button>
+        <button onclick="setTab('compare')" id="tab-compare" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition"><span data-i18n="tabCompare">Comparar</span> (<span id="compare-count-tab">0</span>)</button>
+        <button onclick="setTab('study')" id="tab-study" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition" data-i18n="tabStudy">Estudio y Tiendas</button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Layout Principal -->
+<div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-5 flex flex-col lg:flex-row gap-6">
+
+  <!-- Barra Lateral de Filtros -->
+  <aside id="sidebar" class="w-full lg:w-80 shrink-0 space-y-4">
+    <div class="bg-slate-925 border border-slate-800/90 rounded-2xl p-4 space-y-5 sticky top-20 max-h-[calc(100vh-6.5rem)] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h2 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
+          <span data-i18n="filtersTitle">Filtros Técnicos</span>
+        </h2>
+        <button onclick="resetFilters()" class="text-xs text-cyan-400 hover:text-cyan-300 font-medium" data-i18n="resetBtn">Reiniciar</button>
+      </div>
+
+      <div>
+        <input id="f-search" type="text" oninput="applyFilters()"
+          class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+      </div>
+
+      <!-- Presupuesto -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-semibold text-slate-300" data-i18n="maxBudget">Presupuesto Máx. (IVA incl.)</label>
+          <span id="val-price" class="text-sm font-bold text-emerald-400">1.000 €</span>
+        </div>
+        <input id="f-price" type="range" min="150" max="1250" step="10" value="1000" oninput="applyFilters()" class="w-full" />
+        <div class="grid grid-cols-4 gap-1.5">
+          <button onclick="setPrice(300)" class="px-2 py-1 text-[11px] rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-slate-300">≤300€</button>
+          <button onclick="setPrice(500)" class="px-2 py-1 text-[11px] rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-slate-300">≤500€</button>
+          <button onclick="setPrice(1000)" class="px-2 py-1 text-[11px] rounded-lg bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 text-emerald-300">≤1.000€</button>
+          <button onclick="setPrice(1250)" class="px-2 py-1 text-[11px] rounded-lg bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-300" data-i18n="stretchBtn">+1.000€</button>
+        </div>
+        <label class="flex items-center justify-between gap-2 pt-1 cursor-pointer bg-slate-900/70 p-2.5 rounded-xl border border-slate-800">
+          <div>
+            <span class="text-xs font-semibold text-white block" data-i18n="useComboTitle">Usar Precio Combo Multicolor</span>
+            <span class="text-[10px] text-slate-400" data-i18n="useComboSub">Filtra por AMS / ACE / CFS / CANVAS</span>
+          </div>
+          <input id="f-use-combo" type="checkbox" onchange="applyFilters()" class="w-4 h-4 accent-emerald-500 rounded" />
+        </label>
+      </div>
+
+      <!-- Volumen -->
+      <div class="space-y-3 border-t border-slate-800 pt-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-300" data-i18n="minVolume">Volumen Mínimo</span>
+          <div class="flex gap-1">
+            <button onclick="setVol(120,120)" class="px-1.5 py-0.5 text-[10px] rounded bg-slate-900 border border-slate-700 text-slate-400 hover:text-white" data-i18n="anyShort">Todos</button>
+            <button onclick="setVol(250,250)" class="px-1.5 py-0.5 text-[10px] rounded bg-slate-900 border border-slate-700 text-slate-400 hover:text-white">250³</button>
+            <button onclick="setVol(300,300)" class="px-1.5 py-0.5 text-[10px] rounded bg-slate-900 border border-slate-700 text-slate-400 hover:text-white">300³+</button>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] text-slate-400 mb-1"><span data-i18n="minXY">Base mínima X / Y</span><span id="val-xy" class="text-white font-semibold">120 mm</span></div>
+          <input id="f-xy" type="range" min="120" max="420" step="10" value="120" oninput="applyFilters()" class="w-full" />
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] text-slate-400 mb-1"><span data-i18n="minZ">Altura mínima Z</span><span id="val-z" class="text-white font-semibold">120 mm</span></div>
+          <input id="f-z" type="range" min="120" max="450" step="10" value="120" oninput="applyFilters()" class="w-full" />
+        </div>
+      </div>
+
+      <!-- Temperatura -->
+      <div class="space-y-2 border-t border-slate-800 pt-3">
+        <div class="flex justify-between text-xs">
+          <span class="font-semibold text-slate-300" data-i18n="minNozzle">Temp. Mín. Boquilla</span>
+          <span id="val-temp" class="text-orange-400 font-bold">250°C+</span>
+        </div>
+        <input id="f-temp" type="range" min="250" max="350" step="10" value="250" oninput="applyFilters()" class="w-full" />
+      </div>
+
+      <!-- Materiales -->
+      <div class="space-y-2 border-t border-slate-800 pt-3">
+        <span class="text-xs font-semibold text-slate-300 block" data-i18n="reqMaterials">Materiales Requeridos</span>
+        <div id="mat-filters" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Desplegables -->
+      <div class="grid grid-cols-1 gap-2.5 border-t border-slate-800 pt-3">
+        <div>
+          <label class="text-[11px] font-semibold text-slate-400 block mb-1" data-i18n="kinLabel">Cinemática</label>
+          <select id="f-kin" onchange="applyFilters()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+            <option value="all" data-i18n="kinAll">Todas las cinemáticas</option>
+            <option value="CoreXY">CoreXY</option>
+            <option value="Bedslinger" data-i18n="kinBed">Cartesiana (Cama móvil)</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-[11px] font-semibold text-slate-400 block mb-1" data-i18n="encLabel">Cerramiento y Cámara</label>
+          <select id="f-enc" onchange="applyFilters()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+            <option value="all" data-i18n="encAll">Cualquier cerramiento</option>
+            <option value="active" data-i18n="encActive">Cámara calefactada activa (55–65°C)</option>
+            <option value="enclosed" data-i18n="encEnclosed">Cerrada (Pasiva o Activa)</option>
+            <option value="open" data-i18n="encOpen">Chasis abierto</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-[11px] font-semibold text-slate-400 block mb-1" data-i18n="mmLabel">Sistema Multimaterial</label>
+          <select id="f-mm" onchange="applyFilters()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+            <option value="all" data-i18n="mmAll">Cualquiera</option>
+            <option value="toolchanger" data-i18n="mmTool">Multicabezal / Doble boquilla</option>
+            <option value="mmu" data-i18n="mmMmu">MMU de purga (AMS / ACE / CFS / CANVAS)</option>
+            <option value="single" data-i18n="mmSingle">Solo un extrusor</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-[11px] font-semibold text-slate-400 block mb-1" data-i18n="fwLabel">Firmware y Ecosistema</label>
+          <select id="f-fw" onchange="applyFilters()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+            <option value="all" data-i18n="fwAll">Cualquier firmware</option>
+            <option value="open" data-i18n="fwOpen">Klipper Abierto / Open Source</option>
+            <option value="semi" data-i18n="fwSemi">Semiabierto / Klipper rooteable</option>
+            <option value="closed" data-i18n="fwClosed">Ecosistema cerrado</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-[11px] font-semibold text-slate-400 block mb-1" data-i18n="buildLabel">Formato de Montaje</label>
+          <select id="f-build" onchange="applyFilters()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+            <option value="all" data-i18n="buildAll">Montadas y Kits DIY</option>
+            <option value="ready" data-i18n="buildReady">Lista para imprimir</option>
+            <option value="kit" data-i18n="buildKit">Kit DIY / Semimontada</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 pt-3 flex items-center justify-between text-[11px] text-slate-400">
+        <span id="photo-status" data-i18n="photoActive">Fotos oficiales activas</span>
+        <button onclick="clearPhotoCache()" class="text-cyan-400 hover:underline" data-i18n="reloadPhotos">Recargar fotos</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Contenido Principal -->
+  <main class="flex-1 min-w-0">
+
+    <!-- PESTAÑA 1: CATÁLOGO -->
+    <section id="view-catalog" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-925 border border-slate-800/80 rounded-2xl px-4 py-3">
+        <div class="text-xs sm:text-sm text-slate-300">
+          <span data-i18n="showingPrefix">Mostrando</span> <strong id="shown-count" class="text-white">27</strong> <span data-i18n="showingMid">de</span> <span id="total-shown-count">27</span> <span data-i18n="showingSuffix">impresoras en España/UE</span>
+          <span id="combo-mode-pill" class="hidden ml-2 px-2 py-0.5 text-[11px] rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30" data-i18n="comboPill">Precios Combo Multicolor</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="text-xs text-slate-400" data-i18n="sortLabel">Ordenar:</label>
+          <select id="f-sort" onchange="applyFilters()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+            <option value="price-asc" data-i18n="sortPriceAsc">Precio: menor a mayor</option>
+            <option value="price-desc" data-i18n="sortPriceDesc">Precio: mayor a menor</option>
+            <option value="vol-desc" data-i18n="sortVolDesc">Volumen: más grande</option>
+            <option value="temp-desc" data-i18n="sortTempDesc">Mayor temp. boquilla</option>
+            <option value="speed-desc" data-i18n="sortSpeedDesc">Mayor velocidad</option>
+          </select>
+        </div>
+      </div>
+      <div id="printer-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- PESTAÑA 2: MAPA -->
+    <section id="view-map" class="hidden space-y-4">
+      <div class="bg-slate-925 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-white" data-i18n="mapTitle">Mapa Interactivo del Mercado FDM 2026 (UE)</h2>
+            <p class="text-xs text-slate-400" data-i18n="mapSub">Haz clic en cualquier nodo para abrir foto oficial, ficha técnica y tiendas ES/UE.</p>
+          </div>
+          <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800 text-xs">
+            <button onclick="setMapAxis('vol')" id="map-btn-vol" class="px-3 py-1.5 rounded-lg font-semibold bg-emerald-500 text-slate-950" data-i18n="mapBtnVol">Precio vs. Volumen (L)</button>
+            <button onclick="setMapAxis('temp')" id="map-btn-temp" class="px-3 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-white" data-i18n="mapBtnTemp">Precio vs. Boquilla (°C)</button>
+          </div>
+        </div>
+        <div class="relative w-full overflow-x-auto bg-slate-950 rounded-xl border border-slate-800 p-2">
+          <svg id="market-svg" viewBox="0 0 920 480" class="w-full min-w-[680px] h-auto"></svg>
+          <div id="map-tooltip" class="hidden pointer-events-none absolute z-30 bg-slate-900/95 border border-slate-700 rounded-xl p-3 shadow-2xl text-xs max-w-xs"></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-xs text-slate-400">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span> <span data-i18n="legCoreEnclosed">CoreXY Cerrada</span></span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-orange-400 inline-block"></span> <span data-i18n="legActive">Cámara Activa / Alta Temp.</span></span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-purple-400 inline-block"></span> <span data-i18n="legTool">Multicabezal / Doble Boquilla</span></span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span> <span data-i18n="legOpen">CoreXY Abierta / Cartesiana</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: COMPARAR -->
+    <section id="view-compare" class="hidden space-y-4">
+      <div class="bg-slate-925 border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-white" data-i18n="compareTitle">Matriz Comparativa Técnica (Hasta 4)</h2>
+            <p class="text-xs text-slate-400" data-i18n="compareSub">Los valores ganadores se resaltan en verde esmeralda. Incluye enlaces oficiales UE y tiendas en España.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="loadPreset(['bambu-p2s','elegoo-cc2','creality-k2','anycubic-s1'])" class="px-2.5 py-1.5 text-xs rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-300" data-i18n="preset1">CoreXY 350–600 €</button>
+            <button onclick="loadPreset(['snapmaker-u1','bambu-x2d','bambu-p2s','prusa-core-one-kit'])" class="px-2.5 py-1.5 text-xs rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-purple-300" data-i18n="preset2">Baja Purga y Tope Gama</button>
+            <button onclick="loadPreset(['qidi-q2','qidi-q1-pro','anycubic-s1-max','prusa-core-one-kit'])" class="px-2.5 py-1.5 text-xs rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-orange-300" data-i18n="preset3">Ingeniería (ABS/PA-CF)</button>
+            <button onclick="loadPreset(['sovol-sv08','anycubic-k3-max-v2','creality-k2-plus','elegoo-n4-max'])" class="px-2.5 py-1.5 text-xs rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-emerald-300" data-i18n="preset4">Gran Formato 350mm+</button>
+            <button onclick="clearCompare()" class="px-2.5 py-1.5 text-xs rounded-lg bg-rose-950/50 hover:bg-rose-900/60 border border-rose-800/60 text-rose-300" data-i18n="clearBtn">Limpiar</button>
+          </div>
+        </div>
+        <div id="compare-container" class="overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 4: ESTUDIO Y TIENDAS -->
+    <section id="view-study" class="hidden space-y-5">
+      <div class="bg-slate-925 border border-slate-800 rounded-2xl p-6 space-y-6">
+        <div id="study-narrative"></div>
+        <div class="space-y-3 pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">ES</span>
+              <span data-i18n="esDirTitle">Distribuidores Locales y Fabricantes Españoles de Filamento</span>
+            </h3>
+            <span class="text-xs text-slate-400" data-i18n="esDirSub">Envío nacional · Garantía legal 3 años ES</span>
+          </div>
+          <div id="es-store-directory" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+        </div>
+        <div class="space-y-3 pt-3 border-t border-slate-800">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">EU</span>
+            <span data-i18n="euDirTitle">Tiendas Oficiales de Fabricantes (Almacén Europeo, sin aduanas)</span>
+          </h3>
+          <div id="store-directory" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Barra Comparador -->
+<div id="compare-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-slate-900/95 backdrop-blur-md border border-emerald-500/40 rounded-2xl px-4 py-2.5 shadow-2xl flex items-center gap-3 max-w-[95vw]">
+  <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider shrink-0" data-i18n="barCompare">Comparar:</span>
+  <div id="compare-pills" class="flex items-center gap-2 overflow-x-auto"></div>
+  <button onclick="setTab('compare')" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shrink-0" data-i18n="openMatrix">Abrir Matriz</button>
+</div>
+
+<!-- Modal Ficha -->
+<div id="detail-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal()">
+  <div class="bg-slate-925 border border-slate-700/80 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+const ORCA = "https://raw.githubusercontent.com/SoftFever/OrcaSlicer/main/resources/profiles/";
+
+// ============================================================================
+// DICCIONARIO TRILINGÜE (ES / CA / EN)
+// ============================================================================
+const I18N = {
+  es: {
+    pageTitle: "Explorador FDM 2026 (<1.000 € · España / UE)",
+    appTitle: "Explorador FDM",
+    regionBadge: "España / UE · Dic 2026",
+    appSubtitle: "impresoras FDM verificadas · Fotos, tiendas oficiales UE y distribuidores en España",
+    tabCatalog: "Impresoras", tabMap: "Mapa", tabCompare: "Comparar", tabStudy: "Estudio y Tiendas",
+    filtersTitle: "Filtros Técnicos", resetBtn: "Reiniciar",
+    searchPlaceholder: "Buscar modelo, marca, Klipper, cabezales...",
+    maxBudget: "Presupuesto Máx. (IVA incl.)", stretchBtn: "+1.000€",
+    useComboTitle: "Usar Precio Combo Multicolor", useComboSub: "Filtra por AMS / ACE / CFS / CANVAS",
+    minVolume: "Volumen Mínimo", anyShort: "Todos", minXY: "Base mínima X / Y", minZ: "Altura mínima Z",
+    minNozzle: "Temp. Mín. Boquilla", reqMaterials: "Materiales Requeridos",
+    kinLabel: "Cinemática", kinAll: "Todas las cinemáticas", kinBed: "Cartesiana (Cama móvil)",
+    encLabel: "Cerramiento y Cámara", encAll: "Cualquier cerramiento", encActive: "Cámara calefactada activa (55–65°C)",
+    encEnclosed: "Cerrada (Pasiva o Activa)", encOpen: "Chasis abierto",
+    mmLabel: "Sistema Multimaterial", mmAll: "Cualquiera", mmTool: "Multicabezal / Doble boquilla",
+    mmMmu: "MMU de purga (AMS / ACE / CFS / CANVAS)", mmSingle: "Solo un extrusor",
+    fwLabel: "Firmware y Ecosistema", fwAll: "Cualquier firmware", fwOpen: "Klipper Abierto / Open Source",
+    fwSemi: "Semiabierto / Klipper rooteable", fwClosed: "Ecosistema cerrado",
+    buildLabel: "Formato de Montaje", buildAll: "Montadas y Kits DIY", buildReady: "Lista para imprimir", buildKit: "Kit DIY / Semimontada",
+    photoActive: "Fotos oficiales activas", photoReloading: "Recargando fotos oficiales...", photoSynced: "Fotos oficiales sincronizadas", reloadPhotos: "Recargar fotos",
+    showingPrefix: "Mostrando", showingMid: "de", showingSuffix: "impresoras en España/UE", comboPill: "Precios Combo Multicolor",
+    sortLabel: "Ordenar:", sortPriceAsc: "Precio: menor a mayor", sortPriceDesc: "Precio: mayor a menor",
+    sortVolDesc: "Volumen: más grande", sortTempDesc: "Mayor temp. boquilla", sortSpeedDesc: "Mayor velocidad",
+    noMatchTitle: "Ninguna impresora cumple todos los filtros activos.",
+    noMatchSub: "Prueba a subir el presupuesto (o activar +1.000 €) o desmarcar algún material.",
+    badgeActiveChamber: "Cámara Activa", badgeEnclosed: "Cerrada", badgeOpen: "Abierta",
+    badgeToolchanger: "Multicabezal / Dual", badgeMulticolor: "Multicolor",
+    lblComboPrice: "Combo UE", lblBasePrice: "Base UE", lblVol: "Volumen", lblNozzleBed: "Boquilla / Cama", lblBed: "Cama", lblFw: "Firmware",
+    fwValOpen: "Abierto", fwValSemi: "Semiabierto", fwValClosed: "Cerrado",
+    kinCoreXY: "CoreXY", kinBedslinger: "Cartesiana", kinBedslingerFull: "Cartesiana (Cama móvil)",
+    btnOfficialEu: "Oficial UE ↗", btnComboKit: "Combo / Kit ↗", btnFilaments: "Filamentos ↗",
+    btnOfficialMats: "Materiales oficiales ↗", btnSpecs: "Ficha", btnAdded: "✓ En lista", btnAddCompare: "+ Comparar",
+    modalOfficialTitle: "Tienda Oficial UE y Ecosistema del Fabricante",
+    modalBuyEu: "Comprar Oficial UE ↗", modalBuyCombo: "Ver Combo / Mejora ↗", modalBuyBundles: "Packs Oficiales ↗", modalParts: "Filamentos y Repuestos ↗",
+    modalEsTitle: "Buscar en Distribuidores Locales en España", modalEsSub: "Garantía legal 3 años ES · Envío nacional",
+    modalVol: "Volumen útil", modalChamber: "Cámara", modalSpeed: "Velocidad / Accel",
+    modalMats: "Materiales Soportados", modalPros: "Puntos Fuertes", modalCons: "Puntos a Vigilar",
+    chamberActive: "Activa", chamberPassive: "Pasiva", chamberOpen: "Chasis abierto",
+    mapTitle: "Mapa Interactivo del Mercado FDM 2026 (UE)", mapSub: "Haz clic en cualquier nodo para abrir foto oficial, ficha técnica y tiendas ES/UE.",
+    mapBtnVol: "Precio vs. Volumen (L)", mapBtnTemp: "Precio vs. Boquilla (°C)",
+    mapXAxis: "Precio UE (€ IVA incl.)", mapYVol: "Volumen de Impresión (Litros)", mapYTemp: "Temperatura Máx. Boquilla (°C)",
+    mapCap: "Límite 1.000 €", mapTipCta: "Clic para foto, ficha y tiendas ES/UE →",
+    legCoreEnclosed: "CoreXY Cerrada", legActive: "Cámara Activa / Alta Temp.", legTool: "Multicabezal / Doble Boquilla", legOpen: "CoreXY Abierta / Cartesiana",
+    compareTitle: "Matriz Comparativa Técnica (Hasta 4)", compareSub: "Los valores ganadores se resaltan en verde esmeralda. Incluye enlaces oficiales UE y tiendas en España.",
+    preset1: "CoreXY 350–600 €", preset2: "Baja Purga y Tope Gama", preset3: "Ingeniería (ABS/PA-CF)", preset4: "Gran Formato 350mm+", clearBtn: "Limpiar",
+    compareEmpty: "Selecciona hasta 4 impresoras con + Comparar en el catálogo, o pulsa una comparativa rápida.",
+    compareMaxAlert: "La comparativa admite hasta 4 impresoras. Quita una primero.",
+    specCol: "Especificación", rowBase: "Precio Base UE", rowCombo: "Combo Multicolor / Kit", rowVol: "Volumen de Impresión",
+    rowKin: "Cinemática", rowEnc: "Cerramiento y Cámara", rowTemp: "Boquilla / Cama Máx.", rowSpeed: "Velocidad / Acel.",
+    rowMm: "Multimaterial", rowFw: "Apertura Firmware", rowMats: "Materiales", notAvail: "No disponible",
+    mmValTool: "Multicabezal / Dual", mmValMmu: "MMU de purga", mmValSingle: "Un extrusor",
+    barCompare: "Comparar:", openMatrix: "Abrir Matriz",
+    esDirTitle: "Distribuidores Locales y Fabricantes Españoles de Filamento", esDirSub: "Envío nacional · Garantía legal 3 años ES",
+    euDirTitle: "Tiendas Oficiales de Fabricantes (Almacén Europeo, sin aduanas)",
+    dirCatalog: "Catálogo 3D ↗", dirWeb: "Web Oficial ↗", dirPrintersCombos: "Impresoras y Combos ↗", dirSpares: "Repuestos / Kits ↗"
+  },
+  ca: {
+    pageTitle: "Explorador FDM 2026 (<1.000 € · Espanya / UE)",
+    appTitle: "Explorador FDM",
+    regionBadge: "Espanya / UE · Des 2026",
+    appSubtitle: "impressores FDM verificades · Fotos, botigues oficials UE i distribuïdors a Espanya",
+    tabCatalog: "Impressores", tabMap: "Mapa", tabCompare: "Comparar", tabStudy: "Estudi i Botigues",
+    filtersTitle: "Filtres Tècnics", resetBtn: "Reiniciar",
+    searchPlaceholder: "Cercar model, marca, Klipper, capçals...",
+    maxBudget: "Pressupost Màx. (IVA incl.)", stretchBtn: "+1.000€",
+    useComboTitle: "Usar Preu Combo Multicolor", useComboSub: "Filtra per AMS / ACE / CFS / CANVAS",
+    minVolume: "Volum Mínim", anyShort: "Tots", minXY: "Base mínima X / Y", minZ: "Alçada mínima Z",
+    minNozzle: "Temp. Mín. Broquet", reqMaterials: "Materials Requerits",
+    kinLabel: "Cinemàtica", kinAll: "Totes les cinemàtiques", kinBed: "Cartesiana (Llit mòbil)",
+    encLabel: "Tancament i Cambra", encAll: "Qualsevol tancament", encActive: "Cambra calefactada activa (55–65°C)",
+    encEnclosed: "Tancada (Passiva o Activa)", encOpen: "Xassís obert",
+    mmLabel: "Sistema Multimaterial", mmAll: "Qualsevol", mmTool: "Multicapçal / Doble broquet",
+    mmMmu: "MMU de purga (AMS / ACE / CFS / CANVAS)", mmSingle: "Només un extrusor",
+    fwLabel: "Firmware i Ecosistema", fwAll: "Qualsevol firmware", fwOpen: "Klipper Obert / Codi Obert",
+    fwSemi: "Semiobert / Klipper rootejable", fwClosed: "Ecosistema tancat",
+    buildLabel: "Format de Muntatge", buildAll: "Muntades i Kits DIY", buildReady: "Llista per imprimir", buildKit: "Kit DIY / Semimuntada",
+    photoActive: "Fotos oficials actives", photoReloading: "Recarregant fotos oficials...", photoSynced: "Fotos oficials sincronitzades", reloadPhotos: "Recarregar fotos",
+    showingPrefix: "Mostrant", showingMid: "de", showingSuffix: "impressores a Espanya/UE", comboPill: "Preus Combo Multicolor",
+    sortLabel: "Ordenar:", sortPriceAsc: "Preu: menor a major", sortPriceDesc: "Preu: major a menor",
+    sortVolDesc: "Volum: més gran", sortTempDesc: "Major temp. broquet", sortSpeedDesc: "Major velocitat",
+    noMatchTitle: "Cap impressora compleix tots els filtres actius.",
+    noMatchSub: "Prova d'apujar el pressupost (o activar +1.000 €) o desmarcar algun material.",
+    badgeActiveChamber: "Cambra Activa", badgeEnclosed: "Tancada", badgeOpen: "Oberta",
+    badgeToolchanger: "Multicapçal / Dual", badgeMulticolor: "Multicolor",
+    lblComboPrice: "Combo UE", lblBasePrice: "Base UE", lblVol: "Volum", lblNozzleBed: "Broquet / Llit", lblBed: "Llit", lblFw: "Firmware",
+    fwValOpen: "Obert", fwValSemi: "Semiobert", fwValClosed: "Tancat",
+    kinCoreXY: "CoreXY", kinBedslinger: "Cartesiana", kinBedslingerFull: "Cartesiana (Llit mòbil)",
+    btnOfficialEu: "Oficial UE ↗", btnComboKit: "Combo / Kit ↗", btnFilaments: "Filaments ↗",
+    btnOfficialMats: "Materials oficials ↗", btnSpecs: "Fitxa", btnAdded: "✓ A la llista", btnAddCompare: "+ Comparar",
+    modalOfficialTitle: "Botiga Oficial UE i Ecosistema del Fabricant",
+    modalBuyEu: "Comprar Oficial UE ↗", modalBuyCombo: "Veure Combo / Millora ↗", modalBuyBundles: "Packs Oficials ↗", modalParts: "Filaments i Recanvis ↗",
+    modalEsTitle: "Cercar a Distribuïdors Locals a Espanya", modalEsSub: "Garantia legal 3 anys ES · Enviament ràpid",
+    modalVol: "Volum útil", modalChamber: "Cambra", modalSpeed: "Velocitat / Accel",
+    modalMats: "Materials Compatibles", modalPros: "Punts Forts", modalCons: "Punts a Vigilar",
+    chamberActive: "Activa", chamberPassive: "Passiva", chamberOpen: "Xassís obert",
+    mapTitle: "Mapa Interactiu del Mercat FDM 2026 (UE)", mapSub: "Fes clic a qualsevol node per obrir foto oficial, fitxa tècnica i botigues ES/UE.",
+    mapBtnVol: "Preu vs. Volum (L)", mapBtnTemp: "Preu vs. Broquet (°C)",
+    mapXAxis: "Preu UE (€ IVA incl.)", mapYVol: "Volum d'Impressió (Litres)", mapYTemp: "Temperatura Màx. Broquet (°C)",
+    mapCap: "Límit 1.000 €", mapTipCta: "Clic per foto, fitxa i botigues ES/UE →",
+    legCoreEnclosed: "CoreXY Tancada", legActive: "Cambra Activa / Alta Temp.", legTool: "Multicapçal / Doble Broquet", legOpen: "CoreXY Oberta / Cartesiana",
+    compareTitle: "Matriu Comparativa Tècnica (Fins a 4)", compareSub: "Els valors guanyadors es ressalten en verd maragda. Inclou enllaços oficials UE i botigues a Espanya.",
+    preset1: "CoreXY 350–600 €", preset2: "Baixa Purga i Gamma Alta", preset3: "Enginyeria (ABS/PA-CF)", preset4: "Gran Format 350mm+", clearBtn: "Netejar",
+    compareEmpty: "Selecciona fins a 4 impressores amb + Comparar al catàleg, o tria una comparativa ràpida.",
+    compareMaxAlert: "La comparativa admet fins a 4 impressores. Treu-ne una primer.",
+    specCol: "Especificació", rowBase: "Preu Base UE", rowCombo: "Combo Multicolor / Kit", rowVol: "Volum d'Impressió",
+    rowKin: "Cinemàtica", rowEnc: "Tancament i Cambra", rowTemp: "Broquet / Llit Màx.", rowSpeed: "Velocitat / Accel.",
+    rowMm: "Multimaterial", rowFw: "Obertura Firmware", rowMats: "Materials", notAvail: "No disponible",
+    mmValTool: "Multicapçal / Dual", mmValMmu: "MMU de purga", mmValSingle: "Un extrusor",
+    barCompare: "Comparar:", openMatrix: "Obrir Matriu",
+    esDirTitle: "Distribuïdors Locals i Fabricants Espanyols de Filament", esDirSub: "Enviament estatal · Garantia legal 3 anys ES",
+    euDirTitle: "Botigues Oficials de Fabricants (Magatzem Europeu, sense duanes)",
+    dirCatalog: "Catàleg 3D ↗", dirWeb: "Web Oficial ↗", dirPrintersCombos: "Impressores i Combos ↗", dirSpares: "Recanvis / Kits ↗"
+  },
+  en: {
+    pageTitle: "FDM Market Explorer 2026 (<€1,000 · Spain / EU)",
+    appTitle: "FDM Market Explorer",
+    regionBadge: "Spain / EU · Dec 2026",
+    appSubtitle: "verified FDM printers · Live photos, official EU stores & Spanish local distributors",
+    tabCatalog: "Printers", tabMap: "Market Map", tabCompare: "Compare", tabStudy: "Study & Stores",
+    filtersTitle: "Enthusiast Filters", resetBtn: "Reset all",
+    searchPlaceholder: "Search model, brand, Klipper, toolchanger...",
+    maxBudget: "Max Budget (EU VAT incl.)", stretchBtn: "Stretch",
+    useComboTitle: "Use Multicolor Combo Price", useComboSub: "Uses AMS / ACE / CFS / CANVAS pricing",
+    minVolume: "Minimum Build Volume", anyShort: "Any", minXY: "Min X / Y Footprint", minZ: "Min Z Height",
+    minNozzle: "Min Nozzle Temp", reqMaterials: "Required Materials",
+    kinLabel: "Kinematics", kinAll: "All Kinematics", kinBed: "Bedslinger (Cartesian)",
+    encLabel: "Enclosure & Chamber", encAll: "Any Enclosure", encActive: "Active Heated Chamber (55–65°C)",
+    encEnclosed: "Fully Enclosed (Passive or Active)", encOpen: "Open Frame",
+    mmLabel: "Multi-Material System", mmAll: "Any", mmTool: "Toolchanger / Dual-Nozzle",
+    mmMmu: "Purge MMU (AMS / ACE / CFS / CANVAS)", mmSingle: "Single Extruder Only",
+    fwLabel: "Firmware & Ecosystem", fwAll: "Any Firmware", fwOpen: "Open Klipper / Open Source",
+    fwSemi: "Semi-Open / Rootable Klipper", fwClosed: "Closed Ecosystem",
+    buildLabel: "Build Type", buildAll: "Ready & DIY Kits", buildReady: "Pre-Assembled / Ready", buildKit: "DIY Kit / Semi-Assembled",
+    photoActive: "Live official photos active", photoReloading: "Reloading official photos...", photoSynced: "Official store photos synced", reloadPhotos: "Refresh photos",
+    showingPrefix: "Showing", showingMid: "of", showingSuffix: "EU/Spain printers", comboPill: "Multicolor Combo Pricing",
+    sortLabel: "Sort:", sortPriceAsc: "Price: Low to High", sortPriceDesc: "Price: High to Low",
+    sortVolDesc: "Build Volume: Largest", sortTempDesc: "Max Nozzle Temp", sortSpeedDesc: "Max Speed",
+    noMatchTitle: "No printers match all active filters.",
+    noMatchSub: "Try raising the budget slider (or clicking Stretch) or clearing material filters.",
+    badgeActiveChamber: "Active Chamber", badgeEnclosed: "Enclosed", badgeOpen: "Open Frame",
+    badgeToolchanger: "Toolchanger / Dual", badgeMulticolor: "Multicolor",
+    lblComboPrice: "Combo EU", lblBasePrice: "Standalone EU", lblVol: "Volume", lblNozzleBed: "Nozzle / Bed", lblBed: "Bed", lblFw: "Firmware",
+    fwValOpen: "Open", fwValSemi: "Semi-Open", fwValClosed: "Closed",
+    kinCoreXY: "CoreXY", kinBedslinger: "Bedslinger", kinBedslingerFull: "Bedslinger (Cartesian)",
+    btnOfficialEu: "Official EU ↗", btnComboKit: "Combo / Kit ↗", btnFilaments: "Filaments ↗",
+    btnOfficialMats: "Official Materials ↗", btnSpecs: "Specs", btnAdded: "✓ Added", btnAddCompare: "+ Compare",
+    modalOfficialTitle: "Official EU Store & Manufacturer Ecosystem",
+    modalBuyEu: "Buy Official EU ↗", modalBuyCombo: "View Combo / Upgrade ↗", modalBuyBundles: "Official Bundles ↗", modalParts: "Filaments & Spares ↗",
+    modalEsTitle: "Search Spanish Local Distributors", modalEsSub: "3-year Spain statutory warranty · Fast local shipping",
+    modalVol: "Build Volume", modalChamber: "Chamber", modalSpeed: "Speed / Accel",
+    modalMats: "Supported Materials", modalPros: "Enthusiast Strengths", modalCons: "Trade-offs & Watchouts",
+    chamberActive: "Active", chamberPassive: "Passive", chamberOpen: "Open Frame",
+    mapTitle: "Interactive 2026 EU FDM Market Map", mapSub: "Click any printer node for official photo, specs, and EU/Spain purchasing links.",
+    mapBtnVol: "Price vs. Volume (L)", mapBtnTemp: "Price vs. Nozzle (°C)",
+    mapXAxis: "EU Price (€ VAT incl.)", mapYVol: "Build Volume (Liters)", mapYTemp: "Max Nozzle Temp (°C)",
+    mapCap: "€1,000 Cap", mapTipCta: "Click for photo, specs & ES/EU stores →",
+    legCoreEnclosed: "CoreXY Enclosed", legActive: "Active Chamber / High-Temp", legTool: "Toolchanger / Dual-Nozzle", legOpen: "Open CoreXY / Bedslinger",
+    compareTitle: "Enthusiast Side-by-Side Matrix (Up to 4)", compareSub: "Winning specs are highlighted in emerald green. Includes official EU & Spanish distributor links.",
+    preset1: "€350–€600 CoreXY", preset2: "Low-Waste & Flagships", preset3: "Engineering (ABS/PA-CF)", preset4: "Big-Volume 350mm+", clearBtn: "Clear",
+    compareEmpty: "Select up to 4 printers via + Compare on the catalog cards, or load a quick shootout above.",
+    compareMaxAlert: "Compare matrix holds up to 4 printers. Remove one first.",
+    specCol: "Specification", rowBase: "Standalone EU Price", rowCombo: "Multicolor Combo / Kit", rowVol: "Build Volume",
+    rowKin: "Kinematics", rowEnc: "Enclosure & Chamber", rowTemp: "Max Nozzle / Bed", rowSpeed: "Speed / Accel",
+    rowMm: "Multi-Material", rowFw: "Firmware Openness", rowMats: "Materials", notAvail: "N/A",
+    mmValTool: "Toolchanger / Dual", mmValMmu: "Purge MMU", mmValSingle: "Single Extruder",
+    barCompare: "Compare:", openMatrix: "Open Matrix",
+    esDirTitle: "Spanish Local Distributors & Domestic Filament Makers", esDirSub: "Domestic shipping · 3-year Spain warranty",
+    euDirTitle: "Official Brand EU Stores (EU Warehouse, no customs)",
+    dirCatalog: "3D Catalog ↗", dirWeb: "Official Site ↗", dirPrintersCombos: "Printers & Combos ↗", dirSpares: "Spares / Kits ↗"
+  }
+};
+
+const STUDY_COPY = {
+  es: {
+    eyebrow: "Análisis del Mercado Español y Europeo · Finales de 2026",
+    title: "Radiografía del Mercado FDM por Debajo de 1.000 €",
+    intro: "A cierre de 2026, el segmento entusiasta sub-1.000 € ha roto tres barreras clave: las CoreXY cerradas con boquilla endurecida de 300–350 °C arrancan en <strong>309–359 €</strong>, los sistemas multicabezal y de doble boquilla han bajado de 700 € (<strong>Snapmaker U1</strong> a 699 € y <strong>Bambu Lab X2D</strong> a 589 €), y la cámara calefactada activa a 65 °C con secador multicolor ya es estándar por debajo de 800 €.",
+    cards: [
+      { c: "text-emerald-400", t: "1. MMU de Purga vs. Multicabezal / Doble Boquilla", b: "Los cambiadores de una boquilla (AMS 2 Pro, ACE 2 Pro, CFS, CANVAS, QIDI Box) integran secado activo a 55–65 °C, pero siguen perdiendo tiempo y purga en cada cambio. La <strong>Snapmaker U1</strong> (4 cabezales, cambio en 5 s, ~85 % menos purga) y la <strong>Bambu X2D</strong> (589 €, doble boquilla) transforman las piezas funcionales con soportes solubles o mezclas rígido + TPU." },
+      { c: "text-orange-400", t: "2. Realidad de la Cámara Calefactada (ABS / ASA / PA-CF)", b: "Las cabinas pasivas (P1S, P2S, K1C, Centauri Carbon 2) rondan 40–48 °C con el calor de la cama: válidas para ABS mediano, pero limitadas en piezas grandes de Nylon/PC. La verdadera <strong>calefacción activa (55–65 °C)</strong> está sub-800 € en <strong>QIDI Q1 Pro</strong>, <strong>QIDI Q2</strong>, <strong>Anycubic Kobra S1 Max</strong> y <strong>Prusa CORE One+ Gen 2</strong>." },
+      { c: "text-cyan-400", t: "3. Klipper Abierto y Reparabilidad vs. Ecosistemas Cerrados", b: "Bambu Lab lidera en experiencia llave en mano, pero cierra firmware y nube. Quienes buscan Klipper puro, SSH/Mainsail y hardware reparable tienen hoy <strong>Sovol SV08</strong> (Voron 2.4), <strong>Sovol Zero</strong> (Voron V0.2), <strong>Formbot V0.2 Kit</strong>, <strong>QIDI Q2</strong> o <strong>Prusa CORE One+ Gen 2</strong> (chasis de acero y CAD abierto)." },
+      { c: "text-amber-400", t: "4. Comprar en España vs. Oficial UE (+ Tramo 1.049 €)", b: "Los distribuidores españoles (Impresoras3D.com, PcComponentes, 3DJake ES, Filament2Print) ofrecen <strong>garantía legal de 3 años en España</strong>, factura con IVA español y entrega en 24–48 h. Subiendo el filtro a 1.049 € aparecen <strong>Bambu H2S</strong>, <strong>QIDI Max4</strong> (390×390×340 mm) y <strong>Sovol SV08 Max</strong> (500³ mm)." }
+    ]
+  },
+  ca: {
+    eyebrow: "Anàlisi del Mercat Espanyol i Europeu · Finals de 2026",
+    title: "Radiografia del Mercat FDM per Sota de 1.000 €",
+    intro: "A finals de 2026, el segment entusiasta sub-1.000 € ha trencat tres barreres clau: les CoreXY tancades amb broquet endurit de 300–350 °C arrenquen a <strong>309–359 €</strong>, els sistemes multicapçal i de doble broquet han baixat dels 700 € (<strong>Snapmaker U1</strong> a 699 € i <strong>Bambu Lab X2D</strong> a 589 €), i la cambra calefactada activa a 65 °C amb assecador multicolor ja és habitual per sota dels 800 €.",
+    cards: [
+      { c: "text-emerald-400", t: "1. MMU de Purga vs. Multicapçal / Doble Broquet", b: "Els canviadors d'un sol broquet (AMS 2 Pro, ACE 2 Pro, CFS, CANVAS, QIDI Box) integren assecat actiu a 55–65 °C, però continuen perdent temps i material en cada purga. La <strong>Snapmaker U1</strong> (4 capçals, canvi en 5 s, ~85 % menys residu) i la <strong>Bambu X2D</strong> (589 €, doble broquet) canvien les regles per a suports solubles i mescles rígid + TPU." },
+      { c: "text-orange-400", t: "2. Realitat de la Cambra Calefactada (ABS / ASA / PA-CF)", b: "Les cabines passives (P1S, P2S, K1C, Centauri Carbon 2) assoleixen 40–48 °C amb l'escalfor del llit: útils per a ABS mitjà, però justes en peces grans de Niló o PC. La <strong>calefacció activa real (55–65 °C)</strong> ja és sota 800 € a <strong>QIDI Q1 Pro</strong>, <strong>QIDI Q2</strong>, <strong>Anycubic Kobra S1 Max</strong> i <strong>Prusa CORE One+ Gen 2</strong>." },
+      { c: "text-cyan-400", t: "3. Klipper Obert i Reparabilitat vs. Ecosistemes Tancats", b: "Bambu Lab marca el ritme en facilitat d'ús, però limita el firmware. Per a Klipper pur, accés SSH/Mainsail i maquinari reparable destaquen la <strong>Sovol SV08</strong> (Voron 2.4), <strong>Sovol Zero</strong> (Voron V0.2), <strong>Formbot V0.2 Kit</strong>, <strong>QIDI Q2</strong> o la <strong>Prusa CORE One+ Gen 2</strong> (xassís d'acer i CAD obert)." },
+      { c: "text-amber-400", t: "4. Comprar a Espanya vs. Oficial UE (+ Tram 1.049 €)", b: "Els distribuïdors locals (Impresoras3D.com, PcComponentes, 3DJake ES, Filament2Print) aporten <strong>garantia legal de 3 anys a Espanya</strong>, factura amb IVA desglossat i lliurament en 24–48 h. Si apuges el filtre a 1.049 €, desbloqueges la <strong>Bambu H2S</strong>, <strong>QIDI Max4</strong> (390×390×340 mm) i <strong>Sovol SV08 Max</strong> (500³ mm)." }
+    ]
+  },
+  en: {
+    eyebrow: "Late-2026 Spain & EU Enthusiast Analysis",
+    title: "State of the Sub-€1,000 FDM Market (Dec 2026)",
+    intro: "By late 2026, sub-€1,000 desktop FDM printing has crossed three thresholds: enclosed CoreXY printers with 300–350°C hardened hotends start at <strong>€309–€359</strong>, multi-toolhead & dual-nozzle hardware broke below €700 (<strong>Snapmaker U1</strong> at €699 and <strong>Bambu Lab X2D</strong> at €589), and 65°C active chamber heating with drying multicolor boxes is mainstream under €800.",
+    cards: [
+      { c: "text-emerald-400", t: "1. Purge-Chute MMUs vs. Toolchangers & Dual-Nozzle", b: "Single-nozzle changers (AMS 2 Pro, ACE 2 Pro, CFS, CANVAS, QIDI Box) now include 55–65°C drying, yet still waste time and grams per color swap. The <strong>Snapmaker U1</strong> (4 toolheads, 5s swap, ~85% less waste) and <strong>Bambu X2D</strong> (€589 dual-nozzle) transform multi-material functional prints (soluble supports or rigid + TPU)." },
+      { c: "text-orange-400", t: "2. Chamber Heat Reality Check (ABS / ASA / PA-CF)", b: "Passive enclosures (P1S, P2S, K1C, Centauri Carbon 2) hold 40–48°C from bed heat—fine for medium ABS/ASA, risky for large nylon/PC. True <strong>active chamber heaters (55–65°C)</strong> sit under €800 on the <strong>QIDI Q1 Pro</strong>, <strong>QIDI Q2</strong>, <strong>Anycubic Kobra S1 Max</strong>, and <strong>Prusa CORE One+ Gen 2</strong>." },
+      { c: "text-cyan-400", t: "3. Open Klipper & Right-to-Repair vs. Walled Gardens", b: "Bambu Lab leads turn-key UX with eddy-current flow calibration, but locks down firmware/cloud. Enthusiasts wanting mainline Klipper, SSH/Mainsail, and serviceable parts should look at <strong>Sovol SV08</strong> (Voron 2.4), <strong>Sovol Zero</strong> (Voron V0.2), <strong>Formbot V0.2 Kit</strong>, <strong>QIDI Q2</strong>, or <strong>Prusa CORE One+ Gen 2</strong>." },
+      { c: "text-amber-400", t: "4. Local Spain Retailers vs. Official EU (+ €1,049 Stretch)", b: "Buying from Spanish distributors (Impresoras3D.com, PcComponentes, 3DJake ES, Filament2Print) gives you <strong>Spain's 3-year statutory warranty</strong>, local VAT invoicing, and 24–48h delivery. Sliding the budget to €1,049 unlocks the <strong>Bambu H2S</strong>, <strong>QIDI Max4</strong> (390×390×340mm), and <strong>Sovol SV08 Max</strong> (500³mm)." }
+    ]
+  }
+};
+
+// ============================================================================
+// DISTRIBUIDORES EN ESPAÑA Y TIENDAS OFICIALES UE
+// ============================================================================
+const SPANISH_DISTRIBUTORS = [
+  {
+    name: "Impresoras3D.com",
+    tag: { es: "Distribuidor ES · SAT Propio", ca: "Distribuïdor ES · SAT Propi", en: "Spain Specialist · Own SAT" },
+    url: "https://impresoras3d.com/",
+    printersUrl: "https://impresoras3d.com/collections/impresoras-3d",
+    materialsUrl: "https://impresoras3d.com/collections/filamentos",
+    highlights: {
+      es: "Especialista español con stock oficial de Bambu Lab, Creality, Elegoo, Anycubic, QIDI y Flashforge, repuestos y servicio técnico propio.",
+      ca: "Especialista espanyol amb estoc oficial de Bambu Lab, Creality, Elegoo, Anycubic, QIDI i Flashforge, recanvis i servei tècnic propi.",
+      en: "Major Spanish 3D specialist stocking Bambu Lab, Creality, Elegoo, Anycubic, QIDI & Flashforge with in-house technical support."
+    }
+  },
+  {
+    name: "3DJake España",
+    tag: { es: "Catálogo Total ES", ca: "Catàleg Total ES", en: "Full Multi-Brand ES" },
+    url: "https://www.3djake.es/",
+    printersUrl: "https://www.3djake.es/impresoras-3d-y-mas/impresoras-3d-fdm",
+    materialsUrl: "https://www.3djake.es/filamentos-impresion-3d",
+    highlights: {
+      es: "El catálogo multimarca más amplio (Bambu, Prusa, QIDI, Sovol, Elegoo, Creality, Anycubic), boquillas E3D y cientos de filamentos técnicos.",
+      ca: "El catàleg multimarca més ampli (Bambu, Prusa, QIDI, Sovol, Elegoo, Creality, Anycubic), broquets E3D i centenars de filaments tècnics.",
+      en: "Broadest Spanish-localized catalog covering Bambu, Prusa, QIDI, Sovol, Elegoo, Creality, E3D nozzles & engineering filaments."
+    }
+  },
+  {
+    name: "PcComponentes",
+    tag: { es: "Murcia · Envío 24h", ca: "Múrcia · Enviament 24h", en: "Murcia · 24h Delivery" },
+    url: "https://www.pccomponentes.com/impresoras-3d",
+    printersUrl: "https://www.pccomponentes.com/impresoras-3d",
+    materialsUrl: "https://www.pccomponentes.com/filamentos-3d",
+    highlights: {
+      es: "Referente tecnológico en España. Lleva Bambu Lab, Creality, Elegoo, Anycubic y Flashforge con entrega 24h y devoluciones sencillas.",
+      ca: "Referent tecnològic a Espanya. Ven Bambu Lab, Creality, Elegoo, Anycubic i Flashforge amb lliurament 24h i devolucions fàcils.",
+      en: "Spain's leading tech retailer carrying Bambu Lab, Creality, Elegoo, Anycubic & Flashforge with fast 24h delivery and easy RMAs."
+    }
+  },
+  {
+    name: "Filament2Print",
+    tag: { es: "Galicia · Ingeniería", ca: "Galícia · Enginyeria", en: "Galicia · Engineering" },
+    url: "https://filament2print.com/es/",
+    printersUrl: "https://filament2print.com/es/3-impresoras-3d",
+    materialsUrl: "https://filament2print.com/es/2-filamentos",
+    highlights: {
+      es: "Especialistas en impresión técnica e industrial: Prusa, Bambu Lab, secadores y polímeros avanzados (PA-CF, PPA, PPS, PC, PEEK).",
+      ca: "Especialistes en impressió tècnica i industrial: Prusa, Bambu Lab, assecadors i polímers avançats (PA-CF, PPA, PPS, PC, PEEK).",
+      en: "Technical/industrial specialists offering Prusa, Bambu Lab, filament dryers & advanced polymers (PA-CF, PPA, PPS, PC, PEEK)."
+    }
+  },
+  {
+    name: "Bricogeek",
+    tag: { es: "Galicia · Maker / DIY", ca: "Galícia · Maker / DIY", en: "Galicia · Maker / DIY" },
+    url: "https://tienda.bricogeek.com/",
+    printersUrl: "https://tienda.bricogeek.com/impresoras-3d-c-43.html",
+    materialsUrl: "https://tienda.bricogeek.com/filamento-c-44.html",
+    highlights: {
+      es: "Ideal para hardware libre: electrónica Klipper/BTT, sensores Eddy/inductivos, kits DIY, extrusores, correas GT2 y repuestos mecánicos.",
+      ca: "Ideal per a maquinari lliure: electrònica Klipper/BTT, sensors Eddy/inductius, kits DIY, extrusors, corretges GT2 i recanvis mecànics.",
+      en: "Go-to Spanish maker store for open hardware: Klipper/BTT boards, Eddy/inductive probes, DIY kits, extruders & motion spares."
+    }
+  },
+  {
+    name: "Smart Materials 3D",
+    tag: { es: "Fabricante en Jaén (ES)", ca: "Fabricant a Jaén (ES)", en: "Spanish Maker (Jaén)" },
+    url: "https://www.smartmaterials3d.com/",
+    printersUrl: "https://www.smartmaterials3d.com/filamentos-tecnicos",
+    materialsUrl: "https://www.smartmaterials3d.com/",
+    highlights: {
+      es: "Fabricante español de la gama Smartfil: PLA, PETG, ABS, ASA, TPU, Nylon y compuestos con fibra de carbono fabricados en España.",
+      ca: "Fabricant espanyol de la gamma Smartfil: PLA, PETG, ABS, ASA, TPU, Niló i compostos amb fibra de carboni fets a Espanya.",
+      en: "Domestic Spanish filament manufacturer (Smartfil line): PLA, PETG, ABS, ASA, TPU, Nylon & carbon-fiber composites."
+    }
+  },
+  {
+    name: "3DFils",
+    tag: { es: "Fabricante Español", ca: "Fabricant Espanyol", en: "Spanish Filament Maker" },
+    url: "https://3dfils.com/",
+    printersUrl: "https://3dfils.com/es/filamento-tecnico/",
+    materialsUrl: "https://3dfils.com/es/",
+    highlights: {
+      es: "Fabricación nacional en España con precios muy competitivos en PLA, PETG, ABS y TPU para prototipado diario.",
+      ca: "Fabricació estatal amb preus molt competitius en PLA, PETG, ABS i TPU per a prototipatge diari.",
+      en: "Spain-manufactured PLA, PETG, ABS & TPU spools at highly competitive everyday prototyping prices."
+    }
+  }
+];
+
+const BRAND_STORES = [
+  { brand: "Bambu Lab EU", region: "EU (VAT incl.)", printersUrl: "https://eu.store.bambulab.com/collections/3d-printer", materialsUrl: "https://eu.store.bambulab.com/collections/bambu-lab-3d-printer-filament", sparesUrl: "https://eu.store.bambulab.com/products/bambu-hotend-h2-p2s", highlights: { es: "PLA/PETG desde ~8,50 €/kg · AMS 2 Pro RFID y hotends rápidos", ca: "PLA/PETG des de ~8,50 €/kg · AMS 2 Pro RFID i hotends ràpids", en: "Bulk PLA/PETG from ~€8.50/kg · AMS 2 Pro RFID & quick-swap hotends" } },
+  { brand: "Elegoo EU (ES)", region: "EU -> Spain", printersUrl: "https://eu.elegoo.com/en-es/collections/elegoo-centauri-series", materialsUrl: "https://eu.elegoo.com/en-es/collections/neptune-series-fdm-printers", sparesUrl: "https://eu.elegoo.com/en-es/products/spool-holder-for-centauri-carbon-2-combo", highlights: { es: "Packs PLA RFID desde ~9 €/kg · Combos Centauri Carbon 2 CANVAS", ca: "Packs PLA RFID des de ~9 €/kg · Combos Centauri Carbon 2 CANVAS", en: "Bulk RFID PLA from ~€9/kg · Centauri Carbon 2 CANVAS combos" } },
+  { brand: "Creality EU", region: "EU Warehouse", printersUrl: "https://store.creality.com/eu/products/creality-k2-combo-3d-printer", materialsUrl: "https://store.creality.com/eu/products/k1c-3d-printer", sparesUrl: "https://store.creality.com/eu/products/k1-max-pei-build-plate", highlights: { es: "Hyper PLA RFID · Combos CFS 16 colores · Secadoras SpacePi X4", ca: "Hyper PLA RFID · Combos CFS 16 colors · Assecadores SpacePi X4", en: "Hyper PLA RFID · 16-color CFS combos · SpacePi X4 dryers" } },
+  { brand: "Anycubic EU", region: "EU Warehouse", printersUrl: "https://eu.anycubic.com/collections", materialsUrl: "https://eu.anycubic.com/pages/3d-printer-compare", sparesUrl: "https://store.anycubic.com/products/kobra-3-upgrade-kit", highlights: { es: "Combos ACE 2 Pro (secador 65 °C) · HS PETG, PA6-CF y PET-CF", ca: "Combos ACE 2 Pro (assecador 65 °C) · HS PETG, PA6-CF i PET-CF", en: "ACE 2 Pro 65°C drying combos · High-Speed PETG, PA6-CF & PET-CF" } },
+  { brand: "QIDI Tech EU", region: "EU Warehouse", printersUrl: "https://eu.qidi3d.com/products/qidi-q2", materialsUrl: "https://eu.qidi3d.com/products/qidi-q2", sparesUrl: "https://eu.qidi3d.com/products/qidi-box", highlights: { es: "Filamentos técnicos: ABS-GF25, ASA-CF20, PAHT-GF, PPS-GF20 y QIDI Box", ca: "Filaments tècnics: ABS-GF25, ASA-CF20, PAHT-GF, PPS-GF20 i QIDI Box", en: "Engineering spools: ABS-GF25, ASA-CF20, PAHT-GF, PPS-GF20 & QIDI Box" } },
+  { brand: "Snapmaker EU", region: "EU Warehouse", printersUrl: "https://eu.snapmaker.com/products/snapmaker-u1-3d-printer", materialsUrl: "https://eu.snapmaker.com/collections", sparesUrl: "https://eu.snapmaker.com/products/snapmaker-u1-3d-printer", highlights: { es: "U1 4-Cabezales + Cubierta · SnapSpeed RFID PLA, PLA-CF y TPU", ca: "U1 4-Capçals + Coberta · SnapSpeed RFID PLA, PLA-CF i TPU", en: "U1 4-Toolhead + Top Cover · SnapSpeed RFID PLA, PLA-CF & TPU" } },
+  { brand: "Prusa Research", region: "Made in EU (CZ)", printersUrl: "https://www.prusa3d.com/product/prusa-core-one/", materialsUrl: "https://www.prusa3d.com/product/prusa-core-one-kit/", sparesUrl: "https://www.prusa3d.com/product/prusa-core-one-to-prusa-core-one-gen-2/", highlights: { es: "Prusament (±0,02 mm) · Boquillas Nextruder, MMU3 y kits de mejora", ca: "Prusament (±0,02 mm) · Broquets Nextruder, MMU3 i kits de millora", en: "Prusament (±0.02mm) · Nextruder nozzles, MMU3 & upgrade kits" } },
+  { brand: "Flashforge EU", region: "EU Local Stock", printersUrl: "https://eu.flashforge.com/products/ad5x-3d-printer", materialsUrl: "https://eu.flashforge.com/en-eu/collections/filament", sparesUrl: "https://eu.flashforge.com/en-eu/products/adventurer-5m-3d-printer", highlights: { es: "Boquillas cambio rápido 3 s · HS PLA Multicolor, PLA-CF y PETG-CF", ca: "Broquets canvi ràpid 3 s · HS PLA Multicolor, PLA-CF i PETG-CF", en: "3-second quick nozzles · HS Multicolor PLA, PLA-CF & PETG-CF" } },
+  { brand: "Sovol Official", region: "EU Warehouse", printersUrl: "https://www.sovol3d.com/products/sovol-sv08-3d-printer", materialsUrl: "https://www.sovol3d.com/products/0-4mm-sv06-ace-hardened-steel-nozzle-kit", sparesUrl: "https://www.sovol3d.com/products/silicone-nozzle-brush-for-sv08-sovol-zero-sv06-ace-sv06p-ace", highlights: { es: "Hardware Open Source tipo Voron · Boquillas SKD11 y cerramientos", ca: "Maquinari Open Source tipus Voron · Broquets SKD11 i tancaments", en: "Open-source Voron-derived hardware · Hardened SKD11 nozzles & enclosures" } }
+];
+
+// ============================================================================
+// 27 IMPRESORAS VERIFICADAS (TRILINGÜE ES / CA / EN)
+// ============================================================================
+const PRINTERS = [
+  {
+    id: "bambu-a1-mini", name: "Bambu Lab A1 mini", brand: "Bambu Lab",
+    price: 179, comboPrice: 299, comboLabel: "A1 mini Combo (AMS lite)",
+    x: 180, y: 180, z: 180, kin: "Bedslinger", enc: "open", chamberTemp: 0, nozzleTemp: 300, bedTemp: 80, speed: 500, accel: 10000,
+    mm: "mmu", fw: "closed", build: "ready", materials: ["PLA", "PETG", "TPU"],
+    img: ORCA + "BBL/Bambu%20Lab%20A1%20mini_cover.png",
+    buyUrl: "https://eu.store.bambulab.com/products/a1-mini", comboUrl: "https://eu.store.bambulab.com/products/a1-mini", materialsUrl: "https://eu.store.bambulab.com/collections/bambu-lab-3d-printer-filament",
+    esStores: ["3djake", "impresoras3d", "pccomponentes", "filament2print"],
+    verdict: { es: "Imbatible compacta de 179 € con calibración Eddy de flujo y motores ultrasilenciosos.", ca: "Imbatible compacta de 179 € amb calibració Eddy de flux i motors ultrasilenciosos.", en: "Unbeatable €179 compact desktop starter with eddy-current flow calibration and silent operation." },
+    pros: { es: ["Entrada a 179 € en UE", "Boquillas de cambio rápido y flujo automático", "Cancelación activa de ruido"], ca: ["Entrada a 179 € a la UE", "Broquets de canvi ràpid i flux automàtic", "Cancel·lació activa de soroll"], en: ["€179 EU entry price", "Quick-swap nozzles & auto flow calibration", "Active motor noise canceling"] },
+    cons: { es: ["Volumen 180³ limita piezas grandes", "Cama 80 °C y abierta (sin ABS/ASA)"], ca: ["Volum 180³ limita peces grans", "Llit 80 °C i oberta (sense ABS/ASA)"], en: ["180mm³ limits large parts", "80°C bed / open frame (no ABS/ASA)"] }
+  },
+  {
+    id: "bambu-a1", name: "Bambu Lab A1", brand: "Bambu Lab",
+    price: 239, comboPrice: 339, comboLabel: "A1 Combo (AMS lite)",
+    x: 256, y: 256, z: 256, kin: "Bedslinger", enc: "open", chamberTemp: 0, nozzleTemp: 300, bedTemp: 100, speed: 500, accel: 10000,
+    mm: "mmu", fw: "closed", build: "ready", materials: ["PLA", "PETG", "TPU"],
+    img: ORCA + "BBL/Bambu%20Lab%20A1_cover.png",
+    buyUrl: "https://eu.store.bambulab.com/products/a1", comboUrl: "https://eu.store.bambulab.com/products/a1", materialsUrl: "https://eu.store.bambulab.com/collections/bambu-lab-3d-printer-filament",
+    esStores: ["3djake", "impresoras3d", "pccomponentes", "filament2print"],
+    verdict: { es: "Referencia 256³ en PLA/PETG: calibración 100 % automática, 49 dB y combo multicolor por 339 €.", ca: "Referència 256³ en PLA/PETG: calibració 100 % automàtica, 49 dB i combo multicolor per 339 €.", en: "The 256³ PLA/PETG workhorse: full auto-calibration, 49dB noise floor, and €339 multicolor combo." },
+    pros: { es: ["Volumen 256³ + cama a 100 °C", "Compatible con AMS lite y AMS 2 Pro", "49 dB y cero nivelación manual"], ca: ["Volum 256³ + llit a 100 °C", "Compatible amb AMS lite i AMS 2 Pro", "49 dB i zero anivellació manual"], en: ["256³ volume + 100°C bed", "AMS lite / AMS 2 Pro compatible", "49dB whisper-quiet & zero manual leveling"] },
+    cons: { es: ["La cama móvil exige fondo de mesa", "Abierta: no apta para ABS/PA"], ca: ["El llit mòbil demana profunditat de taula", "Oberta: no apta per a ABS/PA"], en: ["Bedslinger needs desk depth", "Open frame unsuited for ABS/PA"] }
+  },
+  {
+    id: "bambu-a2l", name: "Bambu Lab A2L", brand: "Bambu Lab",
+    price: 349, comboPrice: 469, comboLabel: "A2L Combo",
+    x: 300, y: 300, z: 300, kin: "Bedslinger", enc: "open", chamberTemp: 0, nozzleTemp: 300, bedTemp: 100, speed: 500, accel: 10000,
+    mm: "mmu", fw: "closed", build: "ready", materials: ["PLA", "PETG", "TPU"],
+    img: null,
+    buyUrl: "https://eu.store.bambulab.com/collections/3d-printer", comboUrl: "https://eu.store.bambulab.com/collections/3d-printer", materialsUrl: "https://eu.store.bambulab.com/collections/bambu-lab-3d-printer-filament",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "Serie A de 300 mm³ en 2026 para cascos, props y producción por lotes en PLA/PETG.", ca: "Sèrie A de 300 mm³ del 2026 per a cascos, props i tirades en sèrie de PLA/PETG.", en: "2026 large-format 300mm³ A-series machine for helmets, props, and batch PLA/PETG printing." },
+    pros: { es: ["300 mm³ por 349 €", "Hotend rápido y calibración Eddy", "Ecosistema AMS nativo"], ca: ["300 mm³ per 349 €", "Hotend ràpid i calibració Eddy", "Ecosistema AMS nadiu"], en: ["300mm³ volume at €349 EU", "Quick-swap hotend & auto flow", "Seamless AMS multicolor ecosystem"] },
+    cons: { es: ["Mayor masa móvil en piezas altas", "Sin cerramiento técnico"], ca: ["Major massa mòbil en peces altes", "Sense tancament tècnic"], en: ["Moving bed inertia on tall prints", "Open frame limits engineering filaments"] }
+  },
+  {
+    id: "bambu-p1s", name: "Bambu Lab P1S", brand: "Bambu Lab",
+    price: 349, comboPrice: 499, comboLabel: "P1S AMS 2 Pro Combo",
+    x: 256, y: 256, z: 256, kin: "CoreXY", enc: "enclosed", chamberTemp: 45, nozzleTemp: 300, bedTemp: 100, speed: 500, accel: 20000,
+    mm: "mmu", fw: "closed", build: "ready", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF"],
+    img: ORCA + "BBL/Bambu%20Lab%20P1S_cover.png",
+    buyUrl: "https://eu.store.bambulab.com/products/p1s", comboUrl: "https://eu.store.bambulab.com/products/p1s", materialsUrl: "https://eu.store.bambulab.com/collections/bambu-lab-3d-printer-filament",
+    esStores: ["3djake", "impresoras3d", "pccomponentes", "filament2print"],
+    verdict: { es: "Rebajada a 349 € en UE: la CoreXY cerrada más probada, ahora con combo AMS 2 Pro secador.", ca: "Rebaixada a 349 € a la UE: la CoreXY tancada més provada, ara amb combo AMS 2 Pro assecador.", en: "Now €349 in Europe: the battle-tested enclosed CoreXY legend with AMS 2 Pro drying combo." },
+    pros: { es: ["CoreXY cerrada por 349 €", "Fiabilidad probada y comunidad enorme", "Compatible con AMS 2 Pro secador"], ca: ["CoreXY tancada per 349 €", "Fiabilitat provada i comunitat enorme", "Compatible amb AMS 2 Pro assecador"], en: ["€349 enclosed CoreXY value", "Battle-tested reliability & huge community", "AMS 2 Pro drying unit compatible"] },
+    cons: { es: ["Pantalla monocroma y cámara lenta", "Requiere boquilla/engranaje endurecido para CF"], ca: ["Pantalla monocroma i càmera lenta", "Necessita broquet/engranatge endurit per a CF"], en: ["Legacy monochrome LCD & slow camera", "Needs hardened gear/nozzle for CF"] }
+  },
+  {
+    id: "bambu-p2s", name: "Bambu Lab P2S", brand: "Bambu Lab",
+    price: 449, comboPrice: 599, comboLabel: "P2S Combo (AMS 2 Pro)",
+    x: 256, y: 256, z: 256, kin: "CoreXY", enc: "enclosed", chamberTemp: 50, nozzleTemp: 300, bedTemp: 110, speed: 500, accel: 20000,
+    mm: "mmu", fw: "closed", build: "ready", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF", "PC"],
+    img: ORCA + "BBL/Bambu%20Lab%20P2S_cover.png",
+    buyUrl: "https://eu.store.bambulab.com/products/p2s", comboUrl: "https://eu.store.bambulab.com/products/p2s", materialsUrl: "https://eu.store.bambulab.com/collections/bambu-lab-3d-printer-filament",
+    esStores: ["3djake", "impresoras3d", "pccomponentes", "filament2print"],
+    verdict: { es: "La todoterreno cerrada de 2026: táctil 5\", sensor Eddy, +70 % fuerza extrusión y hotend rápido.", ca: "La totterreny tancada del 2026: tàctil 5\", sensor Eddy, +70 % força d'extrusió i hotend ràpid.", en: "2026 enclosed all-rounder: 5\" touchscreen, eddy flow sensor, 70% higher extrusion force & quick-swap hotend." },
+    pros: { es: ["Pantalla 5\" + detección de fallos IA", "Boquilla endurecida rápida 300 °C + cama 110 °C", "Cambio fluido entre bobina externa y AMS"], ca: ["Pantalla 5\" + detecció d'errors IA", "Broquet endurit ràpid 300 °C + llit 110 °C", "Canvi fluid entre bobina externa i AMS"], en: ["5\" UI + AI error detection", "Quick-release 300°C hardened hotend + 110°C bed", "Seamless external spool/AMS buffer"] },
+    cons: { es: ["Cámara pasiva (sin calefactor dedicado)", "Firmware cerrado propietario"], ca: ["Cambra passiva (sense calefactor dedicat)", "Firmware tancat propietari"], en: ["Passive chamber circulation only", "Closed firmware ecosystem"] }
+  },
+  {
+    id: "bambu-x2d", name: "Bambu Lab X2D", brand: "Bambu Lab",
+    price: 589, comboPrice: 799, comboLabel: "X2D + AMS 2 Pro",
+    x: 256, y: 256, z: 256, kin: "CoreXY", enc: "enclosed", chamberTemp: 55, nozzleTemp: 300, bedTemp: 110, speed: 500, accel: 20000,
+    mm: "toolchanger", fw: "closed", build: "ready", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF", "PC"],
+    img: null,
+    buyUrl: "https://eu.store.bambulab.com/products/x2d", comboUrl: "https://eu.store.bambulab.com/products/x2d", materialsUrl: "https://eu.store.bambulab.com/collections/bambu-lab-3d-printer-filament",
+    esStores: ["3djake", "impresoras3d", "pccomponentes", "filament2print"],
+    verdict: { es: "CoreXY de doble extrusor por 589 €: boquilla auxiliar dedicada a soportes limpios o segundo material.", ca: "CoreXY de doble extrusor per 589 €: broquet auxiliar dedicat a suports nets o segon material.", en: "€589 dual-extruder CoreXY dedicating its auxiliary nozzle to breakaway/soluble supports or a second material." },
+    pros: { es: ["Doble boquilla real bajo 600 €", "Recorta purgas en cambios de soporte", "Boquillas endurecidas 300 °C y cabina"], ca: ["Doble broquet real sota 600 €", "Retalla purgues en canvis de suport", "Broquets endurits 300 °C i cabina"], en: ["True dual-nozzle under €600", "Slashes support-swap purge waste", "Hardened 300°C nozzles + enclosed thermal control"] },
+    cons: { es: ["Solo 2 boquillas (no 4 cabezales)", "Ecosistema cerrado de Bambu"], ca: ["Només 2 broquets (no 4 capçals)", "Ecosistema tancat de Bambu"], en: ["2 nozzles only (not a 4-head changer)", "Walled Bambu ecosystem"] }
+  },
+  {
+    id: "bambu-h2s", name: "Bambu Lab H2S (Stretch)", brand: "Bambu Lab",
+    price: 1049, comboPrice: 1249, comboLabel: "H2S AMS 2 Pro Combo",
+    x: 340, y: 320, z: 340, kin: "CoreXY", enc: "active", chamberTemp: 65, nozzleTemp: 350, bedTemp: 120, speed: 600, accel: 20000,
+    mm: "mmu", fw: "closed", build: "ready", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF", "PC", "PPA/PPS"],
+    img: ORCA + "BBL/Bambu%20Lab%20H2S_cover.png",
+    buyUrl: "https://eu.store.bambulab.com/collections/3d-printer", comboUrl: "https://eu.store.bambulab.com/collections/3d-printer", materialsUrl: "https://eu.store.bambulab.com/collections/bambu-lab-3d-printer-filament",
+    esStores: ["3djake", "impresoras3d", "filament2print"],
+    verdict: { es: "Referencia justo encima de 1.000 € (1.049 €): gran formato con cámara activa 65 °C y hotend 350 °C.", ca: "Referència just sobre 1.000 € (1.049 €): gran format amb cambra activa 65 °C i hotend 350 °C.", en: "Stretch-tier reference (€1,049): large-format Bambu with 65°C active chamber and 350°C hotend." },
+    pros: { es: ["340×320×340 mm + cámara activa 65 °C", "Hotend 350 °C apto para PPA-CF / PPS", "Flujo llave en mano en gran formato"], ca: ["340×320×340 mm + cambra activa 65 °C", "Hotend 350 °C apte per a PPA-CF / PPS", "Flux clau en mà en gran format"], en: ["340×320×340mm + 65°C active chamber", "350°C hotend unlocks PPA-CF / PPS", "Turn-key Bambu workflow at big scale"] },
+    cons: { es: ["49 € sobre el tope de 1.000 €", "Ecosistema cerrado"], ca: ["49 € sobre el límit de 1.000 €", "Ecosistema tancat"], en: ["€49 above €1,000 cap", "Closed ecosystem"] }
+  },
+  {
+    id: "elegoo-cc2", name: "Elegoo Centauri Carbon 2", brand: "Elegoo",
+    price: 309, comboPrice: 359, comboLabel: "Centauri Carbon 2 Combo (CANVAS)",
+    x: 256, y: 256, z: 256, kin: "CoreXY", enc: "enclosed", chamberTemp: 45, nozzleTemp: 350, bedTemp: 110, speed: 500, accel: 20000,
+    mm: "mmu", fw: "semi", build: "ready", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF", "PC"],
+    img: ORCA + "Elegoo/Elegoo%20Centauri%20Carbon_cover.png",
+    buyUrl: "https://eu.elegoo.com/en-es/products/centauri-carbon-2", comboUrl: "https://eu.elegoo.com/en-es/products/centauri-carbon-2-combo-all-in-one-bundle", materialsUrl: "https://eu.elegoo.com/en-es/collections/elegoo-centauri-series",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "Bomba calidad-precio: CoreXY cerrada fundida con hotend 350 °C por 309 € (y combo CANVAS por 359 €).", ca: "Bomba qualitat-preu: CoreXY tancada fosa amb hotend 350 °C per 309 € (i combo CANVAS per 359 €).", en: "Disruptive €309 die-cast enclosed CoreXY (€359 full CANVAS multicolor combo) with 350°C hardened hotend." },
+    pros: { es: ["CoreXY cerrada + multicolor por 359 €", "Chasis fundido rígido y boquilla 350 °C", "Envío UE a España y stock en tiendas ES"], ca: ["CoreXY tancada + multicolor per 359 €", "Xassís fos rígid i broquet 350 °C", "Enviament UE a Espanya i estoc local"], en: ["€359 enclosed CoreXY + multicolor combo", "Rigid die-cast frame & 350°C nozzle", "Direct EU shipping & Spanish retail stock"] },
+    cons: { es: ["Cámara pasiva (sin calefactor activo)", "Ecosistema CANVAS más reciente"], ca: ["Cambra passiva (sense calefactor actiu)", "Ecosistema CANVAS més recent"], en: ["Passive chamber heat only", "Newer CANVAS multi-material ecosystem"] }
+  },
+  {
+    id: "elegoo-c2", name: "Elegoo Centauri 2", brand: "Elegoo",
+    price: 229, comboPrice: 279, comboLabel: "Centauri 2 Combo",
+    x: 256, y: 256, z: 256, kin: "CoreXY", enc: "open", chamberTemp: 0, nozzleTemp: 350, bedTemp: 100, speed: 500, accel: 20000,
+    mm: "mmu", fw: "semi", build: "ready", materials: ["PLA", "PETG", "TPU"],
+    img: ORCA + "Elegoo/Elegoo%20Centauri%20Carbon_cover.png",
+    buyUrl: "https://eu.elegoo.com/en-es/products/centauri-2-4-kg-basic-colors-filament-bundle", comboUrl: "https://eu.elegoo.com/en-es/collections/elegoo-centauri-series", materialsUrl: "https://eu.elegoo.com/en-es/collections/elegoo-centauri-series",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "La CoreXY 256³ más barata de Europa (~229 €): arrasa en velocidad a las cartesianas económicas.", ca: "La CoreXY 256³ més barata d'Europa (~229 €): arrasa en velocitat les cartesianes econòmiques.", en: "Cheapest full-size 256³ die-cast CoreXY in Europe (~€229), outrunning legacy budget bedslingers." },
+    pros: { es: ["CoreXY 256³ a precio de cama móvil", "Hotend 350 °C y calibración automática", "Ampliable a multicolor CANVAS"], ca: ["CoreXY 256³ a preu de llit mòbil", "Hotend 350 °C i calibració automàtica", "Ampliable a multicolor CANVAS"], en: ["256³ CoreXY for bedslinger money", "350°C hotend & auto-calibration", "CANVAS multicolor upgradeable"] },
+    cons: { es: ["Laterales abiertos (no ABS/ASA)", "Más ruidosa que la Bambu A1"], ca: ["Laterals oberts (no ABS/ASA)", "Més sorollosa que la Bambu A1"], en: ["Open sides (no ABS/ASA chamber)", "Louder than Bambu A1"] }
+  },
+  {
+    id: "elegoo-n4-pro", name: "Elegoo Neptune 4 Pro", brand: "Elegoo",
+    price: 199, comboPrice: null, comboLabel: null,
+    x: 225, y: 225, z: 265, kin: "Bedslinger", enc: "open", chamberTemp: 0, nozzleTemp: 300, bedTemp: 110, speed: 500, accel: 10000,
+    mm: "single", fw: "open", build: "ready", materials: ["PLA", "PETG", "TPU"],
+    img: null,
+    buyUrl: "https://eu.elegoo.com/en-es/collections/neptune-series-fdm-printers", comboUrl: "https://eu.elegoo.com/en-es/products/elegoo-neptune-4-fdm-3d-printer", materialsUrl: "https://eu.elegoo.com/en-es/collections/neptune-series-fdm-printers",
+    esStores: ["3djake", "impresoras3d", "pccomponentes", "bricogeek"],
+    verdict: { es: "Cartesiana Klipper abierta de 199 € con cama segmentada de doble zona y guías metálicas.", ca: "Cartesiana Klipper oberta de 199 € amb llit segmentat de doble zona i guies metàl·liques.", en: "€199 open-Klipper bedslinger featuring a segmented dual-zone heated bed and metal guideways." },
+    pros: { es: ["Interfaz Klipper/Fluidd de serie", "Cama dual ahorra consumo", "Extrusión directa 300 °C por 199 €"], ca: ["Interfície Klipper/Fluidd de sèrie", "Llit dual estalvia consum", "Extrusió directa 300 °C per 199 €"], en: ["Klipper/Fluidd web UI out of the box", "Dual-zone bed saves power", "300°C direct drive at €199"] },
+    cons: { es: ["Ajuste puntual de Z-offset", "Sin sistema multicolor"], ca: ["Ajust puntual de Z-offset", "Sense sistema multicolor"], en: ["Occasional manual Z-offset tuning", "No multicolor system"] }
+  },
+  {
+    id: "elegoo-n4-plus", name: "Elegoo Neptune 4 Plus", brand: "Elegoo",
+    price: 239, comboPrice: null, comboLabel: null,
+    x: 320, y: 320, z: 385, kin: "Bedslinger", enc: "open", chamberTemp: 0, nozzleTemp: 300, bedTemp: 110, speed: 500, accel: 10000,
+    mm: "single", fw: "open", build: "ready", materials: ["PLA", "PETG", "TPU"],
+    img: null,
+    buyUrl: "https://eu.elegoo.com/en-es/collections/neptune-series-fdm-printers", comboUrl: "https://eu.elegoo.com/en-es/collections/neptune-series-fdm-printers", materialsUrl: "https://eu.elegoo.com/en-es/collections/neptune-series-fdm-printers",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "Gran volumen Klipper (320×320×385 mm) por 239 €: ideal para cascos y piezas grandes baratas.", ca: "Gran volum Klipper (320×320×385 mm) per 239 €: ideal per a cascos i peces grans econòmiques.", en: "Massive 320×320×385mm Klipper printer for €239—ideal for full-size cosplay helmets on a budget." },
+    pros: { es: ["39,4 L de volumen por 239 €", "Acelerómetros Input Shaper integrados", "Klipper abierto personalizable"], ca: ["39,4 L de volum per 239 €", "Acceleròmetres Input Shaper integrats", "Klipper obert personalitzable"], en: ["39.4L volume for €239", "Built-in Input Shaper accelerometers", "Open Klipper customization"] },
+    cons: { es: ["Gran huella en el eje Y", "Ventilador auxiliar trasero ruidoso"], ca: ["Gran empremta a l'eix Y", "Ventilador auxiliar del darrere sorollós"], en: ["Large Y-axis footprint", "Loud auxiliary cooling fan bar"] }
+  },
+  {
+    id: "elegoo-n4-max", name: "Elegoo Neptune 4 Max", brand: "Elegoo",
+    price: 339, comboPrice: null, comboLabel: null,
+    x: 420, y: 420, z: 480, kin: "Bedslinger", enc: "open", chamberTemp: 0, nozzleTemp: 300, bedTemp: 85, speed: 500, accel: 8000,
+    mm: "single", fw: "open", build: "ready", materials: ["PLA", "PETG", "TPU"],
+    img: null,
+    buyUrl: "https://eu.elegoo.com/en-es/products/neptune-4-max-fdm-3d-printer", comboUrl: "https://eu.elegoo.com/en-es/products/neptune-4-max-fdm-3d-printer", materialsUrl: "https://eu.elegoo.com/en-es/collections/neptune-series-fdm-printers",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "Gigante de 84,6 L (420×420×480 mm) por 339 €: el menor coste por litro de Europa.", ca: "Gegant de 84,6 L (420×420×480 mm) per 339 €: el cost per litre més baix d'Europa.", en: "84.6-liter giant (420×420×480mm) for €339—the lowest cost per liter in Europe." },
+    pros: { es: ["4,00 €/litro de volumen útil", "Klipper abierto + Wi-Fi", "Ideal para props gigantes en PLA"], ca: ["4,00 €/litre de volum útil", "Klipper obert + Wi-Fi", "Ideal per a props gegants en PLA"], en: ["€4.00 per liter build volume", "Open Klipper + Wi-Fi", "Great for oversized PLA props & terrain"] },
+    cons: { es: ["Cama limitada a 85 °C", "Inercia frena impresiones altas"], ca: ["Llit limitat a 85 °C", "Inèrcia frena impressions altes"], en: ["85°C max bed temp", "Bed inertia limits speed on tall prints"] }
+  },
+  {
+    id: "creality-e3v3se", name: "Creality Ender-3 V3 SE", brand: "Creality",
+    price: 169, comboPrice: null, comboLabel: null,
+    x: 220, y: 220, z: 250, kin: "Bedslinger", enc: "open", chamberTemp: 0, nozzleTemp: 260, bedTemp: 100, speed: 250, accel: 2500,
+    mm: "single", fw: "open", build: "ready", materials: ["PLA", "PETG", "TPU"],
+    img: null,
+    buyUrl: "https://store.creality.com/eu/products/ender-3-v3-se-3d-printer", comboUrl: "https://store.creality.com/eu/products/ender-3-v3-se-3d-printer", materialsUrl: "https://store.creality.com/eu/products/ender-3-v3-se-3d-printer",
+    esStores: ["3djake", "impresoras3d", "pccomponentes", "bricogeek"],
+    verdict: { es: "Opción básica sub-170 € con extrusor directo Sprite y Z-offset automático por galga.", ca: "Opció bàsica sota 170 € amb extrusor directe Sprite i Z-offset automàtic per galga.", en: "Sub-€170 Sprite direct-drive starter with CR-Touch and strain-gauge auto Z-offset." },
+    pros: { es: ["220×220×250 mm de marca por 169 €", "Extrusor directo Sprite fiable", "Repuestos en cualquier tienda ES"], ca: ["220×220×250 mm de marca per 169 €", "Extrusor directe Sprite fiable", "Recanvis a qualsevol botiga ES"], en: ["Cheapest mainstream 220×220×250mm (€169)", "Reliable Sprite direct extruder", "Ubiquitous third-party spares"] },
+    cons: { es: ["250 mm/s lenta frente a 2026", "Sin Wi-Fi ni Klipper (Marlin)"], ca: ["250 mm/s lenta respecte al 2026", "Sense Wi-Fi ni Klipper (Marlin)"], en: ["250mm/s feels dated in 2026", "No native Wi-Fi or Klipper (Marlin)"] }
+  },
+  {
+    id: "creality-hi", name: "Creality Hi Combo", brand: "Creality",
+    price: 299, comboPrice: 449, comboLabel: "Creality Hi + CFS Combo",
+    x: 260, y: 260, z: 300, kin: "Bedslinger", enc: "open", chamberTemp: 0, nozzleTemp: 300, bedTemp: 100, speed: 500, accel: 12000,
+    mm: "mmu", fw: "semi", build: "ready", materials: ["PLA", "PETG", "TPU"],
+    img: ORCA + "Creality/Creality%20Hi_cover.png",
+    buyUrl: "https://store.creality.com/eu/products/creality-hi-combo-3d-printer", comboUrl: "https://store.creality.com/eu/products/creality-hi-combo-3d-printer", materialsUrl: "https://store.creality.com/eu/products/creality-hi-combo-3d-printer",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "Rival de la Bambu A1 con mayor altura Z (300 mm) y caja cerrada CFS que protege bobinas.", ca: "Rival de la Bambu A1 amb més alçada Z (300 mm) i caixa tancada CFS que protegeix bobines.", en: "Bambu A1 rival offering taller 260×260×300mm Z height and an enclosed CFS filament box." },
+    pros: { es: ["300 mm de altura Z", "Caja CFS cerrada frente a AMS lite", "Chasis fundido y hasta 16 colores"], ca: ["300 mm d'alçada Z", "Caixa CFS tancada vs. AMS lite", "Xassís fos i fins a 16 colors"], en: ["Taller 300mm Z than Bambu A1", "Enclosed CFS keeps spools dry", "Die-cast frame + 16-color support"] },
+    cons: { es: ["Más pesada y abierta", "Creality OS menos pulido que Bambu"], ca: ["Més pesant i oberta", "Creality OS menys polit que Bambu"], en: ["Heavier open frame", "Creality OS less polished than Bambu"] }
+  },
+  {
+    id: "creality-k1c", name: "Creality K1C", brand: "Creality",
+    price: 349, comboPrice: 515, comboLabel: "K1C + SpacePi X4",
+    x: 220, y: 220, z: 250, kin: "CoreXY", enc: "enclosed", chamberTemp: 45, nozzleTemp: 300, bedTemp: 100, speed: 600, accel: 20000,
+    mm: "single", fw: "semi", build: "ready", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF"],
+    img: ORCA + "Creality/Creality%20K1C_cover.png",
+    buyUrl: "https://store.creality.com/eu/products/k1c-3d-printer", comboUrl: "https://store.creality.com/eu/products/k1c-3d-printer", materialsUrl: "https://store.creality.com/eu/products/k1-max-pei-build-plate",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "CoreXY rooteable a Klipper por 349 € con boquilla trimetal Unicorn y preparada para fibra de carbono.", ca: "CoreXY rootejable a Klipper per 349 € amb broquet trimetall Unicorn i llesta per a fibra de carboni.", en: "€349 rootable Klipper CoreXY with tri-metal Unicorn nozzle, AI camera, and carbon-fiber readiness." },
+    pros: { es: ["Klipper rooteable (Mainsail/Fluidd)", "Boquilla rápida endurecida 300 °C", "Mejoras E3D ObXidian disponibles"], ca: ["Klipper rootejable (Mainsail/Fluidd)", "Broquet ràpid endurit 300 °C", "Millores E3D ObXidian disponibles"], en: ["Rootable Klipper (Mainsail/Fluidd)", "300°C hardened Unicorn nozzle", "E3D ObXidian upgrade path"] },
+    cons: { es: ["Cama 220×220 mm menor que K2/P1S", "Sin CFS multicolor de serie"], ca: ["Llit 220×220 mm menor que K2/P1S", "Sense CFS multicolor de sèrie"], en: ["Smaller 220×220mm bed", "No native CFS multicolor"] }
+  },
+  {
+    id: "creality-k2", name: "Creality K2", brand: "Creality",
+    price: 359, comboPrice: 499, comboLabel: "K2 Combo (CFS)",
+    x: 260, y: 260, z: 260, kin: "CoreXY", enc: "enclosed", chamberTemp: 48, nozzleTemp: 300, bedTemp: 100, speed: 600, accel: 20000,
+    mm: "mmu", fw: "semi", build: "ready", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF"],
+    img: ORCA + "Creality/Creality%20K2%20Plus_cover.png",
+    buyUrl: "https://store.creality.com/eu/products/creality-k2-combo-3d-printer", comboUrl: "https://store.creality.com/eu/products/creality-k2-combo-3d-printer", materialsUrl: "https://store.creality.com/eu/products/k1-max-pei-build-plate",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "CoreXY cerrada 260³ (359 € sola / 499 € Combo CFS) que ataca directamente a la Bambu P2S.", ca: "CoreXY tancada 260³ (359 € sola / 499 € Combo CFS) que ataca directament la Bambu P2S.", en: "Mid-size 260³ enclosed CoreXY (€359 standalone / €499 CFS Combo) undercutting Bambu P2S." },
+    pros: { es: ["CoreXY cerrada + CFS por 499 €", "260³ y 600 mm/s", "Ampliable hasta 16 colores"], ca: ["CoreXY tancada + CFS per 499 €", "260³ i 600 mm/s", "Ampliable fins a 16 colors"], en: ["€499 enclosed CoreXY + CFS combo", "260³ volume & 600mm/s speed", "Expandable to 16 colors"] },
+    cons: { es: ["Cámara pasiva (sin calefactor)", "Empuje a Creality Cloud (admite LAN)"], ca: ["Cambra passiva (sense calefactor)", "Empenta a Creality Cloud (admet LAN)"], en: ["Passive chamber only", "Creality Cloud push (LAN/root works)"] }
+  },
+  {
+    id: "creality-k2-plus", name: "Creality K2 Plus", brand: "Creality",
+    price: 999, comboPrice: 1249, comboLabel: "K2 Plus Combo (CFS)",
+    x: 350, y: 350, z: 350, kin: "CoreXY", enc: "active", chamberTemp: 60, nozzleTemp: 350, bedTemp: 120, speed: 600, accel: 30000,
+    mm: "mmu", fw: "semi", build: "ready", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF", "PC", "PPA/PPS"],
+    img: ORCA + "Creality/Creality%20K2%20Plus_cover.png",
+    buyUrl: "https://store.creality.com/eu/products/creality-k2-plus-combo-3d-printer", comboUrl: "https://store.creality.com/eu/products/creality-k2-plus-combo-3d-printer", materialsUrl: "https://store.creality.com/eu/products/k1-max-pei-build-plate",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "Justo en 999 € base: 350³ mm, cámara activa a 60 °C, servomotores FOC y hotend de 350 °C.", ca: "Just a 999 € base: 350³ mm, cambra activa a 60 °C, servomotors FOC i hotend de 350 °C.", en: "Right at €999 standalone: 350³ volume, 60°C active chamber, closed-loop FOC servos & 350°C hotend." },
+    pros: { es: ["350³ + cámara activa 60 °C en 999 €", "Servomotores FOC (30k accel)", "Klipper rooteable + CFS 16 colores"], ca: ["350³ + cambra activa 60 °C a 999 €", "Servomotors FOC (30k accel)", "Klipper rootejable + CFS 16 colors"], en: ["350³ + 60°C active chamber at €999", "Closed-loop FOC servos (30k accel)", "Rootable Klipper + 16-color CFS"] },
+    cons: { es: ["Pesa >35 kg (mesa muy sólida)", "El combo sube a 1.249 €"], ca: ["Pesa >35 kg (taula molt sòlida)", "El combo puja a 1.249 €"], en: ["Heavy 35kg+ desk footprint", "Combo pushes price to €1,249"] }
+  },
+  {
+    id: "anycubic-kobra-x", name: "Anycubic Kobra X", brand: "Anycubic",
+    price: 279, comboPrice: 279, comboLabel: "Kobra X (Multicolor)",
+    x: 250, y: 250, z: 250, kin: "Bedslinger", enc: "open", chamberTemp: 0, nozzleTemp: 300, bedTemp: 100, speed: 600, accel: 20000,
+    mm: "mmu", fw: "closed", build: "ready", materials: ["PLA", "PETG", "TPU"],
+    img: ORCA + "Anycubic/Anycubic%20Kobra%203_cover.png",
+    buyUrl: "https://eu.anycubic.com/products/kobra-x", comboUrl: "https://eu.anycubic.com/products/kobra-x", materialsUrl: "https://eu.anycubic.com/collections",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "Plataforma multicolor de finales de 2026 por 279 € para PLA/PETG rápido sin complicaciones.", ca: "Plataforma multicolor de finals de 2026 per 279 € per a PLA/PETG ràpid sense complicacions.", en: "Late-2026 €279 multicolor platform focused on low-barrier colorful PLA/PETG printing." },
+    pros: { es: ["Precio de salida muy agresivo (279 €)", "600 mm/s + flujo automático", "Integración ecosistema ACE"], ca: ["Preu de sortida molt agressiu (279 €)", "600 mm/s + flux automàtic", "Integració ecosistema ACE"], en: ["Aggressive €279 EU launch price", "600mm/s + auto flow calibration", "ACE ecosystem integration"] },
+    cons: { es: ["Chasis abierto (no técnico)", "Sistema propietario Kobra OS"], ca: ["Xassís obert (no tècnic)", "Sistema propietari Kobra OS"], en: ["Open frame (no engineering plastics)", "Proprietary Kobra OS"] }
+  },
+  {
+    id: "anycubic-s1", name: "Anycubic Kobra S1", brand: "Anycubic",
+    price: 349, comboPrice: 429, comboLabel: "Kobra S1 ACE 2 Pro Combo",
+    x: 250, y: 250, z: 250, kin: "CoreXY", enc: "enclosed", chamberTemp: 45, nozzleTemp: 320, bedTemp: 120, speed: 600, accel: 20000,
+    mm: "mmu", fw: "closed", build: "ready", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF"],
+    img: ORCA + "Anycubic/Anycubic%20Kobra%20S1_cover.png",
+    buyUrl: "https://eu.anycubic.com/products/kobra-s1", comboUrl: "https://eu.anycubic.com/products/kobra-s1", materialsUrl: "https://eu.anycubic.com/collections",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "CoreXY cerrada silenciosa con combo ACE 2 Pro secador por 429 € (170 € menos que P2S Combo).", ca: "CoreXY tancada silenciosa amb combo ACE 2 Pro assecador per 429 € (170 € menys que P2S Combo).", en: "Quiet enclosed CoreXY with a €429 drying ACE 2 Pro combo—€170 under Bambu P2S Combo." },
+    pros: { es: ["Combo 429 € con secado activo", "Hotend 320 °C + cama 120 °C", "Funcionamiento muy silencioso"], ca: ["Combo 429 € amb assecat actiu", "Hotend 320 °C + llit 120 °C", "Funcionament molt silenciós"], en: ["€429 Combo includes active drying", "320°C quick hotend + 120°C bed", "Very quiet enclosed operation"] },
+    cons: { es: ["Kobra OS cerrado (mod Rinkhals para root)", "250³ algo menor que 256³"], ca: ["Kobra OS tancat (mod Rinkhals per a root)", "250³ una mica menor que 256³"], en: ["Closed Kobra OS (Rinkhals mod for root)", "Slightly smaller 250³ vs 256³"] }
+  },
+  {
+    id: "anycubic-k3-max-v2", name: "Anycubic Kobra 3 Max V2 Combo", brand: "Anycubic",
+    price: 499, comboPrice: 569, comboLabel: "Kobra 3 Max V2 + ACE 2 Pro",
+    x: 420, y: 420, z: 500, kin: "Bedslinger", enc: "open", chamberTemp: 0, nozzleTemp: 300, bedTemp: 90, speed: 600, accel: 10000,
+    mm: "mmu", fw: "closed", build: "ready", materials: ["PLA", "PETG", "TPU"],
+    img: ORCA + "Anycubic/Anycubic%20Kobra%203_cover.png",
+    buyUrl: "https://eu.anycubic3d.com/products/kobra-3-max-v2-ace-2-pro-combo", comboUrl: "https://eu.anycubic3d.com/products/kobra-3-max-v2-ace-2-pro-combo", materialsUrl: "https://eu.anycubic.com/collections",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "Monstruo multicolor de 88,2 L (420×420×500 mm) con cama AC 800 W y secador ACE 2 Pro por 569 €.", ca: "Monstre multicolor de 88,2 L (420×420×500 mm) amb llit AC 800 W i assecador ACE 2 Pro per 569 €.", en: "88.2L multicolor monster (420×420×500mm) with 800W AC bed & 65°C ACE 2 Pro dryer for €569." },
+    pros: { es: ["Mayor multicolor sub-1.000 € (88,2 L)", "Cama AC 800 W rápida", "Boquilla endurecida + ACE 2 Pro"], ca: ["Major multicolor sub-1.000 € (88,2 L)", "Llit AC 800 W ràpid", "Broquet endurit + ACE 2 Pro"], en: ["Biggest multicolor under €1k (88.2L)", "Fast 800W AC heated bed", "Hardened nozzle + 65°C ACE 2 Pro"] },
+    cons: { es: ["Exige una mesa enorme", "Cama 90 °C abierta (PLA/PETG)"], ca: ["Exigeix una taula enorme", "Llit 90 °C obert (PLA/PETG)"], en: ["Requires massive desk footprint", "90°C bed / open frame (PLA/PETG)"] }
+  },
+  {
+    id: "anycubic-s1-max", name: "Anycubic Kobra S1 Max", brand: "Anycubic",
+    price: 699, comboPrice: 799, comboLabel: "Kobra S1 Max Combo (ACE 2 Pro)",
+    x: 350, y: 350, z: 350, kin: "CoreXY", enc: "active", chamberTemp: 65, nozzleTemp: 350, bedTemp: 120, speed: 600, accel: 20000,
+    mm: "mmu", fw: "closed", build: "ready", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF", "PC", "PPA/PPS"],
+    img: ORCA + "Anycubic/Anycubic%20Kobra%20S1_cover.png",
+    buyUrl: "https://eu.anycubic3d.com/products/kobra-s1-max", comboUrl: "https://eu.anycubic.com/products/kobra-s1-max-combo", materialsUrl: "https://eu.anycubic.com/collections",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "Golpe en especificaciones: 350³ mm, cámara activa 65 °C, boquilla 350 °C y combo ACE 2 Pro por 799 €.", ca: "Cop d'efecte en especificacions: 350³ mm, cambra activa 65 °C, broquet 350 °C i combo ACE 2 Pro per 799 €.", en: "Spec-sheet knockout: 350³ volume, 65°C active chamber, 350°C hotend & ACE 2 Pro combo for €799." },
+    pros: { es: ["350³ + cámara activa 65 °C + 350 °C", "Combo 799 € (450 € menos que K2 Plus)", "Ventilación dual para PLA cerrado"], ca: ["350³ + cambra activa 65 °C + 350 °C", "Combo 799 € (450 € menys que K2 Plus)", "Ventilació dual per a PLA tancat"], en: ["350³ + 65°C chamber + 350°C hotend", "€799 combo beats K2 Plus by €450", "Dual external cooling for enclosed PLA"] },
+    cons: { es: ["Ecosistema Kobra OS cerrado", "Cámara 720p básica"], ca: ["Ecosistema Kobra OS tancat", "Càmera 720p bàsica"], en: ["Closed Kobra OS ecosystem", "Basic 720p camera"] }
+  },
+  {
+    id: "qidi-q1-pro", name: "QIDI Q1 Pro", brand: "QIDI Tech",
+    price: 399, comboPrice: null, comboLabel: null,
+    x: 245, y: 245, z: 240, kin: "CoreXY", enc: "active", chamberTemp: 60, nozzleTemp: 350, bedTemp: 120, speed: 600, accel: 20000,
+    mm: "single", fw: "open", build: "ready", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF", "PC", "PPA/PPS"],
+    img: ORCA + "Qidi/Qidi%20Q1%20Pro_cover.png",
+    buyUrl: "https://eu.qidi3d.com/products/q1-pro-3d-printer", comboUrl: "https://eu.qidi3d.com/products/q1-pro-3d-printer", materialsUrl: "https://eu.qidi3d.com/products/qidi-q2",
+    esStores: ["3djake", "impresoras3d", "filament2print"],
+    verdict: { es: "Tanque técnico económico: cámara activa a 60 °C, hotend 350 °C y Klipper/Fluidd abierto por 399 €.", ca: "Tanc tècnic econòmic: cambra activa a 60 °C, hotend 350 °C i Klipper/Fluidd obert per 399 €.", en: "Budget engineering tank: 60°C active chamber, 350°C bimetal hotend & open Klipper/Fluidd at €399." },
+    pros: { es: ["Cámara activa real 60 °C <400 €", "350 °C + cama 120 °C para PA-CF/PPS", "Klipper/Fluidd abierto"], ca: ["Cambra activa real 60 °C <400 €", "350 °C + llit 120 °C per a PA-CF/PPS", "Klipper/Fluidd obert"], en: ["True 60°C active chamber under €400", "350°C hotend + 120°C bed for PA-CF/PPS", "Open Klipper/Fluidd web UI"] },
+    cons: { es: ["No compatible con QIDI Box", "Estética industrial sencilla"], ca: ["No compatible amb QIDI Box", "Estètica industrial senzilla"], en: ["Not compatible with QIDI Box", "Utilitarian plastic styling"] }
+  },
+  {
+    id: "qidi-q2", name: "QIDI Q2", brand: "QIDI Tech",
+    price: 449, comboPrice: 649, comboLabel: "Q2 + QIDI Box (65°C)",
+    x: 270, y: 270, z: 256, kin: "CoreXY", enc: "active", chamberTemp: 65, nozzleTemp: 370, bedTemp: 120, speed: 600, accel: 20000,
+    mm: "mmu", fw: "open", build: "ready", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF", "PC", "PPA/PPS"],
+    img: ORCA + "Qidi/Qidi%20Q2_cover.png",
+    buyUrl: "https://eu.qidi3d.com/products/qidi-q2", comboUrl: "https://eu.qidi3d.com/products/qidi-box", materialsUrl: "https://eu.qidi3d.com/products/qidi-q2",
+    esStores: ["3djake", "impresoras3d", "filament2print"],
+    verdict: { es: "Superventas técnico de 449 €: cámara activa 65 °C, boquilla 370 °C, Klipper abierto y QIDI Box 16 colores.", ca: "Supervendes tècnic de 449 €: cambra activa 65 °C, broquet 370 °C, Klipper obert i QIDI Box 16 colors.", en: "€449 engineering CoreXY bestseller: 65°C active chamber, 370°C hotend, open Klipper & QIDI Box support." },
+    pros: { es: ["449 € con 65 °C cámara + 370 °C boquilla", "QIDI Box 16 colores + secado 65 °C", "Control total Klipper abierto"], ca: ["449 € amb 65 °C cambra + 370 °C broquet", "QIDI Box 16 colors + assecat 65 °C", "Control total Klipper obert"], en: ["€449 with 65°C chamber + 370°C nozzle", "QIDI Box 16-color + 65°C drying", "Full open Klipper control"] },
+    cons: { es: ["QIDI Box se compra aparte", "Diseño puramente utilitario"], ca: ["QIDI Box es compra a part", "Disseny purament utilitari"], en: ["QIDI Box sold separately", "Industrial aesthetics"] }
+  },
+  {
+    id: "qidi-max4", name: "QIDI Max4 (Stretch)", brand: "QIDI Tech",
+    price: 1049, comboPrice: 1249, comboLabel: "Max4 + QIDI Box",
+    x: 390, y: 390, z: 340, kin: "CoreXY", enc: "active", chamberTemp: 65, nozzleTemp: 370, bedTemp: 120, speed: 600, accel: 20000,
+    mm: "mmu", fw: "open", build: "ready", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF", "PC", "PPA/PPS"],
+    img: ORCA + "Qidi/Qidi%20Q2_cover.png",
+    buyUrl: "https://eu.qidi3d.com/products/max4", comboUrl: "https://eu.qidi3d.com/products/qidi-box", materialsUrl: "https://eu.qidi3d.com/products/qidi-q2",
+    esStores: ["3djake", "impresoras3d", "filament2print"],
+    verdict: { es: "Tramo >1k (1.049 €): coloso técnico de 390×390×340 mm con cámara 65 °C, 370 °C y Klipper abierto.", ca: "Tram >1k (1.049 €): colós tècnic de 390×390×340 mm amb cambra 65 °C, 370 °C i Klipper obert.", en: "Stretch-tier (€1,049) 390×390×340mm engineering monster with 65°C chamber, 370°C hotend & open Klipper." },
+    pros: { es: ["51,7 L con cámara calefactada activa", "Hotend 370 °C para PPS-GF20 / PAHT", "Klipper abierto + QIDI Box"], ca: ["51,7 L amb cambra calefactada activa", "Hotend 370 °C per a PPS-GF20 / PAHT", "Klipper obert + QIDI Box"], en: ["51.7L actively heated chamber", "370°C hotend for PPS-GF20 / PAHT", "Open Klipper + QIDI Box support"] },
+    cons: { es: ["49 € por encima de 1.000 €", "Peso y volumen de taller"], ca: ["49 € per sobre de 1.000 €", "Pes i volum de taller"], en: ["€49 over €1,000 cap", "Heavy workshop-only footprint"] }
+  },
+  {
+    id: "snapmaker-u1", name: "Snapmaker U1 (4-Toolhead)", brand: "Snapmaker",
+    price: 699, comboPrice: 858, comboLabel: "U1 + Top Cover (159 €)",
+    x: 270, y: 270, z: 270, kin: "CoreXY", enc: "enclosed", chamberTemp: 45, nozzleTemp: 300, bedTemp: 100, speed: 500, accel: 20000,
+    mm: "toolchanger", fw: "semi", build: "ready", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF"],
+    img: null,
+    buyUrl: "https://eu.snapmaker.com/products/snapmaker-u1-3d-printer", comboUrl: "https://eu.snapmaker.com/", materialsUrl: "https://eu.snapmaker.com/collections",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "Revolución 2026: cambiador real de 4 cabezales por 699 € (PVP 999 €). Cambios en 5 s y ~85 % menos purga.", ca: "Revolució 2026: canviador real de 4 capçals per 699 € (PVP 999 €). Canvis en 5 s i ~85 % menys purga.", en: "2026 game-changer: true 4-toolhead CoreXY at €699 (€999 MSRP). 5-second swaps & ~85% less purge waste." },
+    pros: { es: ["4 cabezales en 5 s (casi cero purga)", "Mezcla PLA/PETG rígido + TPU nativo", "270³ + perfiles OrcaSlicer"], ca: ["4 capçals en 5 s (gairebé zero purga)", "Mescla PLA/PETG rígid + TPU nadiu", "270³ + perfils OrcaSlicer"], en: ["4 independent toolheads in 5s", "Mix rigid PLA/PETG + flexible TPU natively", "270³ volume + OrcaSlicer workflows"] },
+    cons: { es: ["Cubierta de 159 € necesaria para ABS", "El stock promocional vuela"], ca: ["Coberta de 159 € necessària per a ABS", "L'estoc promocional vola"], en: ["Needs €159 Top Cover for ABS/ASA", "Promo stock sells out fast"] }
+  },
+  {
+    id: "prusa-mini", name: "Original Prusa MINI+", brand: "Prusa",
+    price: 459, comboPrice: 549, comboLabel: "MINI+ Enclosure Bundle",
+    x: 180, y: 180, z: 180, kin: "Bedslinger", enc: "open", chamberTemp: 0, nozzleTemp: 280, bedTemp: 100, speed: 300, accel: 4000,
+    mm: "single", fw: "open", build: "kit", materials: ["PLA", "PETG", "TPU"],
+    img: null,
+    buyUrl: "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-9/", comboUrl: "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-9/", materialsUrl: "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-9/",
+    esStores: ["3djake", "filament2print", "bricogeek"],
+    verdict: { es: "Compacta europea con Input Shaper, firmware abierto y soporte 24/7, aunque cara frente a CoreXY 2026.", ca: "Compacta europea amb Input Shaper, firmware obert i suport 24/7, tot i que cara davant les CoreXY 2026.", en: "EU-made compact workhorse with Input Shaper, open firmware & 24/7 support, though pricey in 2026." },
+    pros: { es: ["Fabricada en UE y repuestos 10 años", "PrusaSlicer impecable y 100 % offline", "Ágil con Input Shaper"], ca: ["Fabricada a la UE i recanvis 10 anys", "PrusaSlicer impecable i 100 % offline", "Àgil amb Input Shaper"], en: ["Made in EU, open source, 10-yr parts", "Rock-solid PrusaSlicer & offline privacy", "Nimble with Input Shaper"] },
+    cons: { es: ["Cara para una Bowden 180³ en 2026", "Sin soporte multicolor MMU"], ca: ["Cara per a una Bowden 180³ el 2026", "Sense suport multicolor MMU"], en: ["Expensive for a 180³ Bowden in 2026", "No multicolor MMU support"] }
+  },
+  {
+    id: "prusa-mk4s", name: "Original Prusa MK4S (Kit)", brand: "Prusa",
+    price: 729, comboPrice: 999, comboLabel: "MK4S + MMU3 / Conversion",
+    x: 250, y: 210, z: 220, kin: "Bedslinger", enc: "open", chamberTemp: 0, nozzleTemp: 290, bedTemp: 120, speed: 400, accel: 10000,
+    mm: "mmu", fw: "open", build: "kit", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF"],
+    img: null,
+    buyUrl: "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/", comboUrl: "https://www.prusa3d.com/product/mk4s-to-prusa-core-one-conversion-kit-4/", materialsUrl: "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-5/",
+    esStores: ["3djake", "filament2print", "bricogeek"],
+    verdict: { es: "Reina de precisión dimensional con célula de carga, turbina 360° y kit oficial a CORE One+.", ca: "Reina de precisió dimensional amb cèl·lula de càrrega, turbina 360° i kit oficial a CORE One+.", en: "Dimensional accuracy leader with Load Cell probing, 360° overhang cooling & CORE One+ upgrade path." },
+    pros: { es: ["Primeras capas por célula de carga", "Voladizos de 75° sin soportes", "Convertible a CORE One+ CoreXY"], ca: ["Primeres capes per cèl·lula de càrrega", "Voladissos de 75° sense suports", "Convertible a CORE One+ CoreXY"], en: ["Load Cell perfect first layers", "360° turbine handles 75° overhangs", "Upgradeable to CORE One+ CoreXY"] },
+    cons: { es: ["Cama móvil desde 729 € en kit", "El kit CORE One+ compensa más de cero"], ca: ["Llit mòbil des de 729 € en kit", "El kit CORE One+ compensa més de nou"], en: ["Bedslinger at €729+ kit price", "CORE One+ kit is better value new"] }
+  },
+  {
+    id: "prusa-core-one-kit", name: "Prusa CORE One+ (Gen 2) Kit", brand: "Prusa",
+    price: 949, comboPrice: 1199, comboLabel: "CORE One+ Assembled / MMU3",
+    x: 250, y: 220, z: 270, kin: "CoreXY", enc: "active", chamberTemp: 55, nozzleTemp: 290, bedTemp: 120, speed: 500, accel: 15000,
+    mm: "toolchanger", fw: "open", build: "kit", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF", "PC"],
+    img: null,
+    buyUrl: "https://www.prusa3d.com/product/prusa-core-one-kit/", comboUrl: "https://www.prusa3d.com/product/prusa-core-one/", materialsUrl: "https://www.prusa3d.com/product/prusa-core-one-to-prusa-core-one-gen-2/",
+    esStores: ["3djake", "filament2print", "bricogeek"],
+    verdict: { es: "CoreXY europea de acero reparable, cámara controlada 55 °C, CAD abierto y ruta INDX 8 cabezales.", ca: "CoreXY europea d'acer reparable, cambra controlada 55 °C, CAD obert i ruta INDX 8 capçals.", en: "EU-built all-steel CoreXY with 55°C controlled chamber, open CAD/firmware & 8-head INDX roadmap." },
+    pros: { es: ["Exoesqueleto de acero 100 % reparable", "Cámara 55 °C + ventilación automática PLA", "Open Source + ruta INDX y 400 °C"], ca: ["Exosquelet d'acer 100 % reparable", "Cambra 55 °C + ventilació automàtica PLA", "Open Source + ruta INDX i 400 °C"], en: ["All-steel serviceable exoskeleton", "55°C chamber + closed-door PLA cooling", "Open-source + 8-head INDX & 400°C path"] },
+    cons: { es: ["Montaje de fin de semana (montada >1k)", "Cama 250×220 mm algo más estrecha"], ca: ["Muntatge de cap de setmana (muntada >1k)", "Llit 250×220 mm una mica més estret"], en: ["Weekend kit build (Assembled >€1,000)", "250×220mm bed slightly narrower than 256²"] }
+  },
+  {
+    id: "flashforge-ad5m", name: "Flashforge Adventurer 5M", brand: "Flashforge",
+    price: 249, comboPrice: 299, comboLabel: "AD5M + DIY Enclosure",
+    x: 220, y: 220, z: 220, kin: "CoreXY", enc: "open", chamberTemp: 0, nozzleTemp: 280, bedTemp: 110, speed: 600, accel: 20000,
+    mm: "single", fw: "semi", build: "ready", materials: ["PLA", "PETG", "TPU", "PA-CF/GF"],
+    img: ORCA + "Flashforge/Flashforge%20Adventurer%205M_cover.png",
+    buyUrl: "https://eu.flashforge.com/en-eu/products/adventurer-5m-3d-printer", comboUrl: "https://eu.flashforge.com/en-eu/products/adventurer-5m-3d-printer", materialsUrl: "https://eu.flashforge.com/en-eu/collections/filament",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "CoreXY metálica superfiable de 249 € con boquillas en 3 segundos y cerramiento imprimible.", ca: "CoreXY metàl·lica superfiable de 249 € amb broquets en 3 segons i tancament imprimible.", en: "Ultra-reliable €249 all-metal CoreXY with 3-second quick nozzles and printable DIY enclosure." },
+    pros: { es: ["CoreXY metálica rígida por 249 €", "Boquillas en 3 s (0,25–0,8 mm)", "Mod comunitario Klipper disponible"], ca: ["CoreXY metàl·lica rígida per 249 €", "Broquets en 3 s (0,25–0,8 mm)", "Mod comunitari Klipper disponible"], en: ["€249 rigid all-metal CoreXY", "3-second quick nozzles (0.25–0.8mm)", "Community Klipper mod available"] },
+    cons: { es: ["220³ y tope de 280 °C", "Abierta salvo imprimir cerramiento"], ca: ["220³ i límit de 280 °C", "Oberta tret d'imprimir tancament"], en: ["220³ volume & 280°C max hotend", "Open frame unless enclosure printed"] }
+  },
+  {
+    id: "flashforge-ad5x", name: "Flashforge AD5X (4-Color)", brand: "Flashforge",
+    price: 349, comboPrice: 349, comboLabel: "Includes 4-Color IFS",
+    x: 220, y: 220, z: 220, kin: "CoreXY", enc: "open", chamberTemp: 0, nozzleTemp: 300, bedTemp: 110, speed: 600, accel: 20000,
+    mm: "mmu", fw: "semi", build: "ready", materials: ["PLA", "PETG", "TPU", "PA-CF/GF"],
+    img: ORCA + "Flashforge/Flashforge%20Adventurer%205M_cover.png",
+    buyUrl: "https://eu.flashforge.com/products/ad5x-3d-printer", comboUrl: "https://eu.flashforge.com/products/ad5x-3d-printer", materialsUrl: "https://eu.flashforge.com/en-eu/collections/filament",
+    esStores: ["3djake", "impresoras3d", "pccomponentes"],
+    verdict: { es: "CoreXY de 349 € con módulo lateral IFS de 4 colores de serie, hotend 300 °C y OrcaSlicer.", ca: "CoreXY de 349 € amb mòdul lateral IFS de 4 colors de sèrie, hotend 300 °C i OrcaSlicer.", en: "€349 CoreXY shipping standard with side-mounted 4-color IFS, 300°C hotend & OrcaSlicer support." },
+    pros: { es: ["CoreXY 4 colores completa por 349 €", "Hotend 300 °C y boquillas más baratas", "IFS compacto con autorecambio"], ca: ["CoreXY 4 colors completa per 349 €", "Hotend 300 °C i broquets més barats", "IFS compacte amb autorecanvi"], en: ["Complete 4-color CoreXY for €349", "Upgraded 300°C hotend & cheaper nozzles", "Compact side IFS + auto refill"] },
+    cons: { es: ["Chasis abierto de fábrica", "Volumen de 220³"], ca: ["Xassís obert de fàbrica", "Volum de 220³"], en: ["Open frame out of the box", "220³ build area"] }
+  },
+  {
+    id: "sovol-sv06-ace", name: "Sovol SV06 ACE", brand: "Sovol",
+    price: 239, comboPrice: null, comboLabel: null,
+    x: 220, y: 220, z: 250, kin: "Bedslinger", enc: "open", chamberTemp: 0, nozzleTemp: 300, bedTemp: 100, speed: 600, accel: 20000,
+    mm: "single", fw: "open", build: "ready", materials: ["PLA", "PETG", "TPU"],
+    img: null,
+    buyUrl: "https://www.sovol3d.com/products/sovol-sv06-ace", comboUrl: "https://www.sovol3d.com/products/sovol-sv06-ace", materialsUrl: "https://www.sovol3d.com/products/0-4mm-sv06-ace-hardened-steel-nozzle-kit",
+    esStores: ["3djake", "bricogeek"],
+    verdict: { es: "Cartesiana Klipper 100 % Open Source con Z-offset automático por célula de carga y extrusor planetario.", ca: "Cartesiana Klipper 100 % Open Source amb Z-offset automàtic per cèl·lula de càrrega i extrusor planetari.", en: "100% open-source Klipper bedslinger with load-cell auto Z-offset and planetary extruder." },
+    pros: { es: ["Klipper 100 % Open Source en GitHub", "Nivelación y Z-offset automáticos", "Perfiles OrcaSlicer y stock UE"], ca: ["Klipper 100 % Open Source a GitHub", "Anivellació i Z-offset automàtics", "Perfils OrcaSlicer i estoc UE"], en: ["100% open-source Klipper on GitHub", "Touch-to-zero auto Z-offset", "Solid OrcaSlicer profiles & EU stock"] },
+    cons: { es: ["Ventiladores ruidosos al máximo", "Heatbreak propietario"], ca: ["Ventiladors sorollosos al màxim", "Heatbreak propietari"], en: ["Loud cooling fans at peak speed", "Proprietary heatbreak assembly"] }
+  },
+  {
+    id: "sovol-zero", name: "Sovol Zero (Voron V0.2)", brand: "Sovol",
+    price: 399, comboPrice: null, comboLabel: null,
+    x: 152, y: 152, z: 152, kin: "CoreXY", enc: "enclosed", chamberTemp: 55, nozzleTemp: 350, bedTemp: 120, speed: 1200, accel: 40000,
+    mm: "single", fw: "open", build: "ready", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF", "PC"],
+    img: ORCA + "Sovol/Sovol%20Zero_cover.png",
+    buyUrl: "https://www.sovol3d.com/products/sovol-zero-3d-printer", comboUrl: "https://www.sovol3d.com/products/sovol-zero-3d-printer", materialsUrl: "https://www.sovol3d.com/products/silicone-nozzle-brush-for-sv08-sovol-zero-sv06-ace-sv06p-ace",
+    esStores: ["3djake", "bricogeek"],
+    verdict: { es: "Voron V0.2 montado de fábrica: 152,4³ cerrada, 1.200 mm/s, 40k accel, guías lineales y Klipper abierto.", ca: "Voron V0.2 muntat de fàbrica: 152,4³ tancada, 1.200 mm/s, 40k accel, guies lineals i Klipper obert.", en: "Pre-built Voron V0.2 rocket: 152.4³ enclosed, 1200mm/s, 40k accel, all linear rails & open Klipper." },
+    pros: { es: ["Voron V0.2 ya montado (~399 €)", "Cámara compacta calienta rápido ABS/PC", "Guías lineales y Klipper abierto"], ca: ["Voron V0.2 ja muntat (~399 €)", "Cambra compacta escalfa ràpid ABS/PC", "Guies lineals i Klipper obert"], en: ["Pre-assembled Voron V0.2 (~€399)", "Tiny chamber heats fast for ABS/PC", "All-axis linear rails & open Klipper"] },
+    cons: { es: ["Volumen compacto 152,4 mm³", "Solo un extrusor de velocidad pura"], ca: ["Volum compacte 152,4 mm³", "Només un extrusor de velocitat pura"], en: ["Small 152.4mm³ build volume", "Single-extruder speed demon only"] }
+  },
+  {
+    id: "sovol-sv08", name: "Sovol SV08 (Voron 2.4)", brand: "Sovol",
+    price: 549, comboPrice: 699, comboLabel: "SV08 + Enclosure Kit",
+    x: 350, y: 350, z: 345, kin: "CoreXY", enc: "open", chamberTemp: 0, nozzleTemp: 300, bedTemp: 100, speed: 700, accel: 40000,
+    mm: "single", fw: "open", build: "kit", materials: ["PLA", "PETG", "TPU", "ABS/ASA"],
+    img: ORCA + "Sovol/Sovol%20SV08_cover.png",
+    buyUrl: "https://www.sovol3d.com/products/sovol-sv08-3d-printer", comboUrl: "https://www.sovol3d.com/products/sovol-sv08-3d-printer", materialsUrl: "https://www.sovol3d.com/products/0-4mm-sv06-ace-hardened-steel-nozzle-kit",
+    esStores: ["3djake", "bricogeek"],
+    verdict: { es: "El sueño del modder: pórtico volante Voron 2.4 (350×350×345 mm, 4 motores Z, 7 guías, Klipper abierto) por 549 €.", ca: "El somni del modder: pòrtic volant Voron 2.4 (350×350×345 mm, 4 motors Z, 7 guies, Klipper obert) per 549 €.", en: "Modder's dream: 350×350×345mm Voron 2.4 flying-gantry CoreXY (4 Z motors, 7 rails, open Klipper) at €549." },
+    pros: { es: ["Pórtico volante Voron 2.4 (~549 €)", "Montaje en 1 h y Klipper abierto", "Escena enorme (BoxTurtle, Eddy, mainline)"], ca: ["Pòrtic volant Voron 2.4 (~549 €)", "Muntatge en 1 h i Klipper obert", "Comunitat enorme (BoxTurtle, Eddy)"], en: ["Voron 2.4 flying gantry + 7 rails", "1-hour build & open-source Klipper", "Huge mod scene (BoxTurtle, Eddy)"] },
+    cons: { es: ["Cerramiento aparte para ABS/ASA", "La sonda gana mucho con mod Eddy"], ca: ["Tancament a part per a ABS/ASA", "La sonda millora molt amb mod Eddy"], en: ["Enclosure costs extra for ABS/ASA", "Stock probe benefits from Eddy mod"] }
+  },
+  {
+    id: "sovol-sv08-max", name: "Sovol SV08 Max (Stretch)", brand: "Sovol",
+    price: 1049, comboPrice: 1249, comboLabel: "SV08 Max + Enclosure Kit",
+    x: 500, y: 500, z: 500, kin: "CoreXY", enc: "open", chamberTemp: 0, nozzleTemp: 300, bedTemp: 100, speed: 700, accel: 40000,
+    mm: "single", fw: "open", build: "kit", materials: ["PLA", "PETG", "TPU", "ABS/ASA"],
+    img: ORCA + "Sovol/Sovol%20SV08_cover.png",
+    buyUrl: "https://www.sovol3d.com/products/sovol-sv08-max-3d-printer", comboUrl: "https://www.sovol3d.com/products/sovol-sv08-max-3d-printer", materialsUrl: "https://www.sovol3d.com/products/0-4mm-sv06-ace-hardened-steel-nozzle-kit",
+    esStores: ["3djake", "bricogeek"],
+    verdict: { es: "Tramo >1k (1.049 €): colosal CoreXY de 500³ mm (125 L) con escaneo Eddy, cama 1.300 W y 50 mm³/s.", ca: "Tram >1k (1.049 €): colossal CoreXY de 500³ mm (125 L) amb escaneig Eddy, llit 1.300 W i 50 mm³/s.", en: "Stretch-tier (€1,049): colossal 500³mm (125L) CoreXY with Eddy scanning, 1300W 8mm bed & 50mm³/s hotend." },
+    pros: { es: ["CoreXY 125 L con 40k accel", "Sonda Eddy + cama 8 mm de 1.300 W", "Klipper abierto con puerto calefactor"], ca: ["CoreXY 125 L amb 40k accel", "Sonda Eddy + llit 8 mm de 1.300 W", "Klipper obert amb port calefactor"], en: ["125L CoreXY + 40k accel & rails", "Eddy scanning + 1300W 8mm aluminum bed", "Open Klipper + heater port"] },
+    cons: { es: ["Ocupa 700×710×750 mm reales", "49 € sobre los 1.000 €"], ca: ["Ocupa 700×710×750 mm reals", "49 € sobre els 1.000 €"], en: ["Massive 700×710×750mm footprint", "Slightly above €1,000 cap"] }
+  },
+  {
+    id: "formbot-v02", name: "Formbot Voron V0.2 R1 Kit", brand: "Voron / Formbot",
+    price: 389, comboPrice: null, comboLabel: null,
+    x: 120, y: 120, z: 120, kin: "CoreXY", enc: "enclosed", chamberTemp: 60, nozzleTemp: 300, bedTemp: 120, speed: 800, accel: 40000,
+    mm: "single", fw: "open", build: "kit", materials: ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF", "PC"],
+    img: null,
+    buyUrl: "https://www.formbot3d.com/products/voron-v02-corexy-3d-printer-kit-with-high-quality-parts", comboUrl: "https://www.formbot3d.com/products/voron-v02-corexy-3d-printer-kit-with-high-quality-parts", materialsUrl: "https://www.formbot3d.com/products/voron-v02-corexy-3d-printer-kit-with-high-quality-parts",
+    esStores: ["3djake", "bricogeek"],
+    verdict: { es: "Experiencia Voron DIY pura desde cero con Klipper mainline, placa BTT y cámara pasiva a 60 °C.", ca: "Experiència Voron DIY pura des de zero amb Klipper mainline, placa BTT i cambra passiva a 60 °C.", en: "Pure DIY Voron build from scratch with mainline Klipper, BTT board & 60°C passive chamber." },
+    pros: { es: ["Estándar 100 % Open Source Voron", "Cámara 120³ alcanza 60 °C sin esfuerzo", "Modding infinito y dominio hardware"], ca: ["Estàndard 100 % Open Source Voron", "Cambra 120³ arriba a 60 °C fàcilment", "Modding infinit i domini del maquinari"], en: ["100% open-source Voron standard", "120³ chamber hits 60°C effortlessly", "Infinite moddability & hardware mastery"] },
+    cons: { es: ["15–25 h de montaje DIY (piezas ABS)", "Volumen muy compacto 120 mm³"], ca: ["15–25 h de muntatge DIY (peces ABS)", "Volum molt compacte 120 mm³"], en: ["15–25h DIY build (needs ABS parts)", "Tiny 120mm³ build plate"] }
+  }
+];
+
+const ALL_MATERIALS = ["PLA", "PETG", "TPU", "ABS/ASA", "PA-CF/GF", "PC", "PPA/PPS"];
+const LANG_KEY = "fdm2026_lang_v1";
+let currentLang = "es";
+try { const saved = localStorage.getItem(LANG_KEY); if (saved && I18N[saved]) currentLang = saved; } catch(e) {}
+
+let selectedMaterials = new Set();
+let compareIds = [];
+let currentTab = "catalog";
+let mapAxis = "vol";
+let activeModalId = null;
+let filteredPrinters = [...PRINTERS];
+
+function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.es[key] || key; }
+function loc(obj) { return (obj && (obj[currentLang] || obj.es)) || ""; }
+function fmtEur(n) { return currentLang === "en" ? `€${n.toLocaleString("en-US")}` : `${n.toLocaleString("es-ES")} €`; }
+function fmtDec(val) { return currentLang === "en" ? val.toFixed(1) : val.toFixed(1).replace(".", ","); }
+
+function setLang(lang) {
+  if (!I18N[lang]) return;
+  currentLang = lang;
+  try { localStorage.setItem(LANG_KEY, lang); } catch(e) {}
+  document.documentElement.lang = lang;
+  document.title = t("pageTitle");
+
+  ["es", "ca", "en"].forEach(l => {
+    const b = document.getElementById(`lang-${l}`);
+    b.className = l === lang
+      ? "lang-btn px-2.5 py-1 text-[11px] font-bold rounded-lg bg-emerald-500 text-slate-950 transition"
+      : "lang-btn px-2.5 py-1 text-[11px] font-bold rounded-lg text-slate-400 hover:text-white transition";
+  });
+
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.getElementById("f-search").placeholder = t("searchPlaceholder");
+
+  renderStudyNarrative();
+  renderStoreDirectory();
+  applyFilters();
+  updateCompareUI();
+  if (currentTab === "compare") renderCompareMatrix();
+  if (activeModalId) openModal(activeModalId);
+}
+
+// ============================================================================
+// DISTRIBUIDORES LOCALES ESPAÑA POR MODELO
+// ============================================================================
+const ES_STORE_CONFIG = {
+  "3djake": { label: "3DJake ES", short: "3DJake", buildUrl: q => `https://www.3djake.es/busqueda?keyword=${encodeURIComponent(q)}` },
+  "impresoras3d": { label: "Impresoras3D.com", short: "Impresoras3D", buildUrl: q => `https://impresoras3d.com/search?q=${encodeURIComponent(q)}` },
+  "pccomponentes": { label: "PcComponentes", short: "PcComp", buildUrl: q => `https://www.pccomponentes.com/buscar/?query=${encodeURIComponent(q)}` },
+  "filament2print": { label: "Filament2Print ES", short: "F2P", buildUrl: q => `https://filament2print.com/es/buscar?controller=search&s=${encodeURIComponent(q)}` },
+  "bricogeek": { label: "Bricogeek ES", short: "Bricogeek", buildUrl: q => `https://tienda.bricogeek.com/buscar?controller=search&s=${encodeURIComponent(q)}` }
+};
+
+function getLocalEsLinks(p) {
+  const q = p.name.replace(/\s*\(.*?\)/g, "").replace(/^Original\s+/i, "").replace(/\s+Combo$/i, "").trim();
+  return (p.esStores || ["3djake", "impresoras3d"]).map(k => ({
+    label: ES_STORE_CONFIG[k].label, short: ES_STORE_CONFIG[k].short, url: ES_STORE_CONFIG[k].buildUrl(q)
+  }));
+}
+
+// ============================================================================
+// MOTOR DE IMÁGENES EN 3 NIVELES
+// ============================================================================
+const PHOTO_CACHE_KEY = "fdm2026_i18n_og_cache_v1";
+let photoCache = {};
+try { photoCache = JSON.parse(localStorage.getItem(PHOTO_CACHE_KEY) || "{}"); } catch(e) {}
+const ogQueue = [];
+let ogProcessing = false;
+
+function savePhotoCache() { try { localStorage.setItem(PHOTO_CACHE_KEY, JSON.stringify(photoCache)); } catch(e) {} }
+function clearPhotoCache() {
+  photoCache = {};
+  try { localStorage.removeItem(PHOTO_CACHE_KEY); } catch(e) {}
+  applyFilters();
+  document.getElementById("photo-status").textContent = t("photoReloading");
+}
+
+function getCadSvgDataUri(p) {
+  const accent = p.enc === "active" ? "#fb923c" : (p.mm === "toolchanger" ? "#c084fc" : (p.kin === "CoreXY" ? "#34d399" : "#38bdf8"));
+  const isEnclosed = p.enc !== "open";
+  const body = p.kin === "CoreXY"
+    ? `<rect x="64" y="26" width="112" height="106" rx="8" fill="${isEnclosed ? 'rgba(30,41,59,0.75)' : 'none'}" stroke="${accent}" stroke-width="2.5"/><rect x="74" y="38" width="92" height="72" rx="4" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.5"/><line x1="74" y1="58" x2="166" y2="58" stroke="${accent}" stroke-width="2"/><rect x="108" y="49" width="24" height="18" rx="3" fill="${accent}" opacity="0.9"/><rect x="84" y="96" width="72" height="6" rx="2" fill="#64748b"/>`
+    : `<line x1="58" y1="126" x2="182" y2="126" stroke="#64748b" stroke-width="5" stroke-linecap="round"/><line x1="74" y1="30" x2="74" y2="126" stroke="${accent}" stroke-width="3.5"/><line x1="166" y1="30" x2="166" y2="126" stroke="${accent}" stroke-width="3.5"/><line x1="70" y1="30" x2="170" y2="30" stroke="${accent}" stroke-width="3.5"/><line x1="74" y1="68" x2="166" y2="68" stroke="#94a3b8" stroke-width="2"/><rect x="108" y="58" width="24" height="18" rx="3" fill="${accent}"/><rect x="82" y="114" width="76" height="6" rx="2" fill="#94a3b8"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 155"><rect width="240" height="155" fill="#0c1220"/>${body}<text x="120" y="147" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">${p.x}×${p.y}×${p.z} mm · ${p.kin.toUpperCase()}</text></svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+function getBestInitialImg(p) { return (photoCache[p.id] && photoCache[p.id] !== "FAIL") ? photoCache[p.id] : (p.img || null); }
+function enqueueOgFetch(p) {
+  if (photoCache[p.id] || ogQueue.some(item => item.id === p.id)) return;
+  ogQueue.push(p);
+  processOgQueue();
+}
+async function processOgQueue() {
+  if (ogProcessing || ogQueue.length === 0) return;
+  ogProcessing = true;
+  while (ogQueue.length > 0) {
+    const p = ogQueue.shift();
+    if (photoCache[p.id]) continue;
+    try {
+      const resp = await fetch(`https://api.microlink.io/?url=${encodeURIComponent(p.buyUrl)}&meta=true`);
+      if (resp.ok) {
+        const json = await resp.json();
+        const ogUrl = json?.data?.image?.url || json?.data?.logo?.url;
+        if (ogUrl && ogUrl.startsWith("http")) {
+          photoCache[p.id] = ogUrl; savePhotoCache();
+          document.querySelectorAll(`img[data-pid="${p.id}"]`).forEach(img => { img.src = ogUrl; img.classList.remove("opacity-85"); });
+        } else { photoCache[p.id] = "FAIL"; savePhotoCache(); }
+      }
+    } catch(e) {}
+    await new Promise(r => setTimeout(r, 350));
+  }
+  const st = document.getElementById("photo-status");
+  if (st) st.textContent = t("photoSynced");
+  ogProcessing = false;
+}
+function handleImgError(imgEl, pid) {
+  const p = PRINTERS.find(x => x.id === pid);
+  if (!p) return;
+  const fallback = getCadSvgDataUri(p);
+  if (imgEl.dataset.triedOg !== "1" && photoCache[pid] !== "FAIL") {
+    imgEl.dataset.triedOg = "1"; imgEl.src = fallback; enqueueOgFetch(p);
+  } else { imgEl.onerror = null; imgEl.src = fallback; }
+}
+
+// ============================================================================
+// FILTROS Y RENDERIZADO
+// ============================================================================
+function getEffectivePrice(p) { return (document.getElementById("f-use-combo").checked && p.comboPrice) ? p.comboPrice : p.price; }
+function setPrice(val) { document.getElementById("f-price").value = val; applyFilters(); }
+function setVol(xy, z) { document.getElementById("f-xy").value = xy; document.getElementById("f-z").value = z; applyFilters(); }
+
+function resetFilters() {
+  document.getElementById("f-search").value = "";
+  document.getElementById("f-price").value = 1000;
+  document.getElementById("f-use-combo").checked = false;
+  document.getElementById("f-xy").value = 120;
+  document.getElementById("f-z").value = 120;
+  document.getElementById("f-temp").value = 250;
+  ["f-kin","f-enc","f-mm","f-fw","f-build"].forEach(id => document.getElementById(id).value = "all");
+  selectedMaterials.clear();
+  ALL_MATERIALS.forEach(mat => {
+    const b = document.getElementById(`mat-btn-${mat}`);
+    if (b) b.className = "px-2 py-1 text-[11px] font-medium rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-500/60 transition";
+  });
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById("f-search").value.trim().toLowerCase();
+  const maxPrice = Number(document.getElementById("f-price").value);
+  const useCombo = document.getElementById("f-use-combo").checked;
+  const minXY = Number(document.getElementById("f-xy").value);
+  const minZ = Number(document.getElementById("f-z").value);
+  const minTemp = Number(document.getElementById("f-temp").value);
+  const kin = document.getElementById("f-kin").value;
+  const enc = document.getElementById("f-enc").value;
+  const mm = document.getElementById("f-mm").value;
+  const fw = document.getElementById("f-fw").value;
+  const build = document.getElementById("f-build").value;
+  const sort = document.getElementById("f-sort").value;
+
+  document.getElementById("val-price").textContent = fmtEur(maxPrice);
+  document.getElementById("val-xy").textContent = `${minXY} mm`;
+  document.getElementById("val-z").textContent = `${minZ} mm`;
+  document.getElementById("val-temp").textContent = `${minTemp}°C+`;
+  document.getElementById("combo-mode-pill").classList.toggle("hidden", !useCombo);
+
+  filteredPrinters = PRINTERS.filter(p => {
+    if (getEffectivePrice(p) > maxPrice) return false;
+    if (p.x < minXY || p.y < minXY || p.z < minZ) return false;
+    if (p.nozzleTemp < minTemp) return false;
+    if (kin !== "all" && p.kin !== kin) return false;
+    if (enc === "active" && p.enc !== "active") return false;
+    if (enc === "enclosed" && p.enc === "open") return false;
+    if (enc === "open" && p.enc !== "open") return false;
+    if (mm !== "all" && p.mm !== mm) return false;
+    if (fw !== "all" && p.fw !== fw) return false;
+    if (build !== "all" && p.build !== build) return false;
+    for (const m of selectedMaterials) if (!p.materials.includes(m)) return false;
+    if (q) {
+      const hay = `${p.name} ${p.brand} ${loc(p.verdict)} ${p.kin} ${p.materials.join(" ")} ${p.comboLabel || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  filteredPrinters.sort((a, b) => {
+    if (sort === "price-asc") return getEffectivePrice(a) - getEffectivePrice(b);
+    if (sort === "price-desc") return getEffectivePrice(b) - getEffectivePrice(a);
+    if (sort === "vol-desc") return (b.x * b.y * b.z) - (a.x * a.y * a.z);
+    if (sort === "temp-desc") return b.nozzleTemp - a.nozzleTemp;
+    if (sort === "speed-desc") return b.speed - a.speed;
+    return 0;
+  });
+
+  document.getElementById("match-count").textContent = filteredPrinters.length;
+  document.getElementById("shown-count").textContent = filteredPrinters.length;
+  renderCatalog();
+  if (currentTab === "map") renderMap();
+}
+
+function renderCatalog() {
+  const grid = document.getElementById("printer-grid");
+  const useCombo = document.getElementById("f-use-combo").checked;
+  if (filteredPrinters.length === 0) {
+    grid.innerHTML = `<div class="col-span-full bg-slate-925 border border-slate-800 rounded-2xl p-10 text-center space-y-3">
+      <p class="text-slate-300 font-semibold">${t("noMatchTitle")}</p>
+      <p class="text-xs text-slate-400">${t("noMatchSub")}</p>
+      <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">${t("resetBtn")}</button>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filteredPrinters.map(p => {
+    const effPrice = getEffectivePrice(p);
+    const volL = fmtDec((p.x * p.y * p.z) / 1e6);
+    const isCompared = compareIds.includes(p.id);
+    const initialImg = getBestInitialImg(p);
+    const fallbackSvg = getCadSvgDataUri(p);
+    const esLinks = getLocalEsLinks(p);
+    if (!initialImg) enqueueOgFetch(p);
+
+    const encBadge = p.enc === "active"
+      ? `<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/40">${t("badgeActiveChamber")} ${p.chamberTemp}°C</span>`
+      : p.enc === "enclosed"
+      ? `<span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${t("badgeEnclosed")}</span>`
+      : `<span class="px-2 py-0.5 text-[10px] font-medium rounded-full bg-slate-800 text-slate-400 border border-slate-700">${t("badgeOpen")}</span>`;
+
+    const mmBadge = p.mm === "toolchanger"
+      ? `<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40">${t("badgeToolchanger")}</span>`
+      : p.mm === "mmu"
+      ? `<span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">${t("badgeMulticolor")}</span>`
+      : "";
+
+    const fwLabel = p.fw === "open" ? t("fwValOpen") : p.fw === "semi" ? t("fwValSemi") : t("fwValClosed");
+    const kinLabel = p.kin === "CoreXY" ? t("kinCoreXY") : t("kinBedslinger");
+
+    return `<article class="printer-card bg-slate-925 border border-slate-800/90 hover:border-emerald-500/50 rounded-2xl overflow-hidden flex flex-col transition shadow-lg">
+      <div class="relative h-48 studio-bg flex items-center justify-center p-4 cursor-pointer overflow-hidden border-b border-slate-800/80" onclick="openModal('${p.id}')">
+        <img data-pid="${p.id}" src="${initialImg || fallbackSvg}" alt="${p.name}" loading="lazy" onerror="handleImgError(this, '${p.id}')" class="printer-img max-h-40 max-w-full object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.65)] ${initialImg ? '' : 'opacity-85'}" />
+        <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1">
+          <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-slate-950/85 text-slate-200 border border-slate-700/80">${p.brand}</span>
+          ${p.price > 1000 ? `<span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-amber-500/25 text-amber-300 border border-amber-500/40">${t("stretchBtn")}</span>` : ''}
+        </div>
+        <div class="absolute top-2.5 right-2.5 bg-slate-950/90 border border-emerald-500/40 rounded-xl px-2.5 py-1 text-right shadow">
+          <div class="text-base font-extrabold text-emerald-400 leading-none">${fmtEur(effPrice)}</div>
+          <div class="text-[9px] text-slate-400 mt-0.5">${useCombo && p.comboPrice ? t("lblComboPrice") : t("lblBasePrice")}</div>
+        </div>
+        <div class="absolute bottom-2 left-2.5 flex flex-wrap gap-1">${encBadge}${mmBadge}</div>
+      </div>
+
+      <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+        <div class="space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="text-sm font-bold text-white leading-snug cursor-pointer hover:text-emerald-400 transition" onclick="openModal('${p.id}')">${p.name}</h3>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400 shrink-0">${kinLabel}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-center bg-slate-900/70 rounded-xl p-2 border border-slate-800/80">
+            <div><div class="text-[10px] text-slate-400">${t("lblVol")}</div><div class="text-xs font-bold text-white">${p.x}×${p.y}×${p.z}</div><div class="text-[9px] text-slate-500">${volL} L</div></div>
+            <div class="border-x border-slate-800"><div class="text-[10px] text-slate-400">${t("lblNozzleBed")}</div><div class="text-xs font-bold text-orange-300">${p.nozzleTemp}°C</div><div class="text-[9px] text-slate-500">${t("lblBed")} ${p.bedTemp}°C</div></div>
+            <div><div class="text-[10px] text-slate-400">${t("lblFw")}</div><div class="text-xs font-bold ${p.fw === 'open' ? 'text-cyan-400' : p.fw === 'semi' ? 'text-amber-300' : 'text-slate-300'}">${fwLabel}</div><div class="text-[9px] text-slate-500">${p.speed} mm/s</div></div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed line-clamp-2">${loc(p.verdict)}</p>
+          ${p.comboPrice ? `<div class="text-[11px] text-purple-300 bg-purple-950/30 border border-purple-800/40 rounded-lg px-2.5 py-1.5 flex items-center justify-between"><span class="truncate mr-2">${p.comboLabel}</span><strong class="shrink-0">${fmtEur(p.comboPrice)}</strong></div>` : ''}
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-slate-800/80">
+          <div class="grid grid-cols-2 gap-1.5">
+            <a href="${p.buyUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px] transition">${t("btnOfficialEu")}</a>
+            <a href="${p.comboPrice ? p.comboUrl : p.materialsUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-semibold text-[11px] transition">${p.comboPrice ? t("btnComboKit") : t("btnFilaments")}</a>
+          </div>
+          <div class="flex flex-wrap items-center gap-1 bg-slate-900/75 border border-slate-800/90 rounded-lg px-2 py-1.5">
+            <span class="text-[10px] font-bold text-amber-300 mr-0.5">ES:</span>
+            ${esLinks.slice(0, 3).map(s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-amber-500/20 hover:text-amber-200 border border-slate-700/80 text-[10px] text-slate-300 transition">${s.short} ↗</a>`).join("")}
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <a href="${p.materialsUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-slate-400 hover:text-emerald-400 transition">${t("btnOfficialMats")}</a>
+            <div class="flex items-center gap-1.5">
+              <button onclick="openModal('${p.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700">${t("btnSpecs")}</button>
+              <button onclick="toggleCompare('${p.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${isCompared ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300'}">${isCompared ? t("btnAdded") : t("btnAddCompare")}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function openModal(id) {
+  const p = PRINTERS.find(x => x.id === id);
+  if (!p) return;
+  activeModalId = id;
+  const volL = fmtDec((p.x * p.y * p.z) / 1e6);
+  const initialImg = getBestInitialImg(p) || getCadSvgDataUri(p);
+  const esLinks = getLocalEsLinks(p);
+  if (!getBestInitialImg(p)) enqueueOgFetch(p);
+  const kinLabel = p.kin === "CoreXY" ? t("kinCoreXY") : t("kinBedslingerFull");
+  const chamberTxt = p.enc === "active" ? `${t("chamberActive")} ${p.chamberTemp}°C` : p.enc === "enclosed" ? `${t("chamberPassive")} (~${p.chamberTemp}°C)` : t("chamberOpen");
+
+  document.getElementById("modal-content").innerHTML = `
+    <div class="relative studio-bg p-6 border-b border-slate-800 flex flex-col sm:flex-row items-center gap-6">
+      <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-900/90 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center">✕</button>
+      <div class="w-48 h-44 shrink-0 flex items-center justify-center">
+        <img data-pid="${p.id}" src="${initialImg}" alt="${p.name}" onerror="handleImgError(this,'${p.id}')" class="max-h-44 max-w-full object-contain drop-shadow-2xl" />
+      </div>
+      <div class="space-y-2 text-center sm:text-left">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">${p.brand} · ${kinLabel}</span>
+        <h2 class="text-2xl font-extrabold text-white">${p.name}</h2>
+        <p class="text-xs text-slate-300 leading-relaxed">${loc(p.verdict)}</p>
+        <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
+          <span class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-sm">${t("lblBasePrice")}: ${fmtEur(p.price)}</span>
+          ${p.comboPrice ? `<span class="px-3 py-1 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-200 font-bold text-sm">${p.comboLabel}: ${fmtEur(p.comboPrice)}</span>` : ''}
+        </div>
+      </div>
+    </div>
+    <div class="p-6 space-y-5">
+      <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-2.5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">${t("modalOfficialTitle")}</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <a href="${p.buyUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center px-3 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">${t("modalBuyEu")}</a>
+          <a href="${p.comboUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center px-3 py-2.5 rounded-xl bg-purple-600/85 hover:bg-purple-500 text-white font-bold text-xs transition">${p.comboPrice ? t("modalBuyCombo") : t("modalBuyBundles")}</a>
+          <a href="${p.materialsUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-cyan-300 font-bold text-xs transition">${t("modalParts")}</a>
+        </div>
+      </div>
+      <div class="bg-amber-950/15 border border-amber-500/30 rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">${t("modalEsTitle")}</h3>
+          <span class="text-[10px] text-slate-400">${t("modalEsSub")}</span>
+        </div>
+        <div class="flex flex-wrap gap-2">${esLinks.map(s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-amber-500/20 border border-amber-500/40 text-amber-200 font-semibold text-xs transition">${s.label} ↗</a>`).join("")}</div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+        <div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><div class="text-slate-400">${t("modalVol")}</div><div class="font-bold text-white mt-0.5">${p.x}×${p.y}×${p.z} mm (${volL} L)</div></div>
+        <div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><div class="text-slate-400">${t("lblNozzleBed")}</div><div class="font-bold text-orange-300 mt-0.5">${p.nozzleTemp}°C / ${p.bedTemp}°C</div></div>
+        <div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><div class="text-slate-400">${t("modalChamber")}</div><div class="font-bold text-white mt-0.5">${chamberTxt}</div></div>
+        <div class="bg-slate-900 p-3 rounded-xl border border-slate-800"><div class="text-slate-400">${t("modalSpeed")}</div><div class="font-bold text-cyan-300 mt-0.5">${p.speed} mm/s · ${(p.accel/1000).toFixed(0)}k</div></div>
+      </div>
+      <div>
+        <div class="text-xs font-semibold text-slate-400 mb-2">${t("modalMats")}</div>
+        <div class="flex flex-wrap gap-1.5">${p.materials.map(m => `<span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold text-emerald-300">${m}</span>`).join("")}</div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-emerald-950/20 border border-emerald-800/40 rounded-xl p-4"><h4 class="text-xs font-bold uppercase text-emerald-400 mb-2">${t("modalPros")}</h4><ul class="space-y-1.5 text-xs text-slate-200">${loc(p.pros).map(x => `<li>• ${x}</li>`).join("")}</ul></div>
+        <div class="bg-rose-950/20 border border-rose-800/40 rounded-xl p-4"><h4 class="text-xs font-bold uppercase text-rose-400 mb-2">${t("modalCons")}</h4><ul class="space-y-1.5 text-xs text-slate-200">${loc(p.cons).map(x => `<li>• ${x}</li>`).join("")}</ul></div>
+      </div>
+    </div>`;
+  document.getElementById("detail-modal").classList.remove("hidden");
+}
+
+function closeModal() { activeModalId = null; document.getElementById("detail-modal").classList.add("hidden"); }
+
+function setMapAxis(axis) {
+  mapAxis = axis;
+  document.getElementById("map-btn-vol").className = axis === "vol" ? "px-3 py-1.5 rounded-lg font-semibold bg-emerald-500 text-slate-950" : "px-3 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-white";
+  document.getElementById("map-btn-temp").className = axis === "temp" ? "px-3 py-1.5 rounded-lg font-semibold bg-emerald-500 text-slate-950" : "px-3 py-1.5 rounded-lg font-semibold text-slate-300 hover:text-white";
+  renderMap();
+}
+
+function renderMap() {
+  const svg = document.getElementById("market-svg");
+  const W = 920, H = 480, pad = { l: 64, r: 30, t: 28, b: 52 };
+  const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
+  const maxX = Math.max(1100, ...filteredPrinters.map(getEffectivePrice), 400), minX = 120;
+  const maxY = mapAxis === "vol" ? 130 : 380, minY = mapAxis === "vol" ? 0 : 240;
+  const scaleX = v => pad.l + ((v - minX) / (maxX - minX)) * plotW;
+  const scaleY = v => pad.t + plotH - ((v - minY) / (maxY - minY)) * plotH;
+
+  let html = "";
+  for (let i = 0; i <= 5; i++) {
+    const xv = minX + ((maxX - minX) * i) / 5, x = scaleX(xv);
+    html += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${pad.t + plotH}" stroke="#1e293b" stroke-dasharray="4 4"/>`;
+    html += `<text x="${x}" y="${H - 22}" text-anchor="middle" fill="#94a3b8" font-size="11">${fmtEur(Math.round(xv))}</text>`;
+    const yv = minY + ((maxY - minY) * i) / 5, y = scaleY(yv);
+    html += `<line x1="${pad.l}" y1="${y}" x2="${pad.l + plotW}" y2="${y}" stroke="#1e293b" stroke-dasharray="4 4"/>`;
+    html += `<text x="${pad.l - 10}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="11">${Math.round(yv)}${mapAxis === 'vol' ? ' L' : '°C'}</text>`;
+  }
+  if (maxX >= 1000) {
+    const x1k = scaleX(1000);
+    html += `<line x1="${x1k}" y1="${pad.t}" x2="${x1k}" y2="${pad.t + plotH}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+    html += `<text x="${x1k - 6}" y="${pad.t + 14}" text-anchor="end" fill="#fbbf24" font-size="10" font-weight="bold">${t("mapCap")}</text>`;
+  }
+  html += `<text x="${pad.l + plotW / 2}" y="${H - 4}" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="bold">${t("mapXAxis")}</text>`;
+  html += `<text x="16" y="${pad.t + plotH / 2}" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="bold" transform="rotate(-90 16 ${pad.t + plotH / 2})">${mapAxis === 'vol' ? t("mapYVol") : t("mapYTemp")}</text>`;
+
+  filteredPrinters.forEach(p => {
+    const px = scaleX(getEffectivePrice(p));
+    const py = scaleY(mapAxis === "vol" ? (p.x * p.y * p.z) / 1e6 : p.nozzleTemp);
+    const color = p.mm === "toolchanger" ? "#c084fc" : p.enc === "active" ? "#fb923c" : p.enc === "enclosed" ? "#34d399" : "#38bdf8";
+    html += `<g class="cursor-pointer" onclick="openModal('${p.id}')" onmouseenter="showMapTip(event,'${p.id}')" onmouseleave="hideMapTip()">
+      <circle cx="${px}" cy="${py}" r="8" fill="${color}" fill-opacity="0.25" stroke="${color}" stroke-width="2.2"/>
+      <circle cx="${px}" cy="${py}" r="3.2" fill="${color}"/>
+      <text x="${px + 10}" y="${py + 3}" fill="#e2e8f0" font-size="10" font-weight="600">${p.name.replace("Bambu Lab ","").replace("Original ","").replace("Creality ","").replace("Anycubic ","")}</text>
+    </g>`;
+  });
+  svg.innerHTML = html;
+}
+
+function showMapTip(e, id) {
+  const p = PRINTERS.find(x => x.id === id);
+  const tip = document.getElementById("map-tooltip");
+  tip.innerHTML = `<div class="font-bold text-white">${p.name}</div>
+    <div class="text-emerald-400 font-bold">${fmtEur(getEffectivePrice(p))} ${p.comboPrice ? `(Combo ${fmtEur(p.comboPrice)})` : ''}</div>
+    <div class="text-slate-300 mt-1">${p.x}×${p.y}×${p.z} mm (${fmtDec((p.x*p.y*p.z)/1e6)} L) · ${p.nozzleTemp}°C</div>
+    <div class="text-[10px] text-cyan-400 mt-1">${t("mapTipCta")}</div>`;
+  const rect = e.target.closest("div").getBoundingClientRect();
+  tip.style.left = Math.min(rect.width - 230, Math.max(10, e.clientX - rect.left + 14)) + "px";
+  tip.style.top = Math.max(10, e.clientY - rect.top - 20) + "px";
+  tip.classList.remove("hidden");
+}
+function hideMapTip() { document.getElementById("map-tooltip").classList.add("hidden"); }
+
+function toggleCompare(id) {
+  if (compareIds.includes(id)) compareIds = compareIds.filter(x => x !== id);
+  else if (compareIds.length < 4) compareIds.push(id);
+  else { alert(t("compareMaxAlert")); return; }
+  updateCompareUI(); renderCatalog();
+  if (currentTab === "compare") renderCompareMatrix();
+}
+function loadPreset(ids) { compareIds = ids.filter(id => PRINTERS.some(p => p.id === id)); updateCompareUI(); renderCatalog(); renderCompareMatrix(); }
+function clearCompare() { compareIds = []; updateCompareUI(); renderCatalog(); renderCompareMatrix(); }
+
+function updateCompareUI() {
+  document.getElementById("compare-count-tab").textContent = compareIds.length;
+  document.getElementById("compare-bar").classList.toggle("hidden", compareIds.length === 0 || currentTab === "compare");
+  document.getElementById("compare-pills").innerHTML = compareIds.map(id => {
+    const p = PRINTERS.find(x => x.id === id);
+    return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white shrink-0">${p.name}<button onclick="toggleCompare('${id}')" class="text-slate-400 hover:text-rose-400">✕</button></span>`;
+  }).join("");
+}
+
+function renderCompareMatrix() {
+  const box = document.getElementById("compare-container");
+  if (compareIds.length === 0) { box.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm">${t("compareEmpty")}</div>`; return; }
+  const list = compareIds.map(id => PRINTERS.find(p => p.id === id));
+  const minPrice = Math.min(...list.map(p => p.price)), maxVol = Math.max(...list.map(p => p.x*p.y*p.z));
+  const maxNozzle = Math.max(...list.map(p => p.nozzleTemp)), maxChamber = Math.max(...list.map(p => p.chamberTemp)), maxSpeed = Math.max(...list.map(p => p.speed));
+  const rows = [
+    [t("rowBase"), p => fmtEur(p.price), p => p.price === minPrice],
+    [t("rowCombo"), p => p.comboPrice ? `${fmtEur(p.comboPrice)} (${p.comboLabel})` : t("notAvail"), () => false],
+    [t("rowVol"), p => `${p.x}×${p.y}×${p.z} mm (${fmtDec((p.x*p.y*p.z)/1e6)} L)`, p => (p.x*p.y*p.z) === maxVol],
+    [t("rowKin"), p => p.kin === "CoreXY" ? t("kinCoreXY") : t("kinBedslinger"), p => p.kin === "CoreXY"],
+    [t("rowEnc"), p => p.enc === "active" ? `${t("chamberActive")} ${p.chamberTemp}°C` : p.enc === "enclosed" ? `${t("chamberPassive")} ~${p.chamberTemp}°C` : t("badgeOpen"), p => p.chamberTemp === maxChamber && maxChamber > 0],
+    [t("rowTemp"), p => `${p.nozzleTemp}°C / ${p.bedTemp}°C`, p => p.nozzleTemp === maxNozzle],
+    [t("rowSpeed"), p => `${p.speed} mm/s · ${(p.accel/1000).toFixed(0)}k`, p => p.speed === maxSpeed],
+    [t("rowMm"), p => p.mm === "toolchanger" ? t("mmValTool") : p.mm === "mmu" ? t("mmValMmu") : t("mmValSingle"), p => p.mm === "toolchanger"],
+    [t("rowFw"), p => p.fw === "open" ? t("fwValOpen") : p.fw === "semi" ? t("fwValSemi") : t("fwValClosed"), p => p.fw === "open"],
+    [t("rowMats"), p => p.materials.join(", "), () => false]
+  ];
+  box.innerHTML = `<table class="w-full text-left border-collapse min-w-[680px]">
+    <thead><tr class="border-b border-slate-800"><th class="p-3 text-xs uppercase text-slate-400 w-44">${t("specCol")}</th>
+      ${list.map(p => {
+        const esFirst = getLocalEsLinks(p)[0];
+        return `<th class="p-3 align-top"><div class="studio-bg rounded-xl p-2 h-28 flex items-center justify-center mb-2 border border-slate-800"><img data-pid="${p.id}" src="${getBestInitialImg(p) || getCadSvgDataUri(p)}" onerror="handleImgError(this,'${p.id}')" class="max-h-24 object-contain" /></div>
+          <div class="text-sm font-bold text-white">${p.name}</div>
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            <a href="${p.buyUrl}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold text-[10px]">${t("btnOfficialEu")}</a>
+            <a href="${esFirst.url}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-200 border border-amber-500/40 font-semibold text-[10px]">${esFirst.short} ES ↗</a>
+            <button onclick="toggleCompare('${p.id}')" class="px-2 py-1 rounded-lg bg-slate-900 text-rose-400 border border-slate-800 text-[10px]">✕</button>
+          </div></th>`;
+      }).join("")}
+    </tr></thead>
+    <tbody class="divide-y divide-slate-800/80 text-xs">${rows.map(([lbl, fn, win]) => `<tr><td class="p-3 font-semibold text-slate-400">${lbl}</td>${list.map(p => `<td class="p-3 ${win(p) ? 'text-emerald-400 font-bold bg-emerald-500/5' : 'text-slate-200'}">${fn(p)}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table>`;
+}
+
+function renderStudyNarrative() {
+  const s = STUDY_COPY[currentLang] || STUDY_COPY.es;
+  document.getElementById("study-narrative").innerHTML = `
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">${s.eyebrow}</span>
+      <h2 class="text-2xl font-bold text-white mt-1">${s.title}</h2>
+      <p class="text-sm text-slate-300 mt-2 leading-relaxed">${s.intro}</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+      ${s.cards.map(c => `<div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 space-y-2"><h3 class="text-sm font-bold ${c.c}">${c.t}</h3><p class="text-xs text-slate-300 leading-relaxed">${c.b}</p></div>`).join("")}
+    </div>`;
+}
+
+function renderStoreDirectory() {
+  document.getElementById("es-store-directory").innerHTML = SPANISH_DISTRIBUTORS.map(s => `
+    <div class="bg-slate-900/85 border border-amber-500/25 rounded-xl p-4 flex flex-col justify-between gap-3">
+      <div>
+        <div class="flex items-center justify-between gap-2"><h4 class="text-sm font-bold text-white">${s.name}</h4><span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">${loc(s.tag)}</span></div>
+        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${loc(s.highlights)}</p>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <a href="${s.printersUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 font-semibold text-[11px]">${t("dirCatalog")}</a>
+        <a href="${s.materialsUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-semibold text-[11px]">${t("btnFilaments")}</a>
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-medium text-[11px]">${t("dirWeb")}</a>
+      </div>
+    </div>`).join("");
+
+  document.getElementById("store-directory").innerHTML = BRAND_STORES.map(s => `
+    <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-3">
+      <div>
+        <div class="flex items-center justify-between gap-2"><h4 class="text-sm font-bold text-white">${s.brand}</h4><span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">${s.region}</span></div>
+        <p class="text-xs text-slate-400 mt-1.5">${loc(s.highlights)}</p>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <a href="${s.printersUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-semibold text-[11px]">${t("dirPrintersCombos")}</a>
+        <a href="${s.materialsUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-semibold text-[11px]">${t("btnFilaments")}</a>
+        <a href="${s.sparesUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-medium text-[11px]">${t("dirSpares")}</a>
+      </div>
+    </div>`).join("");
+}
+
+function setTab(tab) {
+  currentTab = tab;
+  ["catalog","map","compare","study"].forEach(x => {
+    document.getElementById(`view-${x}`).classList.toggle("hidden", x !== tab);
+    document.getElementById(`tab-${x}`).className = x === tab
+      ? "tab-btn px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg bg-emerald-500 text-slate-950 transition"
+      : "tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition";
+  });
+  document.getElementById("sidebar").classList.toggle("hidden", tab === "study");
+  updateCompareUI();
+  if (tab === "map") renderMap();
+  if (tab === "compare") renderCompareMatrix();
+}
+
+function init() {
+  document.getElementById("total-header-count").textContent = PRINTERS.length;
+  document.getElementById("total-shown-count").textContent = PRINTERS.length;
+  const matContainer = document.getElementById("mat-filters");
+  ALL_MATERIALS.forEach(mat => {
+    const btn = document.createElement("button");
+    btn.id = `mat-btn-${mat}`; btn.textContent = mat;
+    btn.className = "px-2 py-1 text-[11px] font-medium rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-500/60 transition";
+    btn.onclick = () => {
+      selectedMaterials.has(mat) ? selectedMaterials.delete(mat) : selectedMaterials.add(mat);
+      btn.className = selectedMaterials.has(mat)
+        ? "px-2 py-1 text-[11px] font-bold rounded-lg border border-emerald-400 bg-emerald-500/20 text-emerald-300 transition"
+        : "px-2 py-1 text-[11px] font-medium rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-500/60 transition";
+      applyFilters();
+    };
+    matContainer.appendChild(btn);
+  });
+  setTab("catalog");
+  setLang(currentLang);
+}
+
+init();
+</script>
+</body>
+</html>
